@@ -699,10 +699,10 @@
     display:flex;align-items:center;gap:9px;pointer-events:none;max-width:min(560px,58vw);
     background:rgba(6,42,32,.88);color:#eafff5;border:2px solid #2ee6a8;border-radius:16px;
     padding:5px 16px 6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  #navArrow{font-size:30px;line-height:1;font-weight:900;color:#2ee6a8;flex:none}
+  #navArrow{font-size:44px;line-height:1;font-weight:900;color:#2ee6a8;flex:none;min-width:1.05em;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.45)}
   #navText{font-size:16.5px;font-weight:800;line-height:1.22}
   #navBanner.near{border-color:var(--amber);background:rgba(74,52,0,.92);padding:7px 18px 8px 12px}
-  #navBanner.near #navArrow{font-size:40px;color:#ffd166}
+  #navBanner.near #navArrow{font-size:56px;color:#ffd166}
   #navBanner.near #navText{font-size:19px;color:#fff3d6}
   #navBanner.off{border-color:#ff8a80;background:rgba(96,18,14,.93)}
   #navBanner.off #navArrow{color:#ffb3ab}
@@ -712,9 +712,9 @@
   body.panel-open #miniMapWrap{visibility:hidden!important}
   /* 面板開啟時導航橫幅仍常駐（縮小置頂，不被收合藏起來） */
   body.panel-open #navBanner{z-index:70;padding:2px 12px 3px 8px;border-width:1.5px}
-  body.panel-open #navArrow{font-size:21px}
+  body.panel-open #navArrow{font-size:30px}
   body.panel-open #navText{font-size:13.5px}
-  body.panel-open #navBanner.near #navArrow{font-size:26px}
+  body.panel-open #navBanner.near #navArrow{font-size:38px}
   body.panel-open #navBanner.near #navText{font-size:15px}
   #miniMapWrap{z-index:8;position:absolute;top:calc(44px + var(--sat));right:calc(8px + var(--sar));
     width:132px;height:96px;border:2px solid rgba(255,255,255,.45);border-radius:12px;overflow:hidden;
@@ -736,8 +736,8 @@
   body.clean .mirror-win.focus{width:140px;height:64px}
   body.clean .toast{top:calc(60px + var(--sat))!important}
   @media (orientation:landscape) and (max-height:380px){
-    #navArrow{font-size:24px}#navText{font-size:14.5px}
-    #navBanner.near #navArrow{font-size:32px}#navBanner.near #navText{font-size:16.5px}
+    #navArrow{font-size:36px}#navText{font-size:14.5px}
+    #navBanner.near #navArrow{font-size:46px}#navBanner.near #navText{font-size:16.5px}
     #miniMapWrap{width:112px;height:82px}
     #miniMapWrap.big{width:190px;height:138px}
   }
@@ -3191,9 +3191,15 @@ function draw2D(){
   /* 路側街景：依路段氛圍生成（商業/住宅/學校/公園/港區/轉運） */
   var spacing=26,startIdx=Math.floor(G.pos/spacing);
   var signPool=(ZONE_SIGNS[zone]||SIGNS).concat(sceneryProfile().signs);
-  for(var k=14;k>=0;k--){
+  /* 深度排序（painter's algorithm）：路側建築/招牌、停放車、行人、地標、
+     號誌、站牌與其他車輛全部先收集成 sceneItems，依各自真實距離
+     （含橫向車道偏移）由遠到近繪製。舊寫法依路段順序直接畫，停放車
+     （+7m）與行人（±13m）會蓋住較近的建築招牌、較近行人被後畫的
+     建築蓋住，中距物件互相重疊錯位。 */
+  var sceneItems=[];
+  for(var k=14;k>=0;k--)(function(k){
     var idx=startIdx+k,objPos=idx*spacing,dObj=objPos-G.pos;
-    if(dObj<9||dObj>view)continue; /* 太近的路側物已掠過視野，避免遮擋駕駛視線 */
+    if(dObj<9||dObj>view)return; /* 太近的路側物已掠過視野，避免遮擋駕駛視線 */
     [-1,1].forEach(function(side){
       var h1=hash(idx*2.3+side*17.7),h2=hash(idx*5.9+side*3.1),h3=hash(idx*11.3+side*7.9);
       var lane=side*(1.55+h1*0.7);
@@ -3204,6 +3210,7 @@ function draw2D(){
       var buildP=zone==="commercial"?0.80:zone==="park"?0.22:zone==="school"?0.42:0.66;
       var treeP=zone==="park"?0.55:zone==="school"?0.30:0.16;
       var kind=h2<buildP?0:(h2<buildP+treeP?1:(h2<buildP+treeP+0.14?2:3));
+      sceneItems.push({d:dObj+Math.abs(lane)*2,draw:function(){
       if(kind===0){ /* 建築＋騎樓＋招牌 */
         var heightMul=zone==="commercial"?1.25:zone==="residential"?0.8:0.95;
         var bw=W*0.20*s*(0.8+h1*0.7),bh=Math.min(H*0.54,H*0.62*s*(0.55+h2*0.8)*heightMul);
@@ -3233,26 +3240,36 @@ function draw2D(){
             ctx.fillRect(p.x-bw*0.36,arcY+arcH*0.18,bw*0.72,arcH*0.62);
           }
         }
-        /* 招牌：橫式＋直式，依氛圍文字 */
+        /* 招牌：橫式貼建築立面（騎樓上方招牌帶，寬度不超出立面，
+           不再往路側懸出八成寬度、看似浮在建築前草地上）＋直式
+           突出招牌（與立面重疊一半並畫支架，錨點明確） */
         if(s>0.04){
           var sign=signPool[Math.floor(h3*signPool.length)%signPool.length];
-          var sw=Math.max(16,W*0.05*s*2.2),sh=sw*0.40;
+          var sw=bw*0.88,sh=Math.min(sw*0.34,bh*0.16);
           var signCols=["#c0392b","#1769aa","#0b7a55","#e67e22","#6a1b9a"];
+          var sx=p.x-sw/2,sy=p.y-bh*0.24-sh;
+          ctx.fillStyle="rgba(0,0,0,.28)";ctx.fillRect(sx+2,sy+2,sw,sh); /* 貼牆陰影層次 */
           ctx.fillStyle=signCols[Math.floor(h1*signCols.length)];
-          var sx=p.x+(side<0?bw/2-sw*0.2:-bw/2-sw*0.8);
-          ctx.fillRect(sx,p.y-bh*0.52,sw,sh);
-          if(night){ctx.strokeStyle="rgba(255,240,180,.9)";ctx.lineWidth=1.5;ctx.strokeRect(sx,p.y-bh*0.52,sw,sh)}
-          ctx.fillStyle="#fff";ctx.font="700 "+Math.max(8,sh*0.60)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
+          ctx.fillRect(sx,sy,sw,sh);
+          if(night){ctx.strokeStyle="rgba(255,240,180,.9)";ctx.lineWidth=1.5;ctx.strokeRect(sx,sy,sw,sh)}
+          ctx.fillStyle="#fff";ctx.font="700 "+Math.max(8,sh*0.62)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
           ctx.textAlign="center";ctx.textBaseline="middle";
-          ctx.fillText(sign,sx+sw/2,p.y-bh*0.52+sh/2,sw*0.95);
-          if(zone==="commercial"&&s>0.16){ /* 直式招牌 */
-            var vw=sw*0.30,vh=sh*2.1,vx=p.x+(side<0?bw/2+vw*0.2:-bw/2-vw*1.2);
+          ctx.fillText(sign,sx+sw/2,sy+sh/2,sw*0.95);
+          if(zone==="commercial"&&s>0.16){ /* 直式招牌：半幅壓在立面上＋支架連牆 */
+            var vw=Math.min(sw*0.30,bw*0.22),vh=Math.min(sh*2.1,bh*0.42);
+            var vx=p.x+(side<0?bw/2-vw*0.55:-bw/2-vw*0.45),vy=p.y-bh*0.72;
+            ctx.strokeStyle="rgba(40,45,50,.85)";ctx.lineWidth=Math.max(1.5,vw*0.10);
+            ctx.beginPath();
+            ctx.moveTo(p.x+(side<0?bw/2:-bw/2),vy+vh*0.14);ctx.lineTo(vx+vw/2,vy+vh*0.14);
+            ctx.moveTo(p.x+(side<0?bw/2:-bw/2),vy+vh*0.86);ctx.lineTo(vx+vw/2,vy+vh*0.86);
+            ctx.stroke();
+            ctx.fillStyle="rgba(0,0,0,.28)";ctx.fillRect(vx+2,vy+2,vw,vh);
             ctx.fillStyle=signCols[Math.floor(h3*signCols.length)];
-            ctx.fillRect(vx,p.y-bh*0.72,vw,vh);
+            ctx.fillRect(vx,vy,vw,vh);
             ctx.fillStyle="#fff";ctx.font="700 "+Math.max(8,vw*0.72)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
             var chars=sign.split("");
             for(var ch=0;ch<Math.min(4,chars.length);ch++)
-              ctx.fillText(chars[ch],vx+vw/2,p.y-bh*0.72+vh*(0.16+ch*0.24));
+              ctx.fillText(chars[ch],vx+vw/2,vy+vh*(0.16+ch*0.24));
           }
         }
         /* 路邊攤（商業/住宅偶見） */
@@ -3311,8 +3328,9 @@ function draw2D(){
         }
         ctx.fillStyle="#fff9c4";ctx.beginPath();ctx.arc(p.x-side*W*0.05*s,p.y-lh,Math.max(2,W*0.012*s),0,Math.PI*2);ctx.fill();
       }
+      }});
       /* 幹線分隔島植栽（左側路緣內） */
-      if(side<0&&isTrunkRoad(roadAtPos(objPos))){
+      if(side<0&&isTrunkRoad(roadAtPos(objPos)))sceneItems.push({d:dObj+1.7,draw:function(){
         var mp3=project(dObj,-0.86,W,H,horizon),ms3=mp3.scale;
         if(ms3>0.02){
           ctx.fillStyle=night?"#3a4540":"#9aa39c";
@@ -3320,46 +3338,49 @@ function draw2D(){
           ctx.fillStyle=night?"#1e4d33":"#35784a";
           ctx.beginPath();ctx.ellipse(mp3.x,mp3.y-H*0.075*ms3,W*0.05*ms3,H*0.045*ms3,0,0,Math.PI*2);ctx.fill();
         }
-      }
+      }});
       /* 路邊停放汽機車 */
       if(h3>0.55&&s>0.05){
         var pp=project(dObj+7,side*1.14,W,H,horizon),ps=pp.scale;
-        if(h3>0.8){ /* 停放汽車（側面簡化為車尾） */
+        if(h3>0.8){sceneItems.push({d:dObj+9.3,draw:function(){ /* 停放汽車（側面簡化為車尾） */
           var pcw=W*0.25*ps,pch=pcw*0.5;
           ctx.fillStyle=["#90a4ae","#b0bec5","#78909c","#a1887f"][Math.floor(h1*4)];
           ctx.beginPath();ctx.roundRect(pp.x-pcw/2,pp.y-pch,pcw,pch*0.8,pch*0.16);ctx.fill();
           ctx.fillStyle="rgba(30,50,70,.8)";ctx.fillRect(pp.x-pcw*0.34,pp.y-pch*0.94,pcw*0.68,pch*0.3);
           ctx.fillStyle="#212121";ctx.fillRect(pp.x-pcw*0.46,pp.y-pch*0.2,pcw*0.15,pch*0.2);ctx.fillRect(pp.x+pcw*0.31,pp.y-pch*0.2,pcw*0.15,pch*0.2);
-        }else{ /* 停放機車一排 */
-          for(var pk=0;pk<3;pk++){
+        }});}else{ /* 停放機車一排：每台依自身距離排序，遠台先畫 */
+          for(var pk=0;pk<3;pk++)(function(pk){sceneItems.push({d:dObj+7.3+pk*3.2,draw:function(){
             var mp=project(dObj+5+pk*3.2,side*1.16,W,H,horizon),ms=mp.scale;
             var mh=H*0.20*ms;
             ctx.fillStyle=["#c0392b","#2471a3","#37474f","#e8e8e8"][(idx+pk)%4];
             ctx.beginPath();ctx.ellipse(mp.x,mp.y-mh*0.32,mh*0.20,mh*0.30,0.25*side,0,Math.PI*2);ctx.fill();
             ctx.fillStyle="#212121";ctx.beginPath();ctx.arc(mp.x,mp.y-mh*0.08,mh*0.11,0,Math.PI*2);ctx.fill();
-          }
+          }});})(pk);
         }
       }
-      /* 人行道行人 */
+      /* 人行道行人：依實際位置（±13m）排序，不被建築/停放車錯蓋 */
       if(h1>0.62&&s>0.06){
         var walkOff=((G.elapsed*0.9+h3*40)%26)-13;
+        sceneItems.push({d:dObj+walkOff+2.6,draw:function(){
         var wp2=project(dObj+walkOff,side*1.30,W,H,horizon);
         if(wp2.scale>0.03){
           var walker=makePassenger(function(){return h3});
           walker.color=["#c0392b","#2471a3","#e67e22","#2e6b4f"][Math.floor(h2*4)];
           drawPerson(wp2.x,wp2.y,H*0.30*Math.min(wp2.scale,0.38),walker,{t:G.elapsed+h3*9,walk:true,umbrella:rain});
         }
+        }});
       }
     });
-  }
+  })(k);
 
   /* 地標看板 */
   var lmSpacing=620,lmIdx=Math.floor(G.pos/lmSpacing);
-  for(var li=lmIdx;li<=lmIdx+1;li++){
+  for(var li=lmIdx;li<=lmIdx+1;li++)(function(li){
     var lmPos=li*lmSpacing+300,lmD=lmPos-G.pos;
-    if(lmD<10||lmD>view)continue;
+    if(lmD<10||lmD>view)return;
+    sceneItems.push({d:lmD+3.8,draw:function(){
     var lp=project(lmD,-1.9,W,H,horizon),ls=Math.min(lp.scale,0.34);
-    if(ls<0.03)continue;
+    if(ls<0.03)return;
     var bw2=W*0.34*ls,bh2=bw2*0.34;
     ctx.fillStyle="#0a5c40";ctx.fillRect(lp.x-bw2/2,lp.y-bh2-H*0.16*ls,bw2,bh2);
     ctx.strokeStyle="#546e7a";ctx.lineWidth=Math.max(2,W*0.01*ls);
@@ -3368,12 +3389,14 @@ function draw2D(){
     ctx.fillStyle="#fff";ctx.font="800 "+Math.max(9,bh2*0.52)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
     ctx.textAlign="center";ctx.textBaseline="middle";
     ctx.fillText(G.route.landmarks[Math.abs(li)%G.route.landmarks.length],lp.x,lp.y-bh2/2-H*0.16*ls,bw2*0.94);
-  }
+    }});
+  })(li);
 
   /* 紅綠燈 */
   G.lights.forEach(function(light){
     var d=light.pos-G.pos;if(d<-5||d>view)return;
     var p=project(Math.max(0,d),1.18,W,H,horizon),s=Math.min(p.scale,0.58);if(s<0.02)return;
+    sceneItems.push({d:d+2.36,draw:function(){
     var poleH=H*0.46*s;
     ctx.strokeStyle="#37474f";ctx.lineWidth=Math.max(2,W*0.012*s);
     ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y-poleH);ctx.lineTo(p.x-W*0.10*s,p.y-poleH);ctx.stroke();
@@ -3415,13 +3438,15 @@ function draw2D(){
     /* 行人號誌小綠人 */
     ctx.fillStyle=state==="red"?"#43a047":"#e53935";
     ctx.beginPath();ctx.arc(p.x,p.y-poleH*0.55,Math.max(3,W*0.016*s),0,Math.PI*2);ctx.fill();
+    }});
   });
   /* 違規穿越行人 */
   if(G.jaywalker){
     var jd2=G.jaywalker.pos-G.pos;
     if(jd2>-5&&jd2<view){
       var jp=project(Math.max(0,jd2),G.jaywalker.lane,W,H,horizon);
-      if(jp.scale>0.03)drawPerson(jp.x,jp.y,H*0.31*Math.min(jp.scale,0.5),{color:"#8e24aa",phase:0.4},{t:G.elapsed,walk:true,umbrella:rain});
+      if(jp.scale>0.03)sceneItems.push({d:jd2+Math.abs(G.jaywalker.lane)*2,draw:function(){
+        drawPerson(jp.x,jp.y,H*0.31*Math.min(jp.scale,0.5),{color:"#8e24aa",phase:0.4},{t:G.elapsed,walk:true,umbrella:rain})}});
     }
   }
 
@@ -3432,7 +3457,7 @@ function draw2D(){
       /* 站牌在車側同平面時以 7m 前方繪製（駕駛座實際可見位置），不消失不巨大 */
       var sdEff=Math.max(7,sd);
       var sp=project(sdEff,1.22,W,H,horizon),ss=Math.min(sp.scale,0.52);
-      if(sp.scale>0.015){
+      if(sp.scale>0.015)sceneItems.push({d:sdEff+2.44,draw:function(){
         var poleH2=H*0.36*ss;
         ctx.strokeStyle="#0b7a55";ctx.lineWidth=Math.max(2,W*0.012*ss);
         ctx.beginPath();ctx.moveTo(sp.x,sp.y);ctx.lineTo(sp.x,sp.y-poleH2);ctx.stroke();
@@ -3481,15 +3506,16 @@ function draw2D(){
           ctx.fillStyle="#263238";ctx.beginPath();ctx.roundRect(W*0.745,H*0.66,W*0.035,H*0.09,5);ctx.fill();
           ctx.fillStyle="#7bf1a8";ctx.beginPath();ctx.arc(W*0.762,H*0.69,W*0.010,0,Math.PI*2);ctx.fill();
         }
-      }
+      }});
     }
   }
 
-  /* 其他車輛（由遠到近） */
+  /* 其他車輛（與路側物件同一深度排序） */
   var sorted=G.vehicles.slice().sort(function(a,b){return b.pos-a.pos});
   sorted.forEach(function(v){
     var d=v.pos-G.pos;if(d<-10||d>view)return;
     var p=project(Math.max(0,d),v.lane,W,H,horizon),s=Math.min(p.scale,0.55);if(s<0.015)return;
+    sceneItems.push({d:d+Math.abs(v.lane)*2,draw:function(){
     if(v.cyclist){
       var ch2=H*0.30*s;
       ctx.strokeStyle="#263238";ctx.lineWidth=Math.max(1.5,ch2*0.045);
@@ -3534,7 +3560,11 @@ function draw2D(){
         if(v.parked||v.targetLane>v.lane){ctx.beginPath();ctx.arc(p.x+cw*0.5,p.y-ch*0.38,Math.max(2,ch*0.09),0,Math.PI*2);ctx.fill()}
       }
     }
+    }});
   });
+  /* 深度排序繪製：由遠到近，近物正確遮住遠物（招牌/停放車/行人/車輛） */
+  sceneItems.sort(function(a,b){return b.d-a.d});
+  for(var ri=0;ri<sceneItems.length;ri++)sceneItems[ri].draw();
 
   /* 地面導航引導箭頭（2D，常駐）：沿正確車道每 30m 一個綠色箭頭，
      畫在街景/車輛之後確保可見，轉彎前偏向轉彎方向；開門停靠時仍顯示 */
@@ -4423,6 +4453,7 @@ function sceneryProfile(){return SCENERY[G.route.id]||{heightMul:1,median:false,
 function landmarkSign(text,color,w,h,x,y,z,parent,night,faceSide){
   var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     new THREE.MeshStandardMaterial({map:signTexture(text,color),roughness:0.5,
+      polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
       emissive:0xffffff,emissiveMap:signTexture(text,color),emissiveIntensity:night?0.5:0.06}));
   m.position.set(x,y,z);
   /* faceSide：招牌貼在朝路立面上（與立面平行、文字不鏡像、不切片漂浮） */
@@ -5030,7 +5061,9 @@ function* buildScene3DGen(){
       var variant=textHash%3;
       var key=text+"|"+color+"|"+variant;
       if(!shops[key])shops[key]={text:text,color:color,variant:variant,list:[]};
-      shops[key].list.push(mtx(side*8.95,2.2,z,12.7,4.4,1,side>0?-Math.PI/2:Math.PI/2));
+      /* 店面貼圖在實體牆朝路面 6cm 處（牆內面 8.95）：不與牆共面，
+         避免 z-fighting 閃爍、招牌看似浮在牆前或被牆吞掉 */
+      shops[key].list.push(mtx(side*8.89,2.2,z,12.7,4.4,1,side>0?-Math.PI/2:Math.PI/2));
       shopBacks.push(mtx(side*9.40,2.2,z,0.90,4.4,12.7)); /* 店面實體牆，側面不漂浮 */
       /* 騎樓遮雨棚＋柱列 */
       canopies.push(mtx(side*8.05,3.28,z,1.9,0.13,12.5,0,0,side*0.10));
@@ -5082,6 +5115,7 @@ function* buildScene3DGen(){
     var key=signKeys[ski];
     var s=signs[key];
     var m=new THREE.MeshStandardMaterial({map:signTexture(s.text,s.color),roughness:0.5,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
       emissive:0xffffff,emissiveMap:signTexture(s.text,s.color),emissiveIntensity:(night||twilight)?0.55:0.06});
     yield* instanced(new THREE.PlaneGeometry(1,1),m,s.list,null,false);
     if(ski%3===0)yield 0.80;
@@ -5090,6 +5124,7 @@ function* buildScene3DGen(){
   for(var shi=0;shi<shopKeys.length;shi++){
     var sp=shops[shopKeys[shi]];
     var m=new THREE.MeshStandardMaterial({map:shopTexture(sp.text,sp.color,sp.variant),roughness:0.55,
+      polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
       emissive:0xffffff,emissiveMap:shopTexture(sp.text,sp.color,sp.variant),
       emissiveIntensity:(night||twilight)?0.5:0.07});
     yield* instanced(new THREE.PlaneGeometry(1,1),m,sp.list,null,false);
@@ -5099,6 +5134,7 @@ function* buildScene3DGen(){
   for(var vki=0;vki<vertKeys.length;vki++){
     var vs=vertSigns[vertKeys[vki]];
     var m=new THREE.MeshStandardMaterial({map:vertSignTexture(vs.text,vs.color),roughness:0.5,
+      polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,
       emissive:0xffffff,emissiveMap:vertSignTexture(vs.text,vs.color),
       emissiveIntensity:(night||twilight)?0.55:0.06,side:THREE.DoubleSide});
     yield* instanced(new THREE.PlaneGeometry(1,1),m,vs.list,null,false);
