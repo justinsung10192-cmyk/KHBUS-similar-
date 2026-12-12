@@ -146,8 +146,11 @@
   .mirror-win.left{left:8px}
   .mirror-win.right{right:8px}
   .mirror-canvas{border-radius:9px}
-  .mirror-win span{position:absolute;z-index:1;left:50%;bottom:3px;transform:translateX(-50%);background:rgba(8,32,26,.88);color:#ffd166;
-    font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;white-space:nowrap}
+  /* 標籤縮小置於小窗外側上角（天空區），不遮車側影像也不壓 HUD */
+  .mirror-win span{position:absolute;z-index:1;top:2px;background:rgba(8,32,26,.78);color:#ffd166;
+    font-size:10px;font-weight:800;border-radius:999px;padding:0 6px;white-space:nowrap;line-height:1.6}
+  .mirror-win.left span{left:2px}
+  .mirror-win.right span{right:2px}
   .mirror-win.focus{width:196px;height:104px;border-color:var(--amber)}
   @keyframes blink{from{opacity:1}to{opacity:.45}}
   @keyframes pulseHint{0%,100%{box-shadow:0 0 0 0 rgba(242,160,7,.75)}50%{box-shadow:0 0 0 9px rgba(242,160,7,0)}}
@@ -332,7 +335,7 @@
     <div class="hero">
       <div>
         <h1>選擇路線，開始駕駛</h1>
-        <p>橫式手機觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。</p>
+        <p id="heroSub">橫式手機觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。</p>
       </div>
       <div class="actions">
         <button class="btn" id="tutorialBtn" type="button">新手教學</button>
@@ -340,7 +343,7 @@
         <button class="btn" id="muteBtnMenu" type="button">音效：開</button>
       </div>
     </div>
-    <div class="menu-rotate">建議將手機轉為橫式駕駛（直式也可選路線開始）</div>
+    <div class="menu-rotate" id="menuRotate">建議將手機轉為橫式駕駛（直式也可選路線開始）</div>
     <div class="menu-settings">
     <div class="period-bar">
       <span class="lbl">營運時段</span>
@@ -382,7 +385,7 @@
     </div>
     <div class="routes" id="routeCards"></div>
 
-    <p class="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。路線編號、起訖與站名順序依公開公車資料整理（各路線卡附資料來源連結），實際營運資訊請以官方公告為準；遊戲中的站距為依市區／郊區氛圍的合理估計、時刻表與乘客數為遊戲化設定，非官方數據。操作為橫式手機觸控（可全螢幕／iPhone 建議加入主畫面後開啟），畫面於裝置本機即時渲染。</p>
+    <p class="disclaimer" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。路線編號、起訖與站名順序依公開公車資料整理（各路線卡附資料來源連結），實際營運資訊請以官方公告為準；遊戲中的站距為依市區／郊區氛圍的合理估計、時刻表與乘客數為遊戲化設定，非官方數據。操作為橫式手機觸控（可全螢幕／iPhone 建議加入主畫面後開啟），畫面於裝置本機即時渲染。</p>
   </section>
 
   <!-- ===== 遊戲 ===== -->
@@ -434,7 +437,7 @@
         <div class="progress-labels"><span id="progFrom"></span><span id="progMid"></span><span id="progTo"></span></div>
         <div class="progress"><div class="progress-fill" id="progFill"></div><div class="progress-dots" id="progDots"></div></div>
       </div>
-      <div class="rotate-hint">請將手機轉為橫式，操作區在左右兩側</div>
+      <div class="rotate-hint" id="rotateHint">請將手機轉為橫式，操作區在左右兩側</div>
       <div class="controls">
         <div class="ctl-left">
           <div class="ind-row">
@@ -506,8 +509,8 @@
 <div class="overlay" id="fsGuideOverlay">
   <div class="sheet">
     <h2>全螢幕開啟方式</h2>
-    <p id="fsGuideText" style="line-height:1.75;margin:0">這個瀏覽器不支援網頁全螢幕按鈕。請用瀏覽器選單的「加入主畫面」或「安裝應用程式」，再從主畫面圖示開啟，就會以全螢幕、橫式方向啟動。</p>
-    <p style="line-height:1.75;color:var(--muted);margin:8px 0 0">現在也可以直接玩：畫面已固定填滿可視區，將手機轉為橫式即可駕駛。</p>
+    <p id="fsGuideText" style="line-height:1.75;margin:0">這個瀏覽器目前無法進入全螢幕。請改用支援全螢幕的瀏覽器開啟本頁，再點「全螢幕」。</p>
+    <p id="fsGuideSub" style="line-height:1.75;color:var(--muted);margin:8px 0 0">現在也可以直接玩：畫面已固定填滿可視區，操作區在左右兩側。</p>
     <div class="row-btns"><button class="btn primary" id="fsGuideClose" type="button">知道了</button></div>
   </div>
 </div>
@@ -517,7 +520,7 @@
   <div class="sheet">
     <h2>新手教學</h2>
     <table>
-      <tr><td>操作方式</td><td>橫式手機雙手拇指操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；直式開啟時請轉為橫式。</td></tr>
+      <tr><td>操作方式</td><td id="tutorialOps">橫式手機雙手拇指操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；直式開啟時請將手機轉為橫式。</td></tr>
       <tr><td>1. 起步</td><td>在起站停妥後按中央「開門」載客，等乘客上完、刷卡聲結束，再按「關門」。關門後才能踩油門。</td></tr>
       <tr><td>2. 行駛</td><td>右側油門是類比踏板：輕按／短按小油門緩起步，按住越久油門越深（約 2.6 秒全開），往上滑立即加深、往下滑放輕，全油門猛起步會扣舒適分；煞車輕點微調、長按兩段加深，停靠對齊站牌靠輕點。左側 ◀ ▶ 長按漸進轉向、放開回正，也可拖曳儀表方向盤。注意限速牌與紅綠燈，避開汽機車。</td></tr>
       <tr><td>3. 靠站</td><td>左上會提示下一站距離，進站前按「下一站廣播」（閃爍提示時機最佳）。有人候車或下車鈴響時必須停：先打右燈，靠右切入黃色停靠區，停在站牌旁。</td></tr>
@@ -1532,7 +1535,7 @@ function drawMirror2D(W,H,side){
   var focus=side>0&&G.mirrorFocusUntil&&G.elapsed<G.mirrorFocusUntil;
   var mw=(focus?(portrait?164:196):(portrait?104:124))*u;
   var mh=(focus?(portrait?96:104):(portrait?62:64))*u;
-  var mx=(side<0?8*u:W-8*u-mw),my=(portrait?124:98)*u;
+  var mx=(side<0?8*u:W-8*u-mw),my=(portrait?(cssH<720?118:164):98)*u;
   ctx.save();
   ctx.beginPath();ctx.roundRect(mx,my,mw,mh,10*u);ctx.clip();
   ctx.fillStyle=G.period==="night"?"#1d3355":"#a8dcf2";ctx.fillRect(mx,my,mw,mh*0.45);
@@ -2191,7 +2194,7 @@ var T3={active:false,failed:false,renderer:null,scene:null,camera:null,world:nul
   stopSignTex:null,stopSignCanvas:null,lastStopIdx:-1,lastLedText:"",instTimer:0,
   sun:null,hemi:null,headlight:null,sky:null,follow:null,rain:null,rainPos:null,
   shelter:null,stopZone:null,lightPool:[],waitPool:[],crossPool:[],walkPool:[],
-  runnerMesh:null,jayMesh:null,boardMesh:null,vehicleGroup:null,ownBus:null,mirrorCamL:null,mirrorCamR:null,mirrorRT:null,mirrorBuf:null,mirrorImg:null,mirrorFrame:0,mirrorSide:1,curPR:1,fpsEMA:16,dynTimer:0,
+  runnerMesh:null,jayMesh:null,boardMesh:null,vehicleGroup:null,ownBus:null,mirrorCamL:null,mirrorCamR:null,mirrorRT:null,mirrorBuf:null,mirrorImg:null,mirrorFrame:0,mirrorSide:1,mirrorAimR:0,curPR:1,fpsEMA:16,dynTimer:0,
   signTexCache:{},facadeTex:null,roadTex:null,sideTex:null,glowTex:null,cloudTex:null};
 function qcfg(){return QUALITY[selectedQuality||detectQuality()]}
 function canvasTex(w,h,fn){
@@ -2305,8 +2308,8 @@ function init3D(){
     T3.scene=new THREE.Scene();
     T3.camera=new THREE.PerspectiveCamera(68,16/10,0.1,900);
     T3.camera.rotation.order="YXZ";
-    T3.mirrorCamL=new THREE.PerspectiveCamera(56,256/132,0.1,320);
-    T3.mirrorCamR=new THREE.PerspectiveCamera(56,256/132,0.1,320);
+    T3.mirrorCamL=new THREE.PerspectiveCamera(58,256/132,0.1,320);
+    T3.mirrorCamR=new THREE.PerspectiveCamera(58,256/132,0.1,320);
     T3.mirrorRT=new THREE.WebGLRenderTarget(256,132);
     T3.mirrorBuf=new Uint8Array(256*132*4);
     T3.hemi=new THREE.HemisphereLight(0xcfe8ff,0x5a6b55,0.85);T3.scene.add(T3.hemi);
@@ -2378,18 +2381,18 @@ function buildCabin3D(){
   /* 儀表台 */
   var dash=box(2.5,0.34,0.85,plastic,0,-0.70,-1.18,cabin);dash.rotation.x=0.16;
   box(2.5,0.10,0.30,plastic2,0,-0.42,-1.42,cabin);
-  box(0.72,0.30,0.5,plastic2,-0.52,-0.48,-1.05,cabin); /* 儀表罩 */
+  box(0.72,0.30,0.5,plastic2,-0.52,-0.42,-1.05,cabin); /* 儀表罩 */
   var inst=canvasTex(256,128,function(){});
   T3.instTex=inst.tex;T3.instCanvas=inst.canvas;
   var instPlane=new THREE.Mesh(new THREE.PlaneGeometry(0.58,0.29),
     new THREE.MeshBasicMaterial({map:T3.instTex}));
-  instPlane.position.set(-0.52,-0.46,-0.79);instPlane.rotation.x=-0.12;cabin.add(instPlane);
+  instPlane.position.set(-0.52,-0.40,-0.79);instPlane.rotation.x=-0.12;cabin.add(instPlane);
   /* 方向盤：輪圈、輻條、中心蓋、轉向柱、撥桿 */
-  var wheel=new THREE.Group();wheel.position.set(-0.50,-0.40,-0.80);cabin.add(wheel);T3.wheel=wheel;
-  var rim=new THREE.Mesh(new THREE.TorusGeometry(0.27,0.028,12,40),mat(0x182420,0.55,0.1));
+  var wheel=new THREE.Group();wheel.position.set(-0.50,-0.54,-0.78);cabin.add(wheel);T3.wheel=wheel;
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.026,12,40),mat(0x182420,0.55,0.1));
   wheel.add(rim);
   [-0.9,0.9,3.14].forEach(function(a){
-    var spoke=box(0.05,0.26,0.035,plastic2,Math.sin(a)*0.13,-Math.cos(a)*0.13,0,wheel);
+    var spoke=box(0.04,0.23,0.035,plastic2,Math.sin(a)*0.115,-Math.cos(a)*0.115,0,wheel);
     spoke.rotation.z=a;
   });
   var hub=cyl(0.085,0.085,0.06,plastic2,0,0,0.01,wheel,20);hub.rotation.x=Math.PI/2;
@@ -2701,6 +2704,10 @@ function buildScene3D(){
   var frontLed=new THREE.Mesh(new THREE.PlaneGeometry(1.7,0.30),
     new THREE.MeshBasicMaterial({map:T3.ledTex}));
   frontLed.position.set(0,2.95,-5.36);frontLed.rotation.y=Math.PI;T3.ownBus.add(frontLed);
+  /* 自車降低金屬度，避免後照鏡中背光側車身全黑看不出側面 */
+  T3.ownBus.traverse(function(o){
+    if(o.material&&o.material.metalness>0.4){o.material.metalness=0.15;o.material.roughness=Math.max(o.material.roughness,0.45)}
+  });
   T3.ownBus.visible=false;
   T3.scene.add(T3.ownBus);
   var total=G.stops[G.stops.length-1].pos;
@@ -3026,22 +3033,60 @@ function updateLed3D(){
   g.fillText(text,256,34);
   T3.ledTex.needsUpdate=true;
 }
+/* 3D 儀表只畫圖形化錶盤（速度針、電量條、車門燈、方向燈），不放文字：
+   車速／限速／車門／電量等資訊以中央 HUD 儀表為準，完整可讀、不被方向盤或按鈕遮擋 */
 function updateInst3D(){
   var g=T3.instCanvas.getContext("2d");
   g.fillStyle="#0d1f18";g.fillRect(0,0,256,128);
-  g.fillStyle="#7bf1a8";g.textAlign="center";
-  g.font="800 52px sans-serif";g.fillText(displaySpeed(),70,62);
-  g.font="600 17px sans-serif";g.fillText("km/h",70,92);
-  g.font="700 21px 'PingFang TC','Microsoft JhengHei',sans-serif";g.fillStyle="#eafff5";
-  g.fillText("電量 "+Math.round(G.battery)+"%",178,44);
-  g.fillText(G.doorOpen?"車門開啟":"車門關閉",178,76);
-  g.fillStyle=G.speed>speedLimit()+3?"#ff8a80":"#ffd166";
-  g.fillText("限速 "+speedLimit(),178,106);
+  g.strokeStyle="rgba(123,241,168,.35)";g.lineWidth=2;g.strokeRect(3,3,250,122);
+  /* 速度錶盤（左）：刻度弧＋指針，紅區為超速範圍 */
+  var cx=62,cy=66,r=46,a0=Math.PI*0.75,a1=Math.PI*2.25;
+  var limA=a0+(a1-a0)*clamp(speedLimit()/90,0,1);
+  g.lineCap="round";
+  g.strokeStyle="#2e5546";g.lineWidth=9;
+  g.beginPath();g.arc(cx,cy,r,a0,a1);g.stroke();
+  g.strokeStyle="#d64541";
+  g.beginPath();g.arc(cx,cy,r,limA,a1);g.stroke();
+  g.strokeStyle="#7bf1a8";g.lineWidth=3;
+  for(var ti=0;ti<=9;ti++){
+    var ta=a0+(a1-a0)*ti/9;
+    g.beginPath();
+    g.moveTo(cx+Math.cos(ta)*(r-9),cy+Math.sin(ta)*(r-9));
+    g.lineTo(cx+Math.cos(ta)*(r-3),cy+Math.sin(ta)*(r-3));
+    g.stroke();
+  }
+  var na=a0+(a1-a0)*clamp(displaySpeed()/90,0,1);
+  g.strokeStyle=G.speed>speedLimit()+3?"#ff8a80":"#ffd166";g.lineWidth=5;
+  g.beginPath();g.moveTo(cx-Math.cos(na)*10,cy-Math.sin(na)*10);
+  g.lineTo(cx+Math.cos(na)*(r-12),cy+Math.sin(na)*(r-12));g.stroke();
+  g.fillStyle="#eafff5";g.beginPath();g.arc(cx,cy,6,0,Math.PI*2);g.fill();
+  /* 電量條（右上）：電池外框＋填充 */
+  var bx=138,by=26,bw=92,bh=20;
+  g.strokeStyle="#9fd8c0";g.lineWidth=3;g.strokeRect(bx,by,bw,bh);
+  g.fillStyle="#9fd8c0";g.fillRect(bx+bw+3,by+5,5,bh-10);
+  g.fillStyle=G.battery<25?"#ff8a80":"#2ee6a8";
+  g.fillRect(bx+3,by+3,(bw-6)*clamp(G.battery/100,0,1),bh-6);
+  /* 車門燈（右中）：門形圖示，開門亮綠、關門暗色 */
+  var dx=150,dy=58;
+  g.strokeStyle=G.doorOpen?"#2ee6a8":"#5a7268";g.lineWidth=4;
+  g.strokeRect(dx,dy,26,40);
+  g.beginPath();g.moveTo(dx+13,dy);g.lineTo(dx+13,dy+40);g.stroke();
+  if(G.doorOpen){g.fillStyle="rgba(46,230,168,.35)";g.fillRect(dx+2,dy+2,22,36)}
+  /* 方向燈箭頭（右下）：與 HUD 同步閃爍 */
+  var blink=Math.floor(G.indTimer*2.2)%2===0;
+  [[196,-1,G.indL||G.hazard],[226,1,G.indR||G.hazard]].forEach(function(cfg){
+    g.fillStyle=(cfg[2]&&blink)?"#f2a007":"rgba(255,255,255,.18)";
+    g.beginPath();
+    g.moveTo(cfg[0]+cfg[1]*11,78);g.lineTo(cfg[0]-cfg[1]*7,66);g.lineTo(cfg[0]-cfg[1]*7,90);
+    g.closePath();g.fill();
+  });
   T3.instTex.needsUpdate=true;
 }
 function laneX(lane){return lane*3.4}
-/* 左右後照鏡實際影像：以鏡頭渲染車側後方路況，交替快取到小窗
-   （低畫質每 4 幀更新一側，避免三重渲染拖慢手機幀率） */
+/* 左右後照鏡實際影像：鏡頭在車頭兩側外緣，朝車側後方渲染（看得到車身側面、
+   路緣與後方車流／機車），交替快取到小窗（低畫質每 4 幀更新一側）。
+   注意：three r128 的 setViewport 會乘上 pixelRatio，渲染到 256x132 的
+   render target 時必須除回來，否則影像只剩一小角、其餘空白。 */
 function renderMirrors3D(camX,camZ){
   if(viewMode!==0||!T3.mirrorCamR||!T3.mirrorRT)return;
   T3.mirrorFrame++;
@@ -3055,10 +3100,19 @@ function renderMirrors3D(camX,camZ){
   var cabinWas=T3.cabin.visible,ownWas=T3.ownBus?T3.ownBus.visible:false;
   T3.cabin.visible=false;
   if(T3.ownBus)T3.ownBus.visible=true;
-  cam.position.set(camX+side*2.05,2.62,camZ-1.7);
-  cam.lookAt(camX+side*7.2,1.5,camZ+20);
+  /* 右鏡靠站模式：停妥／開門時平滑轉向外側，看清站牌、候車亭與上下車乘客；
+     行駛中回到朝車側後方，看後方機車與車流 */
+  var st=nextStop();
+  var atStop=side>0&&((G.doorOpen&&G.servingIdx===G.nextIdx)||
+    (G.speed<1&&st&&Math.abs(G.pos-st.pos)<=38));
+  T3.mirrorAimR+=((atStop?1:0)-T3.mirrorAimR)*0.22;
+  var aim=side>0?T3.mirrorAimR:0;
+  cam.position.set(camX+side*1.62,2.55,camZ-1.85);
+  cam.lookAt(camX+side*(3.1+aim*3.95),0.88-aim*0.11,camZ+16-aim*8.5);
+  var pr=T3.renderer.getPixelRatio()||1;
   T3.renderer.setRenderTarget(T3.mirrorRT);
-  T3.renderer.setViewport(0,0,256,132);
+  T3.renderer.setScissorTest(false);
+  T3.renderer.setViewport(0,0,256/pr,132/pr);
   T3.renderer.render(T3.scene,cam);
   T3.renderer.readRenderTargetPixels(T3.mirrorRT,0,0,256,132,T3.mirrorBuf);
   T3.renderer.setRenderTarget(null);
@@ -3516,17 +3570,40 @@ function lockLandscape(){
     }
   }catch(e){}
 }
-function showFsGuide(){
+/* 裝置類型：全螢幕引導與轉向提示文案依裝置區分（桌面不顯示手機文案） */
+function deviceKind(){
   var ua=navigator.userAgent||"";
-  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-  var isAndroid=/Android/i.test(ua);
-  var inApp=/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
-  var text;
-  if(isIOS)text="這個瀏覽器不支援網頁全螢幕按鈕（iOS Safari 的限制）。請用 Safari 的「分享」→「加入主畫面」，再從主畫面圖示開啟，就會以全螢幕、橫式方向啟動。";
-  else if(inApp)text="目前在 App 內建瀏覽器中，無法直接全螢幕。請用右上角選單選擇「以瀏覽器開啟」，再點全螢幕按鈕；或將本頁加入主畫面後從圖示開啟。";
-  else if(isAndroid)text="這個瀏覽器目前無法進入全螢幕（可能被瀏覽器或裝置設定阻擋）。請用 Chrome 選單的「加入主畫面」或「安裝應用程式」，再從主畫面圖示開啟，即可全螢幕橫式駕駛。";
-  else text="這個瀏覽器目前無法進入全螢幕（可能被瀏覽器設定、權限或嵌入框架阻擋）。請改用瀏覽器選單的「加入主畫面」／「安裝應用程式」，或換一個支援全螢幕的瀏覽器開啟本頁。";
+  if(/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua))return"inapp";
+  if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";
+  if(/Android/i.test(ua))return"android";
+  return"desktop";
+}
+function applyDeviceCopy(){
+  if(deviceKind()!=="desktop")return;
+  $("heroSub").textContent="橫式觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。";
+  $("menuRotate").textContent="建議將視窗拉寬為橫式駕駛（直式也可選路線開始）";
+  $("rotateHint").textContent="請將視窗拉寬為橫式，操作區在左右兩側";
+  $("tutorialOps").textContent="橫式雙手操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；視窗太窄時請拉寬為橫式。";
+  var d=$("disclaimer");
+  d.textContent=d.textContent.replace("操作為橫式手機觸控（可全螢幕／iPhone 建議加入主畫面後開啟）","操作為橫式觸控（可全螢幕）");
+}
+function showFsGuide(){
+  var kind=deviceKind(),text,sub;
+  if(kind==="ios"){
+    text="這個瀏覽器不支援網頁全螢幕按鈕（iOS Safari 的限制）。請用 Safari 的「分享」→「加入主畫面」，再從主畫面圖示開啟，就會以全螢幕、橫式方向啟動。";
+    sub="現在也可以直接玩：畫面已固定填滿可視區，將手機轉為橫式即可駕駛。";
+  }else if(kind==="android"){
+    text="這個瀏覽器目前無法進入全螢幕（可能被瀏覽器或裝置設定阻擋）。請用 Chrome 選單的「安裝應用程式」或「加入主畫面」，再從主畫面圖示開啟，即可全螢幕橫式駕駛；或改用 Chrome 開啟本頁再點「全螢幕」。";
+    sub="現在也可以直接玩：畫面已固定填滿可視區，將手機轉為橫式即可駕駛。";
+  }else if(kind==="inapp"){
+    text="目前在 App 內建瀏覽器中，無法直接全螢幕。請用右上角選單選擇「以瀏覽器開啟」，再點全螢幕按鈕。";
+    sub="現在也可以直接玩：畫面已固定填滿可視區，將手機轉為橫式即可駕駛。";
+  }else{
+    text="這個瀏覽器目前無法進入全螢幕（可能被瀏覽器設定、權限或嵌入框架阻擋）。請先點一下頁面再按 F11（Mac：Control＋Command＋F）進入瀏覽器全螢幕，或改用 Chrome／Edge 開啟本頁再點「全螢幕」。";
+    sub="現在也可以直接玩：畫面已固定填滿瀏覽器可視區，操作區在左右兩側。";
+  }
   $("fsGuideText").textContent=text;
+  $("fsGuideSub").textContent=sub;
   $("fsGuideOverlay").classList.add("show");
 }
 function toggleFullscreen(){
@@ -3865,6 +3942,7 @@ $("eventBtnB").addEventListener("click",function(){resolvePassengerEvent("B")});
   paintQ();
 })();
 if(storeGet("khbus_muted")==="1"){audio.muted=true;$("muteBtn").textContent="音效：關";$("muteBtnMenu").textContent="音效：關"}
+applyDeviceCopy();
 renderRoutes();
 </script>
 </body>
