@@ -628,7 +628,7 @@
         <p class="legal-meta">生效日期：2026 年 12 月 12 日　・　版本：1.0　・　經營者：宋明仁</p>
         <h3>一、非官方聲明</h3>
         <p>本遊戲為非官方模擬作品，與高雄市政府交通局及各客運業者（漢程客運、南台灣客運、港都客運、統聯客運等）無任何隸屬、合作或授權關係，遊戲內出現的路線編號、站名與地名僅用於識別與說明。</p>
-        <p>四條路線（168東、紅33明誠幹線、黃2C黃線先導公車、83一心自強幹線）的站名與站序，於 2026 年 12 月 12 日依公開公車資訊交叉查證（主要站序來源為優雅通勤，其資料介接交通部 TDX 運輸資料流通服務平臺；並與雲端公車、Bus+、維基百科等公開資料比對，非官方頁面），來源連結見「站序與來源」分頁。遊戲僅取全線一段連續區間駕駛，站距、時刻表、乘客數與街景均為遊戲估計與程式建模近似，非官方數據、非實景照片。</p>
+        <p>四條路線（168東、紅33明誠幹線、黃2C黃線先導公車、83一心自強幹線）的站名與站序，於 2026 年 12 月 12 日依公開公車資訊交叉查證（主要站序來源為優雅通勤，其資料介接交通部 TDX 運輸資料流通服務平臺；並與雲端公車、Bus+、維基百科等公開資料比對，非官方頁面），來源連結見「站序與來源」分頁。四條路線均為全線可駕駛（168東為金獅湖站出發繞行回金獅湖站的完整環線，紅33、黃2C、83為全線去程），站距、時刻表、乘客數與街景均為遊戲估計與程式建模近似，非官方數據、非實景照片。</p>
         <h3>二、免責聲明</h3>
         <p>本遊戲內容僅供娛樂與學習，不得作為實際搭乘、駕駛或營運調度的依據。實際路線、站位、班次與票價以高雄市政府交通局及各業者官方公告為準；因依賴本遊戲資訊所生之損失，經營者不負賠償責任。</p>
         <p>本遊戲依「現況」提供，不保證無中斷、無錯誤或與實際營運完全一致；經營者得隨時更新、修改或停止提供本遊戲。</p>
@@ -862,35 +862,34 @@
 "use strict";
 /* ================= 路線資料（站名與順序依公開公車資料查證） ================= */
 var ROUTES=[
- {id:"168",badge:"168東",name:"168東 順時針環線",cls:"",difficulty:"入門",traffic:0.7,mix:{student:0.30,worker:0.22,elder:0.16,parent:0.10,shopper:0.10,phone:0.12},
-  full:"全線去程：金獅湖站→愛之船國賓站 43 站；返程愛之船國賓站→金獅湖站 27 站（漢程客運・順時針環線）",seg:"去程第 1–18 站",
-  desc:"遊戲區間為去程前段連續站段：漢神巨蛋、凹子底、大順路至樹德家商，非全線。",theme:"市區環線・學校與醫院",
-  landmarks:["漢神巨蛋","捷運凹子底站","好市多","大順鼎山街口","樹德家商"],
-  roads:["天祥一路","天祥一路","民族一路","民族一路","民族一路","新莊一路","博愛二路","博愛二路","博愛二路","博愛二路","大順一路","大順一路","大順一路","大順二路","大順二路","大順二路","大順二路","大順二路"],
-  turns:{5:"R",6:"L",10:"L"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",source2:"https://yunbus.tw/lite/route.php?id=KHH2071",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
-  stops:["金獅湖站","天祥一路","民族一路口","興隆寺","北極殿(左營)","新莊國小","漢神巨蛋","捷運巨蛋站","明誠路口(博愛二路)","捷運凹子底站(輕軌愛河之心站)","大順一路(好市多)","慈濟靜思堂(龍華國中)","大順民族路口","大順鼎山街口","大順二路","建工路口(高雄高工)","正興國小","樹德家商"]},
- {id:"33",badge:"紅33明誠幹線",name:"紅33 明誠幹線",cls:"red",difficulty:"標準",traffic:1.0,mix:{student:0.28,worker:0.26,elder:0.14,parent:0.10,shopper:0.10,phone:0.12},
-  full:"全線去程：先勝路口→鳳山商工 47 站（南台灣客運・明誠幹線）；返程鳳山商工經臺鐵鳳山站回先勝路口 52 站",seg:"去程第 24–47 站",
-  desc:"遊戲區間為去程後段連續站段：凹子底、忠言路、明誠路、本館路至鳳山商工，非全線。",theme:"美術館・明誠路・鳳山",
-  landmarks:["捷運凹子底站","龍華國中","大樂民族店","三民高中","鳳山商工"],
-  roads:["博愛二路","忠言路","忠言路","忠言路","自由二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠一路","明誠一路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","建國路三段","建國路三段","建國路三段"],
-  turns:{1:"L",4:"R",5:"L",13:"R",21:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",source2:"https://busplus.app/kaohsiung/bus/833-%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",sourceName:"優雅通勤（資料介接交通部 TDX）＋Bus+",
-  stops:["捷運凹子底站(輕軌愛河之心站)","忠言路","南屏別院","龍華國中(忠言路口)","明誠路口(自由二路)","河堤公園(明誠二路)","河堤路口(明誠二路)","大樂民族店","鼎中路口","明誠鼎山街口","莊敬公園","三民高中(明誠一路)","本館路(殯葬管理處)","球場路口","文明巷","芳城市餐廳","正德佛堂","耶穌聖名堂","大華里(本館路)","濱山街口","文衡路口","青年路口(建國路三段)","鳳山商工(建國路三段)","鳳山商工"]},
- {id:"2",badge:"黃2C",name:"黃2C 黃線先導公車",cls:"blue",difficulty:"入門",traffic:0.85,mix:{student:0.30,worker:0.24,elder:0.16,parent:0.12,shopper:0.08,phone:0.10},
-  full:"全線去程：前鎮高中→忠誠路口 33 站（港都客運・捷運黃線先導公車）；返程忠誠路口→小港站 45 站",seg:"去程第 14–33 站",
-  desc:"遊戲區間為去程後段連續站段：瑞豐站、衛武營、澄清路至忠誠路口，非全線。",theme:"衛武營・澄清湖・長庚醫院",
-  landmarks:["衛武營都會公園","建軍站","鳳山行政中心","正修科大","長庚醫院","澄清湖棒球場"],
-  roads:["瑞隆路","瑞隆東路","瑞隆東路","南京路","南京路","南京路","國泰路二段","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路"],
-  turns:{3:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E9%BB%832C",source2:"https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E9%BB%83%E7%B7%9A%E5%85%88%E5%B0%8E%E5%85%AC%E8%BB%8A",sourceName:"優雅通勤（資料介接交通部 TDX）＋維基百科",
-  stops:["瑞豐站(瑞隆路)","瑞隆東路","南京瑞隆東路口","鳳新高中(南京路)","衛武營都會公園(南京路)","建軍站(捷運衛武營站)","國軍高雄總醫院","鳳山行政中心(澄清路)","臺鐵正義站(澄清路)","覺民路口(澄清路)","褒揚街口","澄清路","澄清澄和路口","大華里(澄清路)","正修科大(澄清湖)","長庚復健大樓","長庚醫院","勞工育樂中心","澄清湖棒球場","忠誠路口"]},
- {id:"83",badge:"83一心自強幹線",name:"83 一心自強幹線",cls:"purple",difficulty:"標準",traffic:1.1,
-  mix:{student:0.34,worker:0.24,elder:0.10,parent:0.08,shopper:0.16,phone:0.08},
-  full:"全線去程：中崙四路→高雄車站(中山路) 46 站（統聯客運・一心自強幹線）；返程 45 站",seg:"去程第 16–37 站",
-  desc:"遊戲區間為去程中段連續站段：瑞豐站、瑞祥高中、一心路、大遠百至高雄女中，非全線。",theme:"學校・商圈・港區",
-  landmarks:["瑞祥高中","輕軌籬仔內站","三多商圈","大遠百","八五大樓","高雄女中"],
-  roads:["瑞隆路","瑞隆路","永豐路","永豐路","公正路","公正路","班超路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心二路","三多四路","三多四路","自強三路","自強三路","自強三路","自強二路","自強二路"],
-  turns:{1:"R",3:"L",6:"L",7:"R",17:"R"},source:"https://www.busnow.app/routes/Kaohsiung/83",source2:"https://yunbus.tw/lite/route.php?id=KHH83",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
-  stops:["瑞豐站(瑞隆路)","永豐路口","永豐崗山南街口","公正路口","南正二路口","瑞祥國小","瑞祥高中(班超路)","輕軌籬仔內站(一心一路)","和平二路口","聯勤大樓","沱江街口","愛群社區","復興三路口","林森三路口","捷運三多商圈站(一心二路)","大遠百百貨(捷運三多商圈站)","自強三路口(三多四路)","八五大樓","成功國小","苓雅市場","海邊青年路口(輕軌光榮碼頭站)","高雄女中(英雄路)"]}
+ {id:"168",badge:"168東",name:"168東 順時針環線",cls:"",difficulty:"進階",traffic:0.7,mix:{"student": 0.3, "worker": 0.22, "elder": 0.16, "parent": 0.1, "shopper": 0.1, "phone": 0.12},
+  full:"全線環線：金獅湖站出發，經漢神巨蛋、大順路、科工館、文化中心、四維路、漢神百貨、愛之船國賓站、愛河、美術館、凹子底，繞行回金獅湖站，共 69 站（漢程客運・順時針環線；TDX 將環線分為金獅湖站→愛之船國賓站 43 站與愛之船國賓站→金獅湖站 27 站兩段，本遊戲合併為完整一圈）",seg:"全線環線 69 站",
+  desc:"全線可駕駛：金獅湖站出發繞行一圈回金獅湖站結算。「大順鼎山街口」站名依雲端公車，優雅通勤（TDX）作「家樂福鼎山店」。",theme:"市區環線・學校與醫院",
+  landmarks:["金獅湖", "漢神巨蛋", "好市多", "樹德家商", "臺鐵科工館站", "高雄文化中心", "漢神百貨", "愛之船國賓站", "高雄市立美術館"],
+  roads:["鼎力路", "天祥一路", "天祥一路", "民族一路", "民族一路", "民族一路", "新莊一路", "博愛二路", "博愛二路", "博愛二路", "博愛二路", "大順一路", "大順一路", "大順一路", "大順二路", "大順二路", "大順二路", "大順二路", "大順三路", "大順三路", "建國一路", "建國一路", "建國一路", "建國一路", "和平一路", "和平一路", "和平一路", "同慶路", "凱旋二路", "凱旋二路", "四維二路", "四維二路", "四維二路", "四維二路", "四維三路", "四維三路", "四維三路", "四維四路", "四維四路", "自強三路", "自強三路", "五福三路", "河東路", "自強二路", "自強二路", "自強一路", "七賢二路", "成功一路", "河西一路", "同盟三路", "同盟三路", "同盟三路", "同盟三路", "同盟三路", "美術東二路", "美術館路", "美術東一路", "大順一路", "大順一路", "大順一路", "博愛二路", "博愛二路", "博愛二路", "新莊一路", "民族一路", "民族一路", "民族一路", "天祥一路", "天祥一路"],
+  turns:{1:"R",5:"R",6:"L",10:"L",20:"R",24:"L",27:"R",28:"R",30:"R",39:"R",41:"L",42:"R",46:"L",48:"L",49:"R",54:"L",57:"R",60:"L",63:"R",64:"L",67:"R"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",source2:"https://yunbus.tw/lite/route.php?id=KHH2071",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
+  stops:["金獅湖站", "天祥一路", "民族一路口", "興隆寺", "北極殿(左營)", "新莊國小", "漢神巨蛋", "捷運巨蛋站", "明誠路口(博愛二路)", "捷運凹子底站(輕軌愛河之心站)", "大順一路(好市多)", "慈濟靜思堂(龍華國中)", "大順民族路口", "大順鼎山街口", "大順二路", "建工路口(高雄高工)", "正興國小", "樹德家商", "大順覺民路口(科工館)", "臺鐵科工館站", "憲政路口", "聖功醫院", "道明中學", "凱旋路口", "和平一路", "捷運文化中心站", "高雄文化中心(和平一路)", "同慶路", "輕軌凱旋公園站(民生醫院)", "輕軌衛生局站(凱旋二路)", "長青服務中心", "廣東一街口", "光華路口(四維二路)", "復華中學", "市政大樓(四維三路)", "忠孝路口(四維三路)", "苓雅國中", "中華四路口", "自強三路口(四維四路)", "苓雅市場", "漢神百貨", "高雄女中(真愛碼頭)", "愛之船國賓站", "台灣銀行(健保署)", "自強中正路口", "七賢二路口(自強一路)", "成功一路口", "河南二路口", "河濱國小", "同盟三路", "中都磚窯廠(川東里)", "河邊里", "河西華安街口", "願景橋", "美術園區", "美術館(中華藝校)", "市立聯合醫院", "裕誠路口(大順一路)", "龍德路口(大順一路)", "捷運凹子底站(輕軌愛河之心站)", "明誠路口(博愛二路)", "捷運巨蛋站", "漢神巨蛋", "新莊國小", "北極殿(左營)", "興隆寺", "民族一路口", "天祥一路", "金獅湖站"]},
+ {id:"33",badge:"紅33明誠幹線",name:"紅33 明誠幹線",cls:"red",difficulty:"進階",traffic:1.0,mix:{"student": 0.28, "worker": 0.26, "elder": 0.14, "parent": 0.1, "shopper": 0.1, "phone": 0.12},
+  full:"全線去程：先勝路口→鳳山商工 47 站（南台灣客運・明誠幹線）；返程鳳山商工經臺鐵鳳山站、北門、建國新城回先勝路口 52 站。去程終點依 TDX 站序為鳳山商工，臺鐵鳳山站為返程首站",seg:"全線去程 47 站",
+  desc:"全線可駕駛：左營先勝路口經果貿社區、內惟、美術館、凹子底、明誠路、本館路至鳳山商工結算。",theme:"左營・美術館・明誠路・鳳山",
+  landmarks:["果貿社區", "海青工商", "臺鐵美術館站", "高雄市立美術館", "捷運凹子底站", "大樂民族店", "三民高中", "鳳山商工"],
+  roads:["先勝路", "介壽路", "介壽路", "左營大路", "中華一路", "中華一路", "九如四路", "九如四路", "九如四路", "九如四路", "九如四路", "青海路", "青海路", "青海路", "青海路", "美術東二路", "美術館路", "明誠四路", "明誠四路", "明誠三路", "明誠三路", "明誠三路", "明誠三路", "博愛二路", "忠言路", "忠言路", "忠言路", "自由二路", "明誠二路", "明誠二路", "明誠二路", "明誠二路", "明誠二路", "明誠二路", "明誠一路", "明誠一路", "本館路", "本館路", "本館路", "本館路", "本館路", "本館路", "本館路", "本館路", "建國路三段", "建國路三段", "建國路三段"],
+  turns:{1:"R",3:"L",6:"L",11:"R",15:"L",17:"R",23:"R",24:"L",27:"R",28:"L",36:"R",44:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",source2:"https://busplus.app/kaohsiung/bus/833-%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",sourceName:"優雅通勤（資料介接交通部 TDX）＋Bus+",
+  stops:["先勝路口", "介壽路(左營海軍軍區)", "左營南站", "海青工商", "果貿社區", "前鋒社區", "銘傳路口(九如四路)", "逢甲路口(九如四路)", "葆禎路口", "日昌路口", "內惟派出所", "高雄電台", "大榮高中", "臺鐵美術館站(青海路)", "青海美術南二路口", "美術園區", "高雄市立美術館", "美術東四路口(明誠四路)", "美術東六街口(明誠四路)", "中華路口(明誠三路)", "龍勝路口(凹子底公園)", "高等法院", "南屏路", "捷運凹子底站(輕軌愛河之心站)", "忠言路", "南屏別院", "龍華國中(忠言路口)", "明誠路口(自由二路)", "河堤公園(明誠二路)", "河堤路口(明誠二路)", "大樂民族店", "鼎中路口", "明誠鼎山街口", "莊敬公園", "三民高中(明誠一路)", "本館路(殯葬管理處)", "球場路口", "文明巷", "芳城市餐廳", "正德佛堂", "耶穌聖名堂", "大華里(本館路)", "濱山街口", "文衡路口", "青年路口(建國路三段)", "鳳山商工(建國路三段)", "鳳山商工"]},
+ {id:"2",badge:"黃2C",name:"黃2C 黃線先導公車",cls:"blue",difficulty:"標準",traffic:0.85,mix:{"student": 0.3, "worker": 0.24, "elder": 0.16, "parent": 0.12, "shopper": 0.08, "phone": 0.1},
+  full:"全線去程：前鎮高中→忠誠路口 33 站（港都客運・捷運黃線先導公車）；返程忠誠路口經前鎮高中延駛小港站 45 站（C 線返程終點為小港站，去程起點為前鎮高中）",seg:"全線去程 33 站",
+  desc:"全線可駕駛：前鎮高中經五甲、瑞豐站、衛武營、澄清路、長庚醫院至忠誠路口結算。",theme:"五甲・衛武營・澄清湖・長庚醫院",
+  landmarks:["前鎮高中", "福誠高中", "五甲市場", "衛武營都會公園", "建軍站", "鳳山行政中心", "正修科大", "長庚醫院", "澄清湖棒球場"],
+  roads:["鎮中路", "中山四路", "五甲三路", "五甲三路", "五甲二路", "五甲二路", "五甲二路", "五甲二路", "五甲二路", "五甲二路", "鳳南路", "永豐路", "永豐路", "瑞隆路", "瑞隆東路", "瑞隆東路", "南京路", "南京路", "南京路", "國泰路二段", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路"],
+  turns:{1:"R",2:"L",10:"L",11:"R",13:"L",16:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E9%BB%832C",source2:"https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E5%B8%82%E6%8D%B7%E9%81%8B%E9%BB%83%E7%B7%9A%E5%85%88%E5%B0%8E%E5%85%AC%E8%BB%8A",sourceName:"優雅通勤（資料介接交通部 TDX）＋維基百科",
+  stops:["前鎮高中", "捷運前鎮高中站", "福誠高中", "五甲三誠路口", "五甲", "協善堂", "五甲市場", "五甲農會", "五甲派出所", "五甲國小", "鳳南路", "永豐崗山南街口", "永豐路口", "瑞豐站(瑞隆路)", "瑞隆東路", "南京瑞隆東路口", "鳳新高中(南京路)", "衛武營都會公園(南京路)", "建軍站(捷運衛武營站)", "國軍高雄總醫院", "鳳山行政中心(澄清路)", "臺鐵正義站(澄清路)", "覺民路口(澄清路)", "褒揚街口", "澄清路", "澄清澄和路口", "大華里(澄清路)", "正修科大(澄清湖)", "長庚復健大樓", "長庚醫院", "勞工育樂中心", "澄清湖棒球場", "忠誠路口"]},
+ {id:"83",badge:"83一心自強幹線",name:"83 一心自強幹線",cls:"purple",difficulty:"進階",traffic:1.1,mix:{"student": 0.34, "worker": 0.24, "elder": 0.1, "parent": 0.08, "shopper": 0.16, "phone": 0.08},
+  full:"全線去程：中崙四路→高雄車站(中山路) 46 站（統聯客運・一心自強幹線）；返程高雄車站(中山路)→中崙四路 45 站",seg:"全線去程 46 站",
+  desc:"全線可駕駛：中崙社區出發，經鳳甲、瑞豐站、瑞祥高中、一心路、大遠百、八五大樓、高雄女中、自強路、七賢路至高雄車站結算。",theme:"中崙・學校・商圈・港區・高雄車站",
+  landmarks:["中崙社區", "鳳翔國小", "瑞祥高中", "輕軌籬仔內站", "大遠百", "八五大樓", "高雄女中", "高雄中學", "高雄車站"],
+  roads:["中崙四路", "中崙一路", "中崙二路", "中崙二路", "中崙五路", "保南二路", "保雅路", "保華路", "保華路", "鳳甲路", "鳳甲路", "鳳甲路", "鳳甲路", "鳳南路", "瑞隆東路", "瑞隆路", "瑞隆路", "永豐路", "永豐路", "公正路", "公正路", "班超路", "一心一路", "一心一路", "一心一路", "一心一路", "一心一路", "一心一路", "一心一路", "一心二路", "三多四路", "三多四路", "自強三路", "自強三路", "自強三路", "自強二路", "自強二路", "自強二路", "自強二路", "自強二路", "自強二路", "自強一路", "七賢二路", "七賢二路", "建國三路", "中山路"],
+  turns:{1:"R",4:"L",9:"R",13:"L",14:"R",16:"R",18:"L",21:"L",22:"R",32:"R",42:"L",44:"L"},source:"https://www.busnow.app/routes/Kaohsiung/83",source2:"https://yunbus.tw/lite/route.php?id=KHH83",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
+  stops:["中崙四路", "中崙一路", "中崙二路一", "中崙二路二", "中崙五路", "保南二路", "保雅路", "保安公園", "保華路口", "京城花園", "鳳甲二街", "鳳甲公兒二公園", "鳳翔國小", "鳳南路", "瑞福路口", "瑞豐站(瑞隆路)", "永豐路口", "永豐崗山南街口", "公正路口", "南正二路口", "瑞祥國小", "瑞祥高中(班超路)", "輕軌籬仔內站(一心一路)", "和平二路口", "聯勤大樓", "沱江街口", "愛群社區", "復興三路口", "林森三路口", "捷運三多商圈站(一心二路)", "大遠百百貨(捷運三多商圈站)", "自強三路口(三多四路)", "八五大樓", "成功國小", "苓雅市場", "海邊青年路口(輕軌光榮碼頭站)", "高雄女中(英雄路)", "五福路口(自強二路)", "自強派出所", "前金國小(自強二路)", "自強中正路口", "七賢二路口(自強一路)", "自強路口", "中華路口(七賢二路)", "高雄中學", "高雄車站(中山路)"]}
 ];
 var SIGNS=["早餐店","手搖飲","藥局","便利商店","麵包坊","牛肉麵","機車行","花店","書局","雞排","豆漿店","眼鏡行","洗衣店","水果攤","咖啡","便當店"];
 var DIST_FACTOR=2.3; /* 遊戲距離推進倍率，讓站距節奏適合遊玩 */
@@ -916,7 +915,7 @@ var COMPLAINTS={
 var selectedPeriod="offpeak";
 function zoneForStop(name){
   if(/百貨|巨蛋|新堀江|夜市|市場|商圈|大遠百|新光|三鳳中街/.test(name))return"commercial";
-  if(/國小|中學|高中|家商|工商|大學|學校|女中/.test(name))return"school";
+  if(/國小|國中|中學|高中|家商|商工|工商|科大|大學|學校|女中/.test(name))return"school";
   if(/公園|美術|凹子底|文化中心|金獅湖|愛河|蓮池/.test(name))return"park";
   if(/碼頭|夢時代|八五|港|真愛/.test(name))return"harbor";
   if(/車站|捷運|輕軌|臺鐵/.test(name))return"transit";
@@ -1116,7 +1115,7 @@ function roadAtPos(pos){
 }
 /* 依路段實際寬度配置中央分隔島：寬幹道有分隔島，窄路（公正/班超/忠誠等）沒有 */
 function roadProfile(name){
-  var wide=/民族|博愛|大順|成功|五福|中山|中華|瑞隆|永豐|一心|三多|自強|天祥|澄清|明誠|本館|建國|南京/.test(name||"");
+  var wide=/民族|博愛|大順|成功|五福|中山|中華|瑞隆|永豐|一心|三多|自強|天祥|澄清|明誠|本館|建國|南京|鳳南|五甲|青海|九如|七賢|四維|凱旋|和平|同盟|左營大路|鼎力/.test(name||"");
   return{median:wide,wide:wide};
 }
 function isTrunkRoad(name){return roadProfile(name).median}
@@ -3461,9 +3460,12 @@ function routeMatrix(m){
 }
 function instanced(geo,material,matrices,colors,shadow){
   if(!matrices.length)return null;
-  var chunkKeys=matrices.map(function(m){return Math.floor(-m.elements[14]/200)});
-  matrices=matrices.map(routeMatrix);
   /* 依路段分塊，讓視錐外/霧外區塊可被裁切（LOD） */
+  var sMin=1e18,sMax=-1e18;
+  matrices.forEach(function(m){var sv=-m.elements[14];if(sv<sMin)sMin=sv;if(sv>sMax)sMax=sv});
+  var chunkLen=600; /* 固定 600m 分塊：包圍球夠小，視錐裁切才有效 */
+  var chunkKeys=matrices.map(function(m){return Math.floor((-m.elements[14]-sMin)/chunkLen)});
+  matrices=matrices.map(routeMatrix);
   var chunks={};
   matrices.forEach(function(m,i){
     var key=chunkKeys[i];
@@ -3473,9 +3475,9 @@ function instanced(geo,material,matrices,colors,shadow){
   Object.keys(chunks).forEach(function(key){
     var idxs=chunks[key];
     var chunkGeo=geo.clone();
-    var chunkCenter=worldFromRoute(parseInt(key,10)*200+100,0);
+    var chunkCenter=worldFromRoute(sMin+parseInt(key,10)*chunkLen+chunkLen/2,0);
     chunkGeo.boundingSphere=new THREE.Sphere(
-      new THREE.Vector3(chunkCenter.x,12,chunkCenter.z),215);
+      new THREE.Vector3(chunkCenter.x,12,chunkCenter.z),chunkLen/2+60);
     var im=new THREE.InstancedMesh(chunkGeo,material,idxs.length);
     idxs.forEach(function(srcI,i){
       im.setMatrixAt(i,matrices[srcI]);
@@ -3502,20 +3504,35 @@ var SCENERY={
  "168":{heightMul:0.92,median:true,signs:["補習班","早餐店","藥局","文具店","麵包坊","診所"],
   landmarks:{"金獅湖站":["lake","金獅湖"],"漢神巨蛋":["dome","漢神巨蛋",1],"捷運巨蛋站":["mrt","捷運巨蛋站",1],
    "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"大順一路(好市多)":["warehouse","好市多",1],
-   "大順鼎山街口":["mall","大順鼎山街口",1],"樹德家商":["school","樹德家商",1],"新莊國小":["school","新莊國小",1]}},
+   "大順鼎山街口":["mall","大順鼎山街口",1],"樹德家商":["school","樹德家商",1],"新莊國小":["school","新莊國小",1],
+   "臺鐵科工館站":["station","臺鐵科工館站",1],"道明中學":["school","道明中學",1],
+   "捷運文化中心站":["mrt","捷運文化中心站",-1],"高雄文化中心(和平一路)":["park","高雄文化中心",-1],
+   "輕軌凱旋公園站(民生醫院)":["rail","輕軌凱旋公園站",-1],"市政大樓(四維三路)":["residential","四維行政中心",1],
+   "苓雅市場":["market","苓雅市場",1],"漢神百貨":["mall","漢神百貨",1],"高雄女中(真愛碼頭)":["school","高雄女中",-1],
+   "愛之船國賓站":["park","愛河・愛之船",-1],"美術館(中華藝校)":["park","高雄市立美術館",-1],
+   "市立聯合醫院":["hospital","市立聯合醫院",1],"中都磚窯廠(川東里)":["residential","中都磚窯廠",1]}},
  "33":{heightMul:1.0,median:true,signs:["早餐店","藥局","文具店","便當店","機車行","咖啡"],
-  landmarks:{"捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"龍華國中(忠言路口)":["school","龍華國中",1],
+  landmarks:{"先勝路口":["residential","左營軍區・先勝路",1],"海青工商":["school","海青工商",1],
+   "果貿社區":["residential","果貿社區",1],"大榮高中":["school","大榮高中",1],
+   "臺鐵美術館站(青海路)":["station","臺鐵美術館站",-1],"高雄市立美術館":["park","高雄市立美術館",-1],
+   "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"龍華國中(忠言路口)":["school","龍華國中",1],
    "大樂民族店":["mall","大樂民族店",1],"三民高中(明誠一路)":["school","三民高中",1],"鳳山商工":["school","鳳山商工",1]}},
  "2":{heightMul:0.95,median:true,signs:["早餐店","藥局","便當店","手搖飲","診所","水果攤"],
-  landmarks:{"鳳新高中(南京路)":["school","鳳新高中",1],"衛武營都會公園(南京路)":["park","衛武營都會公園",-1],
-   "建軍站(捷運衛武營站)":["mrt","捷運衛武營站",-1],"鳳山行政中心(澄清路)":["residential","鳳山行政中心",1],
+  landmarks:{"前鎮高中":["school","前鎮高中",1],"捷運前鎮高中站":["mrt","捷運前鎮高中站",-1],
+   "福誠高中":["school","福誠高中",1],"五甲市場":["market","五甲市場",1],"五甲國小":["school","五甲國小",1],
+   "鳳新高中(南京路)":["school","鳳新高中",1],"衛武營都會公園(南京路)":["park","衛武營都會公園",-1],
+   "建軍站(捷運衛武營站)":["mrt","捷運衛武營站",-1],"國軍高雄總醫院":["hospital","國軍高雄總醫院",1],
+   "鳳山行政中心(澄清路)":["residential","鳳山行政中心",1],"臺鐵正義站(澄清路)":["station","臺鐵正義站",-1],
    "正修科大(澄清湖)":["school","正修科大",1],"長庚醫院":["hospital","長庚醫院",1],"澄清湖棒球場":["park","澄清湖棒球場",-1]}},
  "83":{heightMul:1.08,median:true,signs:["早餐店","文具店","補習班","手搖飲","藥局","雞排","便利商店"],
-  landmarks:{"瑞豐站(瑞隆路)":["residential","中崙・瑞豐住宅區",1],"瑞祥國小":["school","瑞祥國小",-1],
+  landmarks:{"中崙四路":["residential","中崙社區",1],"保安公園":["park","保安公園",-1],"鳳翔國小":["school","鳳翔國小",1],
+   "瑞豐站(瑞隆路)":["residential","瑞豐站",1],"瑞祥國小":["school","瑞祥國小",-1],
    "瑞祥高中(班超路)":["school","瑞祥高中",-1],"輕軌籬仔內站(一心一路)":["rail","輕軌籬仔內站",-1],
    "捷運三多商圈站(一心二路)":["mrt","捷運三多商圈站",1],"大遠百百貨(捷運三多商圈站)":["mall","大遠百",-1],
    "八五大樓":["tower","八五大樓",-1],"成功國小":["school","成功國小",-1],"苓雅市場":["market","苓雅市場",1],
-   "海邊青年路口(輕軌光榮碼頭站)":["rail","輕軌光榮碼頭站",-1],"高雄女中(英雄路)":["school","高雄女中",-1]}}
+   "海邊青年路口(輕軌光榮碼頭站)":["rail","輕軌光榮碼頭站",-1],"高雄女中(英雄路)":["school","高雄女中",-1],
+   "前金國小(自強二路)":["school","前金國小",1],"高雄中學":["school","高雄中學",1],
+   "高雄車站(中山路)":["station","高雄車站",1]}}
 };
 function sceneryProfile(){return SCENERY[G.route.id]||{heightMul:1,median:false,signs:[],landmarks:{}}}
 function landmarkSign(text,color,w,h,x,y,z,parent,night){
@@ -3700,7 +3717,20 @@ function buildStopFurniture3D(night){
     new THREE.MeshStandardMaterial({color:0x0b7a55,roughness:0.42,metalness:0.35}),
     roofs,null,false);
 }
+var softwareGLCache=null;
+function isSoftwareGL(){
+  if(softwareGLCache!==null)return softwareGLCache;
+  try{
+    var tc=document.createElement("canvas").getContext("webgl");
+    var ext=tc&&tc.getExtension("WEBGL_debug_renderer_info");
+    var rn=ext?String(tc.getParameter(ext.UNMASKED_RENDERER_WEBGL)):"";
+    softwareGLCache=/swiftshader|llvmpipe|software/i.test(rn);
+  }catch(e){softwareGLCache=false}
+  return softwareGLCache;
+}
 function buildScene3D(){
+  /* 軟體渲染（無 GPU）跑全線 3D 場景會長時間卡住，退回 2D 駕駛視角；真機 GPU 不受影響 */
+  if(isSoftwareGL()){T3.active=false;return false}
   if(!init3D())return false;
   applyQuality();
   var q=qcfg(),night=G.period==="night",twilight=G.period==="dawn"||G.period==="dusk",rain=G.weather==="rain";
@@ -3739,13 +3769,19 @@ function buildScene3D(){
   var sideMat=new THREE.MeshStandardMaterial({map:T3.sideTex,color:night?0x7e8a82:0xb4bab2,roughness:0.92});
   /* 街廓地面（建築基座下/轉角空地）：深色混凝土鋪面，不再露出淺灰白地 */
   var blockMat=mat(night?0x4c554c:0x7e877c,0.97,0); /* 純色鋪面，避免大量貼圖複製拖慢手機 */
+  var groundMatCache={}; /* 全線路段多：地面材質/貼圖依重複次數分桶共用，避免逐面複製貼圖拖慢載入 */
   function groundPlaneAt(width,len,mat2,cx,cz,yaw,y){
     var m=mat2;
     if(mat2.map){
-      var tex=mat2.map.clone();tex.needsUpdate=true;
-      tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-      tex.repeat.set(Math.max(1,width/11),len/(mat2===roadMat?24:9));tex.anisotropy=q.aniso;
-      m=mat2.clone();m.map=tex;
+      var repX=Math.max(1,width/11),repY=len/(mat2===roadMat?24:9);
+      var key=(mat2===roadMat?"r":"s")+repX.toFixed(2)+"_"+Math.max(1,Math.round(repY/4)*4);
+      m=groundMatCache[key];
+      if(!m){
+        var tex=mat2.map.clone();tex.needsUpdate=true;
+        tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+        tex.repeat.set(repX,Math.max(1,Math.round(repY/4)*4));tex.anisotropy=q.aniso;
+        m=mat2.clone();m.map=tex;groundMatCache[key]=m;
+      }
     }
     var mesh=new THREE.Mesh(new THREE.PlaneGeometry(width,len),m);
     mesh.rotation.order="YXZ";
@@ -5051,9 +5087,9 @@ function renderRoutes(){
     var best=sessionBest[r.id]!==undefined?("最佳成績 "+sessionBest[r.id]+" 分"):"尚未駕駛";
     html+='<article class="route-card">'
       +'<div class="route-top"><span class="badge '+r.cls+'">'+r.badge+'</span><span class="route-name">'+r.name+'</span></div>'
-      +'<div class="segment">遊戲區間（'+r.seg+'）：'+r.stops[0]+' <span class="arrow">→</span> '+r.stops[r.stops.length-1]+'</div>'
+      +'<div class="segment">全線（'+r.seg+'）：'+r.stops[0]+' <span class="arrow">→</span> '+r.stops[r.stops.length-1]+'</div>'
       +'<div class="route-meta">'+r.full+'<br>'+r.desc+'</div>'
-      +'<div class="tags"><span class="tag">'+r.stops.length+' 站</span><span class="tag">難度：'+r.difficulty+'</span><span class="tag">'+best+'</span></div>'
+      +'<div class="tags"><span class="tag">全線 '+r.stops.length+' 站</span><span class="tag">約 '+Math.round((r.stops.length-1)*1.2)+' 分鐘（遊戲估計）</span><span class="tag">難度：'+r.difficulty+'</span><span class="tag">'+best+'</span></div>'
       +'<div class="landmarks">沿線地標：'+r.landmarks.join('・')+'</div>'
       +'<div class="card-stops">'+r.stops.slice(0,12).map(function(x){return"<span>"+x+"</span>"}).join("")+'<span class="more">…共 '+r.stops.length+' 站，完整站序見「站序」</span></div>'
       +'<div class="route-foot"><span class="src">站序 2026-12-12 查證</span>'
@@ -5111,7 +5147,7 @@ function renderStopsTab(){
     b.addEventListener("click",function(){stopsRouteIdx=parseInt(b.getAttribute("data-stopsroute"),10);renderStopsTab()});
   });
   var r=ROUTES[stopsRouteIdx];
-  $("stopsInfo").innerHTML="<b>"+r.name+"</b>　遊戲區間："+r.seg+"，共 "+r.stops.length+" 站（去程連續站段）<br>"
+  $("stopsInfo").innerHTML="<b>"+r.name+"</b>　"+r.seg+"，共 "+r.stops.length+" 站（全線完整站序）<br>"
     +r.full+"<br>站名與站序 2026-12-12 逐站查證，來源："
     +'<a href="'+r.source+'" target="_blank" rel="noopener">'+r.sourceName.split("＋")[0]+'</a>、'
     +'<a href="'+r.source2+'" target="_blank" rel="noopener">'+r.sourceName.split("＋")[1]+'</a>'
