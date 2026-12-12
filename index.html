@@ -422,67 +422,232 @@
     .hud-box{font-size:11px}
     .hud-box .next-name{font-size:13.5px}
   }
+
+  /* ===== 主頁分頁與介面簡化（2026-12-12） ===== */
+  #menuScreen{display:flex;flex-direction:column;height:100%;overflow:hidden;gap:8px}
+  .menu-tabs{display:flex;gap:6px;flex:none}
+  .menu-tab{flex:1 1 0;min-height:46px;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    border-radius:13px;font-size:15px;font-weight:800;padding:6px 4px;white-space:nowrap}
+  .menu-tab.sel{background:var(--green);border-color:var(--green);color:#fff}
+  .tab-panel{display:none;flex:1;min-height:0;flex-direction:column;gap:8px}
+  .tab-panel.show{display:flex}
+  .routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}
+  .route-card{padding:14px 16px;gap:7px;justify-content:flex-start}
+  .route-name{font-size:18px;white-space:normal}
+  .segment{font-size:16px}
+  .route-meta{display:block;-webkit-line-clamp:unset;font-size:13.5px;line-height:1.55}
+  .landmarks{display:block;font-size:13px}
+  .card-stops{display:none}
+  .route-foot{margin-top:auto;flex-wrap:nowrap}
+  .route-foot .btn{min-height:44px;font-size:14.5px;white-space:nowrap}
+  .route-foot .btn.primary{min-height:50px;font-size:16.5px;padding:10px 20px}
+  .pager{display:flex;align-items:center;justify-content:center;gap:14px;flex:none}
+  .pager .btn{min-height:42px;min-width:104px;font-size:14.5px}
+  .pager .btn:disabled{opacity:.4}
+  .pager-dots{display:flex;gap:7px;align-items:center}
+  .pager-dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .pager-dots i.on{background:var(--green)}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow-y:auto;touch-action:pan-y;min-height:0;align-content:start}
+  .settings-grid .period-bar{padding:10px 12px;gap:6px}
+  .settings-grid .period-btn{min-height:40px;font-size:14px;padding:6px 14px}
+  .settings-grid .period-note{display:block}
+  .scroll-panel{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:14px 20px;line-height:1.75;font-size:14.5px}
+  .scroll-panel h3{margin:14px 0 4px;font-size:16px}
+  .scroll-panel h3:first-child{margin-top:0}
+  .scroll-panel p{margin:4px 0}
+  .scroll-panel ul{margin:4px 0;padding-left:20px}
+  .scroll-panel .btn{min-height:46px;font-size:15px;padding:10px 18px;margin-top:10px}
+  .stops-head{display:flex;gap:6px;flex:none;flex-wrap:wrap}
+  .stops-route-btn{flex:1 1 0;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    border-radius:12px;font-size:14.5px;font-weight:800;padding:6px 4px;white-space:nowrap}
+  .stops-route-btn.sel{background:var(--green);border-color:var(--green);color:#fff}
+  .stops-info{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:13px;
+    padding:9px 14px;font-size:13.5px;line-height:1.6}
+  .stops-info a{color:var(--blue)}
+  .stops-list{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 8px}
+  .stop-row{display:flex;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px}
+  .stop-row:last-child{border-bottom:none}
+  .stop-no{flex:none;min-width:30px;text-align:center;background:var(--bg);border:1px solid var(--line);
+    border-radius:999px;font-size:12.5px;font-weight:800;padding:1px 6px;color:var(--muted)}
+  .stop-road{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap;padding-left:10px}
+  .legal-meta{color:var(--muted);font-size:13px}
+  /* 駕駛畫面簡化：次要乘務收進「更多」，頂欄只留常用 */
+  .head-extra{display:none!important}
+  .crew-row.more-row{display:none}
+  @media (min-height:621px){.card-stops{display:flex}.card-stops span{font-size:13px;padding:4px 10px}}
+  .ctl-center.more-open .crew-row.more-row{display:flex}
+  @media (orientation:landscape) and (max-height:520px){
+    #menuScreen{gap:6px}
+    .menu-tab{min-height:38px;font-size:13.5px;border-radius:11px}
+    .tab-panel{gap:6px}
+    .routes{gap:8px}
+    .route-card{padding:10px 13px;gap:5px}
+    .badge{font-size:15px;padding:4px 10px}
+    .route-name{font-size:15.5px}
+    .segment{font-size:14.5px;line-height:1.35}
+    .route-meta{font-size:12.5px;line-height:1.45}
+    .landmarks{display:block;font-size:12px;line-height:1.4}
+    .tags{gap:5px}.tag{font-size:11.5px;padding:2px 8px}
+    .route-foot .btn{min-height:40px;font-size:13.5px;padding:6px 12px}
+    .route-foot .btn.primary{min-height:44px;font-size:15.5px;padding:8px 18px}
+    .src{font-size:11.5px}
+    .pager .btn{min-height:36px;min-width:92px;font-size:13.5px}
+    .settings-grid{gap:6px}
+    .settings-grid .period-bar{padding:7px 10px;gap:5px}
+    .settings-grid .period-btn{min-height:34px;font-size:13px;padding:4px 11px}
+    .settings-grid .period-note{display:none}
+    .settings-grid #vehicleNote{display:block;font-size:12px}
+    #liverySwatches button,#ledSwatches button{width:30px!important;height:30px!important;min-height:30px!important}
+    .scroll-panel{font-size:13.5px;line-height:1.65;padding:10px 16px}
+    .scroll-panel h3{font-size:15px;margin-top:10px}
+    .stops-route-btn{min-height:38px;font-size:13.5px}
+    .stops-info{font-size:12.5px;padding:7px 12px;line-height:1.5}
+    .stop-row{padding:5px 9px;font-size:14px}
+    #progFrom,#progTo{display:none}
+    .progress-labels{justify-content:center}
+    .hud-box.right{font-size:11px;line-height:1.4}
+  }
+  @media (orientation:landscape) and (max-height:360px){
+    .menu-tab{min-height:34px;font-size:12.5px}
+    .route-card{padding:8px 11px;gap:4px}
+    .segment{font-size:13.5px}
+    .route-meta{font-size:11.5px;line-height:1.4}
+    .landmarks{display:none}
+    .tags{display:none}
+    .route-foot .btn.primary{min-height:40px;font-size:14.5px}
+    .pager .btn{min-height:32px}
+    .settings-grid .period-btn{min-height:30px;font-size:12.5px}
+    .scroll-panel{font-size:12.5px}
+    .stop-row{font-size:13px;padding:4px 8px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- ===== 選路線 ===== -->
+  <!-- ===== 主頁（分頁） ===== -->
   <section id="menuScreen">
     <div class="hero">
       <div>
         <h1>選擇路線，開始駕駛</h1>
-        <p id="heroSub">橫式手機觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。直立模式已封鎖，請橫式使用。</p>
-      </div>
-      <div class="actions">
-        <button class="btn" id="tutorialBtn" type="button">新手教學</button>
-        <button class="btn" id="fsBtnMenu" type="button">全螢幕</button>
-        <button class="btn" id="muteBtnMenu" type="button">音效：開</button>
+        <p id="heroSub">橫式觸控：左手轉向、右手油門煞車，逐站完成乘務勤務。</p>
       </div>
     </div>
-    <div class="menu-rotate" id="menuRotate"></div>
-    <div class="menu-settings">
-    <div class="period-bar">
-      <span class="lbl">營運時段</span>
-      <button class="period-btn" type="button" data-period="dawn">清晨</button>
-      <button class="period-btn" type="button" data-period="offpeak">離峰</button>
-      <button class="period-btn" type="button" data-period="peak">尖峰</button>
-      <button class="period-btn" type="button" data-period="dusk">黃昏</button>
-      <button class="period-btn" type="button" data-period="night">夜間</button>
-      <span class="period-note">尖峰車流與載客量較高；夜間街景亮燈、班次較疏。每次出車天氣隨機（可能下雨，記得開雨刷）。</span>
-    </div>
-    <div class="period-bar">
-      <span class="lbl">畫質</span>
-      <button class="period-btn" type="button" data-quality="ultra">極致</button>
-      <button class="period-btn" type="button" data-quality="high">高</button>
-      <button class="period-btn" type="button" data-quality="medium">中</button>
-      <button class="period-btn" type="button" data-quality="low">低</button>
-      <span class="period-note" id="qualityNote">依裝置自動偵測預設；含光影、霧效與動態解析度，幀率不足會自動調整。</span>
-    </div>
-    <div class="period-bar" style="align-items:flex-start">
-      <span class="lbl">勤務車輛</span>
-      <button class="period-btn" type="button" data-vehicle="diesel">一般柴油公車</button>
-      <button class="period-btn" type="button" data-vehicle="electric">電動低地板</button>
-      <button class="period-btn" type="button" data-vehicle="midi">中型巴士</button>
-      <span class="period-note" id="vehicleNote"></span>
-    </div>
-    <div class="period-bar" style="align-items:center">
-      <span class="lbl">塗裝</span>
-      <span id="liverySwatches"></span>
-      <span class="lbl">LED 顯示器</span>
-      <span id="ledSwatches"></span>
-      <label style="font-size:13px;font-weight:700">方向燈提示音
-        <select id="indSoundSel"><option value="click">繼電器聲</option><option value="high">高音嗶聲</option><option value="low">低音嗶聲</option></select>
-      </label>
-      <label style="font-size:13px;font-weight:700">車門蜂鳴器
-        <select id="doorSoundSel"><option value="beep">雙嗶聲</option><option value="chime">電子音</option><option value="buzz">蜂鳴聲</option></select>
-      </label>
-      <span class="period-note">設定會記住（localStorage）。</span>
-    </div>
-    </div>
-    <div class="routes" id="routeCards"></div>
+    <nav class="menu-tabs" role="tablist" aria-label="主頁分頁">
+      <button class="menu-tab sel" type="button" role="tab" aria-selected="true" data-tab="routes">路線</button>
+      <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="settings">車輛與設定</button>
+      <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="help">玩法說明</button>
+      <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="stops">站序與來源</button>
+      <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="legal">法律文件</button>
+    </nav>
 
-    <p class="disclaimer" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。四條路線（168東、紅33明誠幹線、黃2C黃線先導公車、83一心自強幹線）站名與順序於2026-12-12依業者公告與公開公車資料查證（路線卡附來源連結），遊戲僅取全線一段區間駕駛，卡片已標示遊戲區間與全線起訖；站距、時刻表與乘客數為遊戲估計，非官方數據；街景與道路走向為依公開資料程式建模的近似呈現，非實景照片，轉彎路口位置為遊戲近似。實際營運資訊請以官方公告為準。</p>
+    <div class="tab-panel show" id="tab-routes">
+      <div class="routes" id="routeCards"></div>
+      <div class="pager">
+        <button class="btn" id="routePrev" type="button">◀ 上一頁</button>
+        <span class="pager-dots" id="routeDots"><i class="on"></i><i></i></span>
+        <button class="btn" id="routeNext" type="button">下一頁 ▶</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-settings">
+      <div class="settings-grid">
+        <div class="period-bar">
+          <span class="lbl">營運時段</span>
+          <button class="period-btn" type="button" data-period="dawn">清晨</button>
+          <button class="period-btn" type="button" data-period="offpeak">離峰</button>
+          <button class="period-btn" type="button" data-period="peak">尖峰</button>
+          <button class="period-btn" type="button" data-period="dusk">黃昏</button>
+          <button class="period-btn" type="button" data-period="night">夜間</button>
+          <span class="period-note">尖峰車流與載客量較高；夜間街景亮燈。每次出車天氣隨機（可能下雨，記得開雨刷）。</span>
+        </div>
+        <div class="period-bar">
+          <span class="lbl">畫質</span>
+          <button class="period-btn" type="button" data-quality="ultra">極致</button>
+          <button class="period-btn" type="button" data-quality="high">高</button>
+          <button class="period-btn" type="button" data-quality="medium">中</button>
+          <button class="period-btn" type="button" data-quality="low">低</button>
+          <span class="period-note" id="qualityNote">依裝置自動偵測預設；幀率不足會自動調整解析度。</span>
+        </div>
+        <div class="period-bar">
+          <span class="lbl">勤務車輛</span>
+          <button class="period-btn" type="button" data-vehicle="diesel">一般柴油公車</button>
+          <button class="period-btn" type="button" data-vehicle="electric">電動低地板</button>
+          <button class="period-btn" type="button" data-vehicle="midi">中型巴士</button>
+          <span class="period-note" id="vehicleNote"></span>
+        </div>
+        <div class="period-bar">
+          <span class="lbl">塗裝</span>
+          <span id="liverySwatches"></span>
+          <span class="lbl">LED 顯示器</span>
+          <span id="ledSwatches"></span>
+          <label style="font-size:13px;font-weight:700">方向燈提示音
+            <select id="indSoundSel"><option value="click">繼電器聲</option><option value="high">高音嗶聲</option><option value="low">低音嗶聲</option></select>
+          </label>
+          <label style="font-size:13px;font-weight:700">車門蜂鳴器
+            <select id="doorSoundSel"><option value="beep">雙嗶聲</option><option value="chime">電子音</option><option value="buzz">蜂鳴聲</option></select>
+          </label>
+        </div>
+        <div class="period-bar">
+          <span class="lbl">顯示與音效</span>
+          <button class="btn" id="fsBtnMenu" type="button">全螢幕</button>
+          <button class="btn" id="muteBtnMenu" type="button">音效：開</button>
+          <span class="period-note">設定與最佳成績只存在這台裝置（localStorage），不上傳。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-help">
+      <div class="scroll-panel">
+        <h3>怎麼玩</h3>
+        <ul>
+          <li><b>操作</b>：橫式雙手拇指——左側 ◀ ▶ 轉向、左上方向燈，右側油門／煞車（輕按緩起步、長按加深）。直立模式已封鎖。</li>
+          <li><b>起步</b>：在起站按「開門」載客，乘客上完按「關門」，打左燈、看後照鏡再起步。</li>
+          <li><b>靠站</b>：進站前按「下一站廣播」；有人候車或下車鈴響必須停——打右燈、靠右進黃色停靠區、對齊站牌 ±10 m、停妥才能開門。</li>
+          <li><b>不停靠站</b>：沒人上下車的站可減速至 25 km/h 以下通過。</li>
+          <li><b>轉彎</b>：導航會提示前方路口左／右轉，打對方向燈轉彎有加分；轉錯路會提示偏離，引導回路線。</li>
+          <li><b>更多按鈕</b>：喇叭、雨刷、車燈、警示燈、重置車道收在中央「更多」裡；下雨開雨刷、夜間開車燈。</li>
+          <li><b>計分</b>：起始 1000 分；停靠準確、準點、平穩加分，超速、闖紅燈、過站不停、急煞、碰撞扣分。終點結算 S／A／B／C。</li>
+        </ul>
+        <button class="btn primary" id="tutorialBtn" type="button">開啟完整新手教學</button>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-stops">
+      <div class="stops-head" id="stopsHead"></div>
+      <div class="stops-info" id="stopsInfo"></div>
+      <div class="stops-list" id="stopsList"></div>
+    </div>
+
+    <div class="tab-panel" id="tab-legal">
+      <div class="scroll-panel">
+        <p class="legal-meta">生效日期：2026 年 12 月 12 日　・　版本：1.0</p>
+        <h3>一、非官方聲明</h3>
+        <p>本遊戲為非官方模擬作品，與高雄市政府交通局及各客運業者（漢程客運、南台灣客運、港都客運、統聯客運等）無任何隸屬、合作或授權關係，遊戲內出現的路線編號、站名與地名僅用於識別與說明。</p>
+        <p>四條路線（168東、紅33明誠幹線、黃2C黃線先導公車、83一心自強幹線）的站名與站序，於 2026 年 12 月 12 日依公開公車資訊交叉查證（主要站序來源為優雅通勤，其資料介接交通部 TDX 運輸資料流通服務平臺；並與雲端公車、Bus+、維基百科等公開資料比對，非官方頁面），來源連結見「站序與來源」分頁。遊戲僅取全線一段連續區間駕駛，站距、時刻表、乘客數與街景均為遊戲估計與程式建模近似，非官方數據、非實景照片。</p>
+        <h3>二、免責聲明</h3>
+        <p>本遊戲內容僅供娛樂與學習，不得作為實際搭乘、駕駛或營運調度的依據。實際路線、站位、班次與票價以高雄市政府交通局及各業者官方公告為準；因依賴本遊戲資訊所生之損失，本遊戲維護者不負賠償責任。</p>
+        <p>本遊戲依「現況」提供，不保證無中斷、無錯誤或與實際營運完全一致；維護者得隨時更新、修改或停止提供本遊戲。</p>
+        <h3>三、隱私權政策</h3>
+        <p>本遊戲為靜態網頁，<b>不收集、不上傳任何個人資料</b>，無帳號系統、無追蹤分析、無廣告追蹤。你的設定（時段、畫質、車輛、塗裝、音效等）與最佳成績僅儲存於你裝置瀏覽器的 localStorage，清除瀏覽器資料即可刪除。</p>
+        <p>本頁不載入第三方字型、分析或廣告資源；僅在你主動點按「站序與來源」分頁的來源連結時，才會前往該外部網站，該網站的資料處理依其自身政策。</p>
+        <h3>四、服務條款與使用規範</h3>
+        <ul>
+          <li>請合理使用本遊戲，不得冒充官方單位或業者對外發布資訊，不得將遊戲畫面用於誤導他人之用途。</li>
+          <li>站名、地名與路線編號屬公共資訊；遊戲程式、介面與美術內容之權利歸本遊戲維護者所有，未經同意請勿重製或作商業利用。</li>
+          <li>第三方商標與名稱（如業者、商場、學校名稱）僅作識別說明，不代表該第三方授權或背書。</li>
+          <li>若你不同意本文件內容，請停止使用本遊戲。</li>
+        </ul>
+        <h3>五、安全提醒</h3>
+        <p><b>請勿於駕駛真實車輛、騎乘機車或步行穿越道路時遊玩。</b>請在安全、靜止的環境中使用本遊戲。</p>
+        <h3>六、聯絡方式</h3>
+        <p>本遊戲維護者聯絡方式：待補（尚未提供）。文件如有更新，將於本分頁標示新版本與生效日期。</p>
+        <p class="legal-meta" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關；實際營運資訊請以官方公告為準。</p>
+      </div>
+    </div>
   </section>
 
   <!-- ===== 遊戲 ===== -->
@@ -492,8 +657,8 @@
       <div class="head-btns">
         <button class="btn" id="pauseBtn" type="button">暫停</button>
         <button class="btn" id="fsBtn" type="button">全螢幕</button>
-        <button class="btn" id="restartBtn" type="button">重開</button>
-        <button class="btn" id="muteBtn" type="button">音效：開</button>
+        <button class="btn head-extra" id="restartBtn" type="button">重開</button>
+        <button class="btn head-extra" id="muteBtn" type="button">音效：開</button>
         <button class="btn" id="quitBtn" type="button">換路線</button>
       </div>
     </div>
@@ -548,15 +713,18 @@
           </div>
         </div>
         <div class="ctl-center">
-          <div class="crew-row">
+          <div class="crew-row more-row">
             <button class="ctl" id="btnHorn" type="button">喇叭</button>
-            <button class="ctl" id="btnBell" type="button">回應鈴聲</button>
-            <button class="ctl" id="btnMirror" type="button">後照鏡</button>
-            <button class="ctl" id="btnView" type="button">視角<small>駕駛座</small></button>
             <button class="ctl" id="btnWiper" type="button">雨刷</button>
             <button class="ctl" id="btnLight" type="button">車燈</button>
             <button class="ctl" id="btnHazard" type="button">警示燈</button>
             <button class="ctl" id="btnRescue" type="button" title="卡住時回到最近車道中心，扣 30 分">重置車道</button>
+          </div>
+          <div class="crew-row">
+            <button class="ctl" id="btnBell" type="button">回應鈴聲</button>
+            <button class="ctl" id="btnMirror" type="button">後照鏡</button>
+            <button class="ctl" id="btnView" type="button">視角<small>駕駛座</small></button>
+            <button class="ctl" id="btnMore" type="button" aria-expanded="false">更多 ▾</button>
           </div>
           <div class="crew-row main">
             <button class="ctl door-btn" id="btnDoor" type="button">開門<small>停妥後開啟</small></button>
@@ -632,10 +800,10 @@
       <tr><td>1. 起步</td><td>在起站停妥後按中央「開門」載客，等乘客上完、刷卡聲結束，再按「關門」。關門後才能踩油門。</td></tr>
       <tr><td>2. 行駛</td><td>右側油門是類比踏板：輕按／短按小油門緩起步，按住越久油門越深（約 2.6 秒全開），往上滑立即加深、往下滑放輕，全油門猛起步會扣舒適分；煞車輕點微調、長按兩段加深，停靠對齊站牌靠輕點。左側 ◀ ▶ 長按漸進轉向、放開回正，也可拖曳儀表方向盤；低速打方向燈轉彎有轉彎輔助，自動對齊轉彎後車道。注意限速牌與紅綠燈，避開汽機車。</td></tr>
       <tr><td>3. 靠站</td><td>左上會提示下一站距離，進站前按「下一站廣播」（閃爍提示時機最佳）。有人候車或下車鈴響時必須停：先打右燈，靠右切入黃色停靠區，停在站牌旁。</td></tr>
-      <tr><td>4. 開關門</td><td>完全停妥（速度 0）、車身對齊站牌 ±10 m 且在黃色停靠區內才能開門，門鈕會亮起提示。過站牌時停妥放開煞車、再長按煞車可低速倒車對位；壓上路緣卡住時直接長按煞車即可倒車脫困，低速打方向盤也能轉向，真的卡死按乘務列「重置車道」回到最近車道中心（扣 30 分）。乘客上下車完成後關門，按「後照鏡」確認、打左燈再起步離站。</td></tr>
+      <tr><td>4. 開關門</td><td>完全停妥（速度 0）、車身對齊站牌 ±10 m 且在黃色停靠區內才能開門，門鈕會亮起提示。過站牌時停妥放開煞車、再長按煞車可低速倒車對位；壓上路緣卡住時直接長按煞車即可倒車脫困，低速打方向盤也能轉向，真的卡死按中央「更多」裡的「重置車道」回到最近車道中心（扣 30 分）。乘客上下車完成後關門，按「後照鏡」確認、打左燈再起步離站。</td></tr>
       <tr><td>5. 不停靠站</td><td>沒人候車、也沒人按鈴的站可以不停，但要減速到 25 km/h 以下通過。</td></tr>
-      <tr><td>6. 小事件</td><td>下車鈴響時按「回應鈴聲」；前方機車擋道按「喇叭」提醒；長者／親子上車時多等一下再關門有舒適獎勵；有人趕車跑來時等他上車加分。</td></tr>
-      <tr><td>7. 乘客與天氣</td><td>車內乘客（學生、上班族、長者、親子等）與滿意度會即時反應：急煞、急轉、過站不停會搖晃抱怨，平穩準點會道謝。下雨天路面濕滑、煞車距離變長，按「雨刷」；夜間按「車燈」，「警示燈」停靠異常時用。「視角」可切換駕駛座／廣角／車外。</td></tr>
+      <tr><td>6. 小事件</td><td>下車鈴響時按「回應鈴聲」；前方機車擋道按「更多」裡的「喇叭」提醒；長者／親子上車時多等一下再關門有舒適獎勵；有人趕車跑來時等他上車加分。</td></tr>
+      <tr><td>7. 乘客與天氣</td><td>車內乘客（學生、上班族、長者、親子等）與滿意度會即時反應：急煞、急轉、過站不停會搖晃抱怨，平穩準點會道謝。下雨天路面濕滑、煞車距離變長，按中央「更多」裡的「雨刷」；夜間按「車燈」，「警示燈」停靠異常時用。「視角」可切換駕駛座／廣角／車外。</td></tr>
       <tr><td>8. 刷卡與票價</td><td>上下車都要刷卡或掃 QRCode 乘車碼（前門上車、後門下車刷卡），下車忘刷會鎖卡，下次搭乘自動解卡扣手續費。票價面板出現時設定人數與票種正確清算：全票 15 元、學生票 10 元、半票 8 元、敬老卡扣 8 點（交通局 2026-07-01 起規定）。</td></tr>
       <tr><td>計分</td><td>起始 1000 分。停靠準確、準點、平穩駕駛加分；超速、闖紅燈、過站不停、急煞、碰撞扣分。終點結算 S／A／B／C。</td></tr>
     </table>
@@ -693,33 +861,33 @@
 /* ================= 路線資料（站名與順序依公開公車資料查證） ================= */
 var ROUTES=[
  {id:"168",badge:"168東",name:"168東 順時針環線",cls:"",difficulty:"入門",traffic:0.7,mix:{student:0.30,worker:0.22,elder:0.16,parent:0.10,shopper:0.10,phone:0.12},
-  full:"全線：金獅湖站↔金獅湖站（漢程客運・順時針環線，經愛之船國賓站）",
-  desc:"遊戲區間為去程前段：漢神巨蛋、凹子底、大順路至樹德家商，非全線。",theme:"市區環線・學校與醫院",
-  landmarks:["漢神巨蛋","捷運凹子底站","好市多","科工館","樹德家商"],
+  full:"全線去程：金獅湖站→愛之船國賓站 43 站；返程愛之船國賓站→金獅湖站 27 站（漢程客運・順時針環線）",seg:"去程第 1–18 站",
+  desc:"遊戲區間為去程前段連續站段：漢神巨蛋、凹子底、大順路至樹德家商，非全線。",theme:"市區環線・學校與醫院",
+  landmarks:["漢神巨蛋","捷運凹子底站","好市多","大順鼎山街口","樹德家商"],
   roads:["天祥一路","天祥一路","民族一路","民族一路","民族一路","新莊一路","博愛二路","博愛二路","博愛二路","博愛二路","大順一路","大順一路","大順一路","大順二路","大順二路","大順二路","大順二路","大順二路"],
-  turns:{5:"R",6:"L",10:"L"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",
+  turns:{5:"R",6:"L",10:"L"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",source2:"https://yunbus.tw/lite/route.php?id=KHH2071",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
   stops:["金獅湖站","天祥一路","民族一路口","興隆寺","北極殿(左營)","新莊國小","漢神巨蛋","捷運巨蛋站","明誠路口(博愛二路)","捷運凹子底站(輕軌愛河之心站)","大順一路(好市多)","慈濟靜思堂(龍華國中)","大順民族路口","大順鼎山街口","大順二路","建工路口(高雄高工)","正興國小","樹德家商"]},
  {id:"33",badge:"紅33明誠幹線",name:"紅33 明誠幹線",cls:"red",difficulty:"標準",traffic:1.0,mix:{student:0.28,worker:0.26,elder:0.14,parent:0.10,shopper:0.10,phone:0.12},
-  full:"全線：先勝路口↔臺鐵鳳山站（南台灣客運，去程終點鳳山商工）",
-  desc:"遊戲區間為去程後段：凹子底、明誠路、本館路至鳳山商工，非全線。",theme:"美術館・明誠路・鳳山",
+  full:"全線去程：先勝路口→鳳山商工 47 站（南台灣客運・明誠幹線）；返程鳳山商工經臺鐵鳳山站回先勝路口 52 站",seg:"去程第 24–47 站",
+  desc:"遊戲區間為去程後段連續站段：凹子底、忠言路、明誠路、本館路至鳳山商工，非全線。",theme:"美術館・明誠路・鳳山",
   landmarks:["捷運凹子底站","龍華國中","大樂民族店","三民高中","鳳山商工"],
-  roads:["大順一路","忠言路","忠言路","忠言路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠一路","明誠一路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","建國路三段","建國路三段","建國路三段"],
-  turns:{1:"R",13:"R",21:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",
+  roads:["博愛二路","忠言路","忠言路","忠言路","自由二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠一路","明誠一路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","建國路三段","建國路三段","建國路三段"],
+  turns:{1:"L",4:"R",5:"L",13:"R",21:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",source2:"https://busplus.app/kaohsiung/bus/833-%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",sourceName:"優雅通勤（資料介接交通部 TDX）＋Bus+",
   stops:["捷運凹子底站(輕軌愛河之心站)","忠言路","南屏別院","龍華國中(忠言路口)","明誠路口(自由二路)","河堤公園(明誠二路)","河堤路口(明誠二路)","大樂民族店","鼎中路口","明誠鼎山街口","莊敬公園","三民高中(明誠一路)","本館路(殯葬管理處)","球場路口","文明巷","芳城市餐廳","正德佛堂","耶穌聖名堂","大華里(本館路)","濱山街口","文衡路口","青年路口(建國路三段)","鳳山商工(建國路三段)","鳳山商工"]},
  {id:"2",badge:"黃2C",name:"黃2C 黃線先導公車",cls:"blue",difficulty:"入門",traffic:0.85,mix:{student:0.30,worker:0.24,elder:0.16,parent:0.12,shopper:0.08,phone:0.10},
-  full:"全線：前鎮高中／小港站↔忠誠路口（港都客運・捷運黃線先導公車）",
-  desc:"遊戲區間為去程後段：瑞豐站、衛武營、澄清路至忠誠路口，非全線。",theme:"衛武營・澄清湖・長庚醫院",
+  full:"全線去程：前鎮高中→忠誠路口 33 站（港都客運・捷運黃線先導公車）；返程忠誠路口→小港站 45 站",seg:"去程第 14–33 站",
+  desc:"遊戲區間為去程後段連續站段：瑞豐站、衛武營、澄清路至忠誠路口，非全線。",theme:"衛武營・澄清湖・長庚醫院",
   landmarks:["衛武營都會公園","建軍站","鳳山行政中心","正修科大","長庚醫院","澄清湖棒球場"],
-  roads:["瑞隆路","瑞隆東路","瑞隆東路","南京路","南京路","南京路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","忠誠路"],
-  turns:{3:"L",6:"R"},source:"https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E9%BB%83%E7%B7%9A%E5%85%88%E5%B0%8E%E5%85%AC%E8%BB%8A",
+  roads:["瑞隆路","瑞隆東路","瑞隆東路","南京路","南京路","南京路","國泰路二段","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路"],
+  turns:{3:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E9%BB%832C",source2:"https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E9%BB%83%E7%B7%9A%E5%85%88%E5%B0%8E%E5%85%AC%E8%BB%8A",sourceName:"優雅通勤（資料介接交通部 TDX）＋維基百科",
   stops:["瑞豐站(瑞隆路)","瑞隆東路","南京瑞隆東路口","鳳新高中(南京路)","衛武營都會公園(南京路)","建軍站(捷運衛武營站)","國軍高雄總醫院","鳳山行政中心(澄清路)","臺鐵正義站(澄清路)","覺民路口(澄清路)","褒揚街口","澄清路","澄清澄和路口","大華里(澄清路)","正修科大(澄清湖)","長庚復健大樓","長庚醫院","勞工育樂中心","澄清湖棒球場","忠誠路口"]},
  {id:"83",badge:"83一心自強幹線",name:"83 一心自強幹線",cls:"purple",difficulty:"標準",traffic:1.1,
   mix:{student:0.34,worker:0.24,elder:0.10,parent:0.08,shopper:0.16,phone:0.08},
-  full:"全線：中崙四路→高雄車站(中山路)・46站（統聯客運・一心自強幹線）",
-  desc:"遊戲區間為去程中段：瑞豐站、瑞祥高中、一心路、大遠百至高雄女中，非全線。",theme:"學校・商圈・港區",
+  full:"全線去程：中崙四路→高雄車站(中山路) 46 站（統聯客運・一心自強幹線）；返程 45 站",seg:"去程第 16–37 站",
+  desc:"遊戲區間為去程中段連續站段：瑞豐站、瑞祥高中、一心路、大遠百至高雄女中，非全線。",theme:"學校・商圈・港區",
   landmarks:["瑞祥高中","輕軌籬仔內站","三多商圈","大遠百","八五大樓","高雄女中"],
-  roads:["瑞隆路","瑞隆路","永豐路","永豐路","公正路","公正路","班超路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心二路","一心二路","三多四路","自強三路","自強三路","自強三路","自強二路","自強二路"],
-  turns:{1:"R",3:"L",6:"L",7:"R",17:"R"},source:"https://www.busnow.app/routes/Kaohsiung/83",
+  roads:["瑞隆路","瑞隆路","永豐路","永豐路","公正路","公正路","班超路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心二路","三多四路","三多四路","自強三路","自強三路","自強三路","自強二路","自強二路"],
+  turns:{1:"R",3:"L",6:"L",7:"R",17:"R"},source:"https://www.busnow.app/routes/Kaohsiung/83",source2:"https://yunbus.tw/lite/route.php?id=KHH83",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
   stops:["瑞豐站(瑞隆路)","永豐路口","永豐崗山南街口","公正路口","南正二路口","瑞祥國小","瑞祥高中(班超路)","輕軌籬仔內站(一心一路)","和平二路口","聯勤大樓","沱江街口","愛群社區","復興三路口","林森三路口","捷運三多商圈站(一心二路)","大遠百百貨(捷運三多商圈站)","自強三路口(三多四路)","八五大樓","成功國小","苓雅市場","海邊青年路口(輕軌光榮碼頭站)","高雄女中(英雄路)"]}
 ];
 var SIGNS=["早餐店","手搖飲","藥局","便利商店","麵包坊","牛肉麵","機車行","花店","書局","雞排","豆漿店","眼鏡行","洗衣店","水果攤","咖啡","便當店"];
@@ -1104,7 +1272,7 @@ function quitToMenu(){
   if(G)G.state="menu";
   $("glCanvas").style.display="none";$("cabinCanvas").style.display="none";
   $("gameScreen").style.display="none";document.body.classList.remove("playing");
-  $("menuScreen").style.display="flex";resetInput();
+  $("menuScreen").style.display="";resetInput();showTab("routes");
   $("resultOverlay").classList.remove("show");
   $("pauseOverlay").classList.remove("show");
   renderRoutes();
@@ -4874,20 +5042,20 @@ $("fsGuideClose").addEventListener("click",function(){$("fsGuideOverlay").classL
 $("stopsClose").addEventListener("click",function(){$("stopsOverlay").classList.remove("show")});
 
 /* ================= 選單與按鈕 ================= */
+var routePage=0,stopsRouteIdx=0;
 function renderRoutes(){
   var html="";
   ROUTES.forEach(function(r,i){
-    var chips=r.stops.map(function(s){return"<span>"+s+"</span>"}).join("");
     var best=sessionBest[r.id]!==undefined?("最佳成績 "+sessionBest[r.id]+" 分"):"尚未駕駛";
     html+='<article class="route-card">'
       +'<div class="route-top"><span class="badge '+r.cls+'">'+r.badge+'</span><span class="route-name">'+r.name+'</span></div>'
-      +'<div class="segment">遊戲區間：'+r.stops[0]+' <span class="arrow">→</span> '+r.stops[r.stops.length-1]+'</div>'
+      +'<div class="segment">遊戲區間（'+r.seg+'）：'+r.stops[0]+' <span class="arrow">→</span> '+r.stops[r.stops.length-1]+'</div>'
       +'<div class="route-meta">'+r.full+'<br>'+r.desc+'</div>'
       +'<div class="tags"><span class="tag">'+r.stops.length+' 站</span><span class="tag">難度：'+r.difficulty+'</span><span class="tag">'+best+'</span></div>'
-      +'<div class="landmarks">沿線地標：'+r.landmarks.join('・')+'<br>路線型態：'+r.theme+'</div>'
-      +'<div class="card-stops">'+r.stops.slice(0,14).map(function(x){return"<span>"+x+"</span>"}).join("")+'<span class="more">…共 '+r.stops.length+' 站</span></div>'
-      +'<div class="route-foot"><span class="src">站序：<a href="'+r.source+'" target="_blank" rel="noopener">來源</a>・2026-12-12查證</span>'
-      +'<button class="btn" type="button" data-stops="'+i+'">站序（'+r.stops.length+' 站）</button>'
+      +'<div class="landmarks">沿線地標：'+r.landmarks.join('・')+'</div>'
+      +'<div class="card-stops">'+r.stops.slice(0,12).map(function(x){return"<span>"+x+"</span>"}).join("")+'<span class="more">…共 '+r.stops.length+' 站，完整站序見「站序」</span></div>'
+      +'<div class="route-foot"><span class="src">站序 2026-12-12 查證</span>'
+      +'<button class="btn" type="button" data-stops="'+i+'">站序</button>'
       +'<button class="btn primary" type="button" data-route="'+i+'">開始駕駛</button></div>'
       +'</article>';
   });
@@ -4897,13 +5065,72 @@ function renderRoutes(){
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-stops]"),function(btn){
     btn.addEventListener("click",function(){
-      var r=ROUTES[parseInt(btn.getAttribute("data-stops"),10)];
-      $("stopsTitle").textContent=r.name+" 站序（"+r.stops.length+" 站）";
-      $("stopsChips").innerHTML=r.stops.map(function(x){return"<span>"+x+"</span>"}).join("");
-      $("stopsOverlay").classList.add("show");
+      showStopsTab(parseInt(btn.getAttribute("data-stops"),10));
     });
   });
+  paintRoutePage();
 }
+function paintRoutePage(){
+  var cards=document.querySelectorAll("#routeCards .route-card");
+  var pages=Math.max(1,Math.ceil(cards.length/2));
+  routePage=clamp(routePage,0,pages-1);
+  Array.prototype.forEach.call(cards,function(c,i){
+    c.style.display=(Math.floor(i/2)===routePage)?"flex":"none";
+  });
+  $("routePrev").disabled=routePage<=0;
+  $("routeNext").disabled=routePage>=pages-1;
+  var dots="";
+  for(var d=0;d<pages;d++)dots+='<i class="'+(d===routePage?"on":"")+'"></i>';
+  $("routeDots").innerHTML=dots;
+}
+$("routePrev").addEventListener("click",function(){routePage--;paintRoutePage()});
+$("routeNext").addEventListener("click",function(){routePage++;paintRoutePage()});
+/* 主頁分頁切換 */
+function showTab(name){
+  Array.prototype.forEach.call(document.querySelectorAll(".menu-tab"),function(b){
+    var on=b.getAttribute("data-tab")===name;
+    b.classList.toggle("sel",on);b.setAttribute("aria-selected",on?"true":"false");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".tab-panel"),function(p){
+    p.classList.toggle("show",p.id==="tab-"+name);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".menu-tab"),function(b){
+  b.addEventListener("click",function(){showTab(b.getAttribute("data-tab"))});
+});
+/* 站序與來源分頁：逐站列出站名與所在道路，附雙來源與查證日期 */
+function renderStopsTab(){
+  var head="";
+  ROUTES.forEach(function(r,i){
+    head+='<button class="stops-route-btn'+(i===stopsRouteIdx?" sel":"")+'" type="button" data-stopsroute="'+i+'">'+r.badge+'</button>';
+  });
+  $("stopsHead").innerHTML=head;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-stopsroute]"),function(b){
+    b.addEventListener("click",function(){stopsRouteIdx=parseInt(b.getAttribute("data-stopsroute"),10);renderStopsTab()});
+  });
+  var r=ROUTES[stopsRouteIdx];
+  $("stopsInfo").innerHTML="<b>"+r.name+"</b>　遊戲區間："+r.seg+"，共 "+r.stops.length+" 站（去程連續站段）<br>"
+    +r.full+"<br>站名與站序 2026-12-12 逐站查證，來源："
+    +'<a href="'+r.source+'" target="_blank" rel="noopener">'+r.sourceName.split("＋")[0]+'</a>、'
+    +'<a href="'+r.source2+'" target="_blank" rel="noopener">'+r.sourceName.split("＋")[1]+'</a>'
+    +"。站距與時刻表為遊戲估計。";
+  $("stopsList").innerHTML=r.stops.map(function(x,i){
+    return '<div class="stop-row"><span class="stop-no">'+(i+1)+'</span><span>'+x+'</span>'
+      +'<span class="stop-road">'+(r.roads[i]||"")+'</span></div>';
+  }).join("");
+  $("stopsList").scrollTop=0;
+}
+function showStopsTab(i){
+  stopsRouteIdx=i;renderStopsTab();showTab("stops");
+}
+renderStopsTab();
+/* 駕駛畫面「更多」乘務列展開／收合 */
+$("btnMore").addEventListener("click",function(){
+  var c=document.querySelector(".ctl-center");
+  var open=c.classList.toggle("more-open");
+  this.textContent=open?"更多 ▴":"更多 ▾";
+  this.setAttribute("aria-expanded",open?"true":"false");
+});
 function toggleMute(){
   audio.muted=!audio.muted;storeSet("khbus_muted",audio.muted?"1":"0");
   var label="音效："+(audio.muted?"關":"開");
