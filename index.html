@@ -53,7 +53,15 @@
   .period-btn.sel{background:var(--green);border-color:var(--green);color:#fff}
   .period-note{color:var(--muted);font-size:12.5px;line-height:1.45;width:100%}
   .period-bar select{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--bg);color:var(--ink);max-width:100%;min-height:2.25rem}
-  .routes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0}
+  .routes{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0}
+  .pager{display:none!important}
+  #loadBar{inset:0!important;left:0!important;transform:none!important;width:auto!important;bottom:auto!important;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(160deg,#0b2e25,#123f33 55%,#0a2436);border-radius:0;padding:28px;gap:14px}
+  #loadBar .load-main{width:min(640px,92vw);flex:none}
+  #loadBar .load-text{font-size:clamp(18px,3.4vw,26px);white-space:normal;line-height:1.45}
+  #loadBar .load-track{height:14px;margin-top:14px}
+  #loadPct{font-size:clamp(34px,7vw,56px);font-weight:900;color:#ffd166;line-height:1}
+  #loadSub{color:#d7efe4;font-size:14.5px;line-height:1.6;max-width:640px}
+  #loadBar.streaming{top:0!important;width:auto!important;padding:28px;opacity:1}
   .route-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:8px;justify-content:space-between;overflow:hidden;min-height:0}
   .route-top{display:flex;align-items:center;gap:9px}
   .badge{background:var(--green);color:#fff;font-weight:800;font-size:18px;border-radius:10px;padding:5px 11px;letter-spacing:.5px;white-space:nowrap}
@@ -750,12 +758,12 @@
   <section id="menuScreen">
     <div class="hero">
       <div>
-        <h1>選擇路線，開始駕駛</h1>
-        <p id="heroSub">橫式觸控：左手轉向、右手油門煞車，逐站完成乘務勤務。</p>
+        <h1>83 一心自強幹線</h1>
+        <p id="heroSub">中崙四路 ↔ 高雄車站（中山路）・統聯客運。僅保留 83 路：去程 46 站／返程 45 站，全線預載完成後才發車，畫質優先。</p>
       </div>
     </div>
     <nav class="menu-tabs" role="tablist" aria-label="主頁分頁">
-      <button class="menu-tab sel" type="button" role="tab" aria-selected="true" data-tab="routes">路線</button>
+      <button class="menu-tab sel" type="button" role="tab" aria-selected="true" data-tab="routes">83 去程／返程</button>
       <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="settings">車輛與設定</button>
       <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="help">玩法說明</button>
       <button class="menu-tab" type="button" role="tab" aria-selected="false" data-tab="stops">站序與來源</button>
@@ -791,7 +799,7 @@
           <button class="period-btn" type="button" data-quality="high">高</button>
           <button class="period-btn" type="button" data-quality="medium">中</button>
           <button class="period-btn" type="button" data-quality="low">低</button>
-          <span class="period-note" id="qualityNote">手機預設中畫質（解析度上限 1.0、陰影關閉、遠景縮短）確保不卡；幀率不足會再自動降級。</span>
+          <span class="period-note" id="qualityNote">預設高畫質（畫質優先）：高解析度、陰影開啟、遠景與街景密度提高，開始前完整載入全線場景；效能不足會明確提示降級，不會默默變低畫質。</span>
         </div>
         <div class="period-bar">
           <span class="lbl">勤務車輛</span>
@@ -843,6 +851,9 @@
           <li><b>油門</b>：長按油門就會緩加速，往上滑加深、往下滑放輕，踏板上百分比顯示目前油門深度。</li>
           <li><b>更多按鈕</b>：喇叭、雨刷、車燈、警示燈、重置車道收在中央「更多」裡；下雨開雨刷、夜間開車燈。</li>
           <li><b>簡潔介面（預設）</b>：畫面只留下一站、速度、導航與操作鈕，中央與上方留給路況；分數、時刻表、進度收在「乘務→資訊」展開（自動收回），回應鈴聲／後照鏡／視角也在「乘務」裡（鈴響或需確認後照鏡時自動展開），後照鏡靠站自動顯示。在「車輛與設定」可切換完整資訊模式與後照鏡常開／關閉。</li>
+          <li><b>83 站序重點</b>：去程（中崙四路→高雄車站）46 站，尾段為自強中正路口→七賢二路口(自強一路)→自強路口→中華路口(七賢二路)→高雄中學→高雄車站(中山路)，<b>去程不停靠「七賢二路／七賢路口」站</b>；該站僅在返程（高雄車站發車後第 2 站，返程共 45 站）。</li>
+          <li><b>還原程度（誠實說明）</b>：依公開地圖與公車資料，以程式建模近似還原 83 沿線道路走向、轉彎、路寬與分隔島、站牌相對位置、建築量體／高度／騎樓招牌帶／窗格與地標（中崙社區、鳳翔國小、瑞豐站、瑞祥國小／高中、輕軌籬仔內站、大遠百、八五大樓、成功國小、苓雅市場、輕軌光榮碼頭站、高雄女中、前金國小、自強派出所、高雄中學、高雄車站）。這<b>不是實景掃描，也不是字面 1:1 每一棟、每一戶招牌文字完全相同</b>；站距與時刻表為遊戲估計。</li>
+          <li><b>載入</b>：按「開始駕駛」後先完整載入全線高畫質場景與貼圖（顯示進度與正在載入的路段／地標，可取消），載入完成才進駕駛畫面。</li>
           <li><b>計分</b>：起始 1000 分；停靠準確、準點、平穩加分，超速、闖紅燈、過站不停、急煞、碰撞扣分。終點結算 S／A／B／C。</li>
         </ul>
         <button class="btn primary" id="tutorialBtn" type="button">開啟完整新手教學</button>
@@ -857,10 +868,10 @@
 
     <div class="tab-panel" id="tab-legal">
       <div class="scroll-panel">
-        <p class="legal-meta">生效日期：2026 年 12 月 12 日　・　版本：1.0　・　經營者：宋明仁</p>
+        <p class="legal-meta">生效日期：2026 年 12 月 13 日　・　版本：1.1　・　經營者：宋明仁</p>
         <h3>一、非官方聲明</h3>
-        <p>本遊戲為非官方模擬作品，與高雄市政府交通局及各客運業者（漢程客運、南台灣客運、港都客運、統聯客運等）無任何隸屬、合作或授權關係，遊戲內出現的路線編號、站名與地名僅用於識別與說明。</p>
-        <p>四條路線（168東、紅33明誠幹線、黃2C黃線先導公車、83一心自強幹線）的站名與站序，於 2026 年 12 月 12 日依公開公車資訊交叉查證（主要站序來源為優雅通勤，其資料介接交通部 TDX 運輸資料流通服務平臺；並與雲端公車、Bus+、維基百科等公開資料比對，非官方頁面），來源連結見「站序與來源」分頁。四條路線均為全線可駕駛（168東為金獅湖站出發繞行回金獅湖站的完整環線，紅33、黃2C、83為全線去程），站距、時刻表、乘客數與街景均為遊戲估計與程式建模近似，非官方數據、非實景照片。</p>
+        <p>本遊戲為非官方模擬作品，與高雄市政府交通局及統聯客運等客運業者無任何隸屬、合作或授權關係，遊戲內出現的路線編號、站名與地名僅用於識別與說明。</p>
+        <p>本遊戲僅保留 83 一心自強幹線（中崙四路↔高雄車站(中山路)，統聯客運）：去程 46 站、返程 45 站，站名與站序於 2026 年 12 月 13 日依公開公車資訊交叉查證（優雅通勤，資料介接交通部 TDX；並與雲端公車、Moovit 等公開資料比對，非官方頁面），來源連結見「站序與來源」分頁。去程不停靠「七賢二路／七賢路口」站，該站僅返程停靠。街景依公開地圖與資料以程式建模近似還原建築量體與街道，非實景掃描、非字面 1:1 每一棟建築或每一戶招牌；站距、時刻表、乘客數為遊戲估計，非官方數據。</p>
         <h3>二、免責聲明</h3>
         <p>本遊戲內容僅供娛樂與學習，不得作為實際搭乘、駕駛或營運調度的依據。實際路線、站位、班次與票價以高雄市政府交通局及各業者官方公告為準；因依賴本遊戲資訊所生之損失，經營者不負賠償責任。</p>
         <p>本遊戲依「現況」提供，不保證無中斷、無錯誤或與實際營運完全一致；經營者得隨時更新、修改或停止提供本遊戲。</p>
@@ -887,14 +898,14 @@
   <!-- ===== 遊戲 ===== -->
   <section id="gameScreen">
     <div class="game-head">
-      <div class="game-title"><span class="badge" id="gameBadge">168東</span><span id="gameRouteName"></span></div>
+      <div class="game-title"><span class="badge" id="gameBadge">83一心自強幹線</span><span id="gameRouteName"></span></div>
       <div class="head-btns">
         <button class="btn head-menu" id="btnHeadMenu" type="button" aria-expanded="false" aria-label="勤務選單">☰</button>
         <button class="btn" id="pauseBtn" type="button">暫停</button>
         <button class="btn" id="fsBtn" type="button">全螢幕</button>
         <button class="btn head-extra" id="restartBtn" type="button">重開</button>
         <button class="btn head-extra" id="muteBtn" type="button">音效：開</button>
-        <button class="btn" id="quitBtn" type="button">換路線</button>
+        <button class="btn" id="quitBtn" type="button">回主頁</button>
       </div>
     </div>
 
@@ -1005,7 +1016,9 @@
 
 <!-- ===== 場景載入進度（分段載入，主頁仍可操作） ===== -->
 <div id="loadBar" role="status" aria-live="polite">
-  <div class="load-main"><div class="load-text" id="loadText">載入場景中…</div>
+  <div id="loadPct">0%</div>
+  <div class="load-main"><div class="load-text" id="loadText">載入 83 全線場景中…</div>
+    <div id="loadSub">正在預載道路、站牌、建築與地標，完成後才進駕駛畫面。</div>
     <div class="load-track"><div class="load-fill" id="loadFill"></div></div></div>
   <button class="btn" id="loadCancel" type="button">取消</button>
 </div>
@@ -1091,7 +1104,7 @@
       <button class="btn primary" id="resumeBtn" type="button">繼續駕駛</button>
       <button class="btn" id="pauseRescueBtn" type="button">重置到車道（扣30分）</button>
       <button class="btn" id="pauseRestartBtn" type="button">重新開始</button>
-      <button class="btn" id="pauseQuitBtn" type="button">換路線</button>
+      <button class="btn" id="pauseQuitBtn" type="button">回主頁</button>
     </div>
   </div>
 </div>
@@ -1106,7 +1119,7 @@
     <div class="event-log" id="resultLog"></div>
     <div class="row-btns">
       <button class="btn primary" id="againBtn" type="button">再玩一次</button>
-      <button class="btn" id="resultQuitBtn" type="button">換路線</button>
+      <button class="btn" id="resultQuitBtn" type="button">回主頁</button>
     </div>
   </div>
 </div>
@@ -1116,34 +1129,20 @@
 "use strict";
 /* ================= 路線資料（站名與順序依公開公車資料查證） ================= */
 var ROUTES=[
- {id:"168",badge:"168東",name:"168東 順時針環線",cls:"",difficulty:"進階",traffic:0.7,mix:{"student": 0.3, "worker": 0.22, "elder": 0.16, "parent": 0.1, "shopper": 0.1, "phone": 0.12},
-  full:"全線環線：金獅湖站出發，經漢神巨蛋、大順路、科工館、文化中心、四維路、漢神百貨、愛之船國賓站、愛河、美術館、凹子底，繞行回金獅湖站，共 69 站（漢程客運・順時針環線；TDX 將環線分為金獅湖站→愛之船國賓站 43 站與愛之船國賓站→金獅湖站 27 站兩段，本遊戲合併為完整一圈）",seg:"全線環線 69 站",
-  desc:"全線可駕駛：金獅湖站出發繞行一圈回金獅湖站結算。「大順鼎山街口」站名依雲端公車，優雅通勤（TDX）作「家樂福鼎山店」。",theme:"市區環線・學校與醫院",
-  landmarks:["金獅湖", "漢神巨蛋", "好市多", "樹德家商", "臺鐵科工館站", "高雄文化中心", "漢神百貨", "愛之船國賓站", "高雄市立美術館"],
-  roads:["鼎力路", "天祥一路", "天祥一路", "民族一路", "民族一路", "民族一路", "新莊一路", "博愛二路", "博愛二路", "博愛二路", "博愛二路", "大順一路", "大順一路", "大順一路", "大順二路", "大順二路", "大順二路", "大順二路", "大順三路", "大順三路", "建國一路", "建國一路", "建國一路", "建國一路", "和平一路", "和平一路", "和平一路", "同慶路", "凱旋二路", "凱旋二路", "四維二路", "四維二路", "四維二路", "四維二路", "四維三路", "四維三路", "四維三路", "四維四路", "四維四路", "自強三路", "自強三路", "五福三路", "河東路", "自強二路", "自強二路", "自強一路", "七賢二路", "成功一路", "河西一路", "同盟三路", "同盟三路", "同盟三路", "同盟三路", "同盟三路", "美術東二路", "美術館路", "美術東一路", "大順一路", "大順一路", "大順一路", "博愛二路", "博愛二路", "博愛二路", "新莊一路", "民族一路", "民族一路", "民族一路", "天祥一路", "天祥一路"],
-  turns:{1:"R",5:"R",6:"L",10:"L",20:"R",24:"L",27:"R",28:"R",30:"R",39:"R",41:"L",42:"R",46:"L",48:"L",49:"R",54:"L",57:"R",60:"L",63:"R",64:"L",67:"R"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",source2:"https://yunbus.tw/lite/route.php?id=KHH2071",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
-  stops:["金獅湖站", "天祥一路", "民族一路口", "興隆寺", "北極殿(左營)", "新莊國小", "漢神巨蛋", "捷運巨蛋站", "明誠路口(博愛二路)", "捷運凹子底站(輕軌愛河之心站)", "大順一路(好市多)", "慈濟靜思堂(龍華國中)", "大順民族路口", "大順鼎山街口", "大順二路", "建工路口(高雄高工)", "正興國小", "樹德家商", "大順覺民路口(科工館)", "臺鐵科工館站", "憲政路口", "聖功醫院", "道明中學", "凱旋路口", "和平一路", "捷運文化中心站", "高雄文化中心(和平一路)", "同慶路", "輕軌凱旋公園站(民生醫院)", "輕軌衛生局站(凱旋二路)", "長青服務中心", "廣東一街口", "光華路口(四維二路)", "復華中學", "市政大樓(四維三路)", "忠孝路口(四維三路)", "苓雅國中", "中華四路口", "自強三路口(四維四路)", "苓雅市場", "漢神百貨", "高雄女中(真愛碼頭)", "愛之船國賓站", "台灣銀行(健保署)", "自強中正路口", "七賢二路口(自強一路)", "成功一路口", "河南二路口", "河濱國小", "同盟三路", "中都磚窯廠(川東里)", "河邊里", "河西華安街口", "願景橋", "美術園區", "美術館(中華藝校)", "市立聯合醫院", "裕誠路口(大順一路)", "龍德路口(大順一路)", "捷運凹子底站(輕軌愛河之心站)", "明誠路口(博愛二路)", "捷運巨蛋站", "漢神巨蛋", "新莊國小", "北極殿(左營)", "興隆寺", "民族一路口", "天祥一路", "金獅湖站"]},
- {id:"33",badge:"紅33明誠幹線",name:"紅33 明誠幹線",cls:"red",difficulty:"進階",traffic:1.0,mix:{"student": 0.28, "worker": 0.26, "elder": 0.14, "parent": 0.1, "shopper": 0.1, "phone": 0.12},
-  full:"全線去程：先勝路口→鳳山商工 47 站（南台灣客運・明誠幹線）；返程鳳山商工經臺鐵鳳山站、北門、建國新城回先勝路口 52 站。去程終點依 TDX 站序為鳳山商工，臺鐵鳳山站為返程首站",seg:"全線去程 47 站",
-  desc:"全線可駕駛：左營先勝路口經果貿社區、內惟、美術館、凹子底、明誠路、本館路至鳳山商工結算。",theme:"左營・美術館・明誠路・鳳山",
-  landmarks:["果貿社區", "海青工商", "臺鐵美術館站", "高雄市立美術館", "捷運凹子底站", "大樂民族店", "三民高中", "鳳山商工"],
-  roads:["先勝路", "介壽路", "介壽路", "左營大路", "中華一路", "中華一路", "九如四路", "九如四路", "九如四路", "九如四路", "九如四路", "青海路", "青海路", "青海路", "青海路", "美術東二路", "美術館路", "明誠四路", "明誠四路", "明誠三路", "明誠三路", "明誠三路", "明誠三路", "博愛二路", "忠言路", "忠言路", "忠言路", "自由二路", "明誠二路", "明誠二路", "明誠二路", "明誠二路", "明誠二路", "明誠二路", "明誠一路", "明誠一路", "本館路", "本館路", "本館路", "本館路", "本館路", "本館路", "本館路", "本館路", "建國路三段", "建國路三段", "建國路三段"],
-  turns:{1:"R",3:"L",6:"L",11:"R",15:"L",17:"R",23:"R",24:"L",27:"R",28:"L",36:"R",44:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",source2:"https://busplus.app/kaohsiung/bus/833-%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",sourceName:"優雅通勤（資料介接交通部 TDX）＋Bus+",
-  stops:["先勝路口", "介壽路(左營海軍軍區)", "左營南站", "海青工商", "果貿社區", "前鋒社區", "銘傳路口(九如四路)", "逢甲路口(九如四路)", "葆禎路口", "日昌路口", "內惟派出所", "高雄電台", "大榮高中", "臺鐵美術館站(青海路)", "青海美術南二路口", "美術園區", "高雄市立美術館", "美術東四路口(明誠四路)", "美術東六街口(明誠四路)", "中華路口(明誠三路)", "龍勝路口(凹子底公園)", "高等法院", "南屏路", "捷運凹子底站(輕軌愛河之心站)", "忠言路", "南屏別院", "龍華國中(忠言路口)", "明誠路口(自由二路)", "河堤公園(明誠二路)", "河堤路口(明誠二路)", "大樂民族店", "鼎中路口", "明誠鼎山街口", "莊敬公園", "三民高中(明誠一路)", "本館路(殯葬管理處)", "球場路口", "文明巷", "芳城市餐廳", "正德佛堂", "耶穌聖名堂", "大華里(本館路)", "濱山街口", "文衡路口", "青年路口(建國路三段)", "鳳山商工(建國路三段)", "鳳山商工"]},
- {id:"2",badge:"黃2C",name:"黃2C 黃線先導公車",cls:"blue",difficulty:"標準",traffic:0.85,mix:{"student": 0.3, "worker": 0.24, "elder": 0.16, "parent": 0.12, "shopper": 0.08, "phone": 0.1},
-  full:"全線去程：前鎮高中→忠誠路口 33 站（港都客運・捷運黃線先導公車）；返程忠誠路口經前鎮高中延駛小港站 45 站（C 線返程終點為小港站，去程起點為前鎮高中）",seg:"全線去程 33 站",
-  desc:"全線可駕駛：前鎮高中經五甲、瑞豐站、衛武營、澄清路、長庚醫院至忠誠路口結算。",theme:"五甲・衛武營・澄清湖・長庚醫院",
-  landmarks:["前鎮高中", "福誠高中", "五甲市場", "衛武營都會公園", "建軍站", "鳳山行政中心", "正修科大", "長庚醫院", "澄清湖棒球場"],
-  roads:["鎮中路", "中山四路", "五甲三路", "五甲三路", "五甲二路", "五甲二路", "五甲二路", "五甲二路", "五甲二路", "五甲二路", "鳳南路", "永豐路", "永豐路", "瑞隆路", "瑞隆東路", "瑞隆東路", "南京路", "南京路", "南京路", "國泰路二段", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路", "澄清路"],
-  turns:{1:"R",2:"L",10:"L",11:"R",13:"L",16:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E9%BB%832C",source2:"https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E5%B8%82%E6%8D%B7%E9%81%8B%E9%BB%83%E7%B7%9A%E5%85%88%E5%B0%8E%E5%85%AC%E8%BB%8A",sourceName:"優雅通勤（資料介接交通部 TDX）＋維基百科",
-  stops:["前鎮高中", "捷運前鎮高中站", "福誠高中", "五甲三誠路口", "五甲", "協善堂", "五甲市場", "五甲農會", "五甲派出所", "五甲國小", "鳳南路", "永豐崗山南街口", "永豐路口", "瑞豐站(瑞隆路)", "瑞隆東路", "南京瑞隆東路口", "鳳新高中(南京路)", "衛武營都會公園(南京路)", "建軍站(捷運衛武營站)", "國軍高雄總醫院", "鳳山行政中心(澄清路)", "臺鐵正義站(澄清路)", "覺民路口(澄清路)", "褒揚街口", "澄清路", "澄清澄和路口", "大華里(澄清路)", "正修科大(澄清湖)", "長庚復健大樓", "長庚醫院", "勞工育樂中心", "澄清湖棒球場", "忠誠路口"]},
- {id:"83",badge:"83一心自強幹線",name:"83 一心自強幹線",cls:"purple",difficulty:"進階",traffic:1.1,mix:{"student": 0.34, "worker": 0.24, "elder": 0.1, "parent": 0.08, "shopper": 0.16, "phone": 0.08},
-  full:"全線去程：中崙四路→高雄車站(中山路) 46 站（統聯客運・一心自強幹線）；返程高雄車站(中山路)→中崙四路 45 站",seg:"全線去程 46 站",
-  desc:"全線可駕駛：中崙社區出發，經鳳甲、瑞豐站、瑞祥高中、一心路、大遠百、八五大樓、高雄女中、自強路、七賢路至高雄車站結算。",theme:"中崙・學校・商圈・港區・高雄車站",
-  landmarks:["中崙社區", "鳳翔國小", "瑞祥高中", "輕軌籬仔內站", "大遠百", "八五大樓", "高雄女中", "高雄中學", "高雄車站"],
-  roads:["中崙四路", "中崙一路", "中崙二路", "中崙二路", "中崙五路", "保南二路", "保雅路", "保華路", "保華路", "鳳甲路", "鳳甲路", "鳳甲路", "鳳甲路", "鳳南路", "瑞隆東路", "瑞隆路", "瑞隆路", "永豐路", "永豐路", "公正路", "公正路", "班超路", "一心一路", "一心一路", "一心一路", "一心一路", "一心一路", "一心一路", "一心一路", "一心二路", "三多四路", "三多四路", "自強三路", "自強三路", "自強三路", "自強二路", "自強二路", "自強二路", "自強二路", "自強二路", "自強二路", "自強一路", "七賢二路", "七賢二路", "建國三路", "中山路"],
-  turns:{1:"R",4:"L",9:"R",13:"L",14:"R",16:"R",18:"L",21:"L",22:"R",32:"R",42:"L",44:"L"},source:"https://www.busnow.app/routes/Kaohsiung/83",source2:"https://yunbus.tw/lite/route.php?id=KHH83",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
-  stops:["中崙四路", "中崙一路", "中崙二路一", "中崙二路二", "中崙五路", "保南二路", "保雅路", "保安公園", "保華路口", "京城花園", "鳳甲二街", "鳳甲公兒二公園", "鳳翔國小", "鳳南路", "瑞福路口", "瑞豐站(瑞隆路)", "永豐路口", "永豐崗山南街口", "公正路口", "南正二路口", "瑞祥國小", "瑞祥高中(班超路)", "輕軌籬仔內站(一心一路)", "和平二路口", "聯勤大樓", "沱江街口", "愛群社區", "復興三路口", "林森三路口", "捷運三多商圈站(一心二路)", "大遠百百貨(捷運三多商圈站)", "自強三路口(三多四路)", "八五大樓", "成功國小", "苓雅市場", "海邊青年路口(輕軌光榮碼頭站)", "高雄女中(英雄路)", "五福路口(自強二路)", "自強派出所", "前金國小(自強二路)", "自強中正路口", "七賢二路口(自強一路)", "自強路口", "中華路口(七賢二路)", "高雄中學", "高雄車站(中山路)"]}
+ {id:"83",dir:"去程",badge:"83一心自強幹線",name:"83 去程 中崙四路 → 高雄車站",cls:"purple",difficulty:"進階",traffic:1.1,mix:{"student":0.34,"worker":0.24,"elder":0.1,"parent":0.08,"shopper":0.16,"phone":0.08},
+  full:"去程 46 站（統聯客運・一心自強幹線）：中崙四路→高雄車站(中山路)。尾段：自強中正路口→七賢二路口(自強一路)→自強路口→中華路口(七賢二路)→高雄中學→高雄車站(中山路)；去程不停靠「七賢二路／七賢路口」站（該站僅返程）。",seg:"去程 46 站",
+  desc:"中崙社區出發，經鳳甲、瑞豐站、瑞祥高中、一心路、三多商圈大遠百、八五大樓、高雄女中、自強路、七賢二路至高雄車站。開始前完整載入全線高畫質場景。",theme:"中崙・鳳甲・一心路・三多商圈・自強路・高雄車站",
+  landmarks:["中崙社區","鳳翔國小","瑞豐站","瑞祥國小","瑞祥高中","輕軌籬仔內站","大遠百","八五大樓","成功國小","苓雅市場","輕軌光榮碼頭站","高雄女中","前金國小","自強派出所","高雄中學","高雄車站"],
+  roads:["中崙四路","中崙一路","中崙二路","中崙二路","中崙五路","保南二路","保雅路","保華路","保華路","鳳甲路","鳳甲路","鳳甲路","鳳甲路","鳳南路","瑞隆東路","瑞隆路","瑞隆路","永豐路","永豐路","公正路","公正路","班超路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心二路","三多四路","三多四路","自強三路","自強三路","自強三路","自強二路","自強二路","自強二路","自強二路","自強二路","自強二路","自強一路","七賢二路","七賢二路","建國三路","中山路"],
+  turns:{1:"R",4:"L",9:"R",13:"L",14:"R",16:"R",18:"L",21:"L",22:"R",32:"R",42:"R",44:"L"},source:"https://www.busnow.app/routes/Kaohsiung/83",source2:"https://yunbus.tw/lite/route.php?id=KHH83",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
+  stops:["中崙四路","中崙一路","中崙二路一","中崙二路二","中崙五路","保南二路","保雅路","保安公園","保華路口","京城花園","鳳甲二街","鳳甲公兒二公園","鳳翔國小","鳳南路","瑞福路口","瑞豐站(瑞隆路)","永豐路口","永豐崗山南街口","公正路口","南正二路口","瑞祥國小","瑞祥高中(班超路)","輕軌籬仔內站(一心一路)","和平二路口","聯勤大樓","沱江街口","愛群社區","復興三路口","林森三路口","捷運三多商圈站(一心二路)","大遠百百貨(捷運三多商圈站)","自強三路口(三多四路)","八五大樓","成功國小","苓雅市場","海邊青年路口(輕軌光榮碼頭站)","高雄女中(英雄路)","五福路口(自強二路)","自強派出所","前金國小(自強二路)","自強中正路口","七賢二路口(自強一路)","自強路口","中華路口(七賢二路)","高雄中學","高雄車站(中山路)"]},
+ {id:"83R",dir:"返程",badge:"83一心自強幹線",name:"83 返程 高雄車站 → 中崙四路",cls:"purple",difficulty:"進階",traffic:1.1,mix:{"student":0.34,"worker":0.24,"elder":0.1,"parent":0.08,"shopper":0.16,"phone":0.08},
+  full:"返程 45 站（統聯客運・一心自強幹線）：高雄車站(中山路)→中崙四路。開頭：高雄車站(中山路)→七賢二路→自立路口→中華路口(七賢二路)→自強路口→七賢二路口(自強一路)→自強中正路口…「七賢二路」站僅返程停靠，去程不停靠。",seg:"返程 45 站",
+  desc:"高雄車站出發，經七賢二路、自強路、高雄女中、八五大樓、大遠百、一心路、瑞祥高中、瑞豐站、鳳甲回中崙社區。開始前完整載入全線高畫質場景。",theme:"高雄車站・七賢二路・自強路・三多商圈・一心路・中崙",
+  landmarks:["高雄車站","高雄中學","自強派出所","前金國小","高雄女中","輕軌光榮碼頭站","苓雅市場","成功國小","八五大樓","大遠百","輕軌籬仔內站","瑞祥高中","瑞祥國小","瑞豐站","鳳翔國小","中崙社區"],
+  roads:["中山路","七賢二路","七賢二路","七賢二路","七賢二路","自強一路","自強二路","自強二路","自強二路","自強二路","自強三路","自強三路","自強三路","自強三路","自強三路","三多四路","三多四路","一心二路","一心二路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","班超路","班超路","公正路","公正路","永豐路","永豐路","瑞隆路","瑞隆東路","鳳南路","鳳甲路","鳳甲路","鳳甲路","鳳甲路","保華路","保華路","保雅路","保南二路","中崙五路","中崙二路","中崙四路"],
+  turns:{5:"L",15:"L",25:"L",27:"L",29:"R",31:"L",34:"L",38:"R",42:"L"},source:"https://www.busnow.app/routes/Kaohsiung/83",source2:"https://yunbus.tw/lite/route.php?id=KHH83",sourceName:"優雅通勤（資料介接交通部 TDX）＋雲端公車",
+  stops:["高雄車站(中山路)","七賢二路","自立路口","中華路口(七賢二路)","自強路口","七賢二路口(自強一路)","自強中正路口","前金國小(自強二路)","自強派出所","五福路口(自強二路)","高雄女中(英雄路)","海邊青年路口(輕軌光榮碼頭站)","苓雅市場","成功國小","八五大樓","自強三路口(三多四路)","大遠百百貨(捷運三多商圈站)","捷運三多商圈站(一心二路)","林森三路口","復興三路口","愛群社區","沱江街口","聯勤大樓","和平二路口","輕軌籬仔內站(一心一路)","瑞祥高中(班超路)","瑞祥國小","南正二路口","公正路口","永豐崗山南街口","永豐路口","瑞豐站(瑞隆路)","瑞福路口","鳳南路","鳳翔國小","鳳甲公兒二公園","鳳甲二街","京城花園","保華路口","保安公園","保雅路","保南二路","中崙五路","中崙二路二","中崙四路"]}
 ];
 var SIGNS=["早餐店","手搖飲","藥局","便利商店","麵包坊","牛肉麵","機車行","花店","書局","雞排","豆漿店","眼鏡行","洗衣店","水果攤","咖啡","便當店"];
 var DIST_FACTOR=2.3; /* 遊戲距離推進倍率，讓站距節奏適合遊玩 */
@@ -1502,11 +1501,20 @@ function syncOrientation(){
 /* ===== 場景分段載入：主執行緒切片建立全線場景，載入期間主頁分頁與捲動照常可用 ===== */
 var buildToken=0,building=false,loadFromMenu=true;
 var lastLoadPct=-1;
+function loadSegmentName(pct){
+  if(!G||!G.stops||!G.stops.length)return"道路、站牌、建築與地標";
+  var i=clamp(Math.floor(clamp(pct,0,0.999)*G.stops.length),0,G.stops.length-1);
+  var st=G.stops[i],road=(G.route.roads&&G.route.roads[i])||"";
+  return "第 "+(i+1)+" / "+G.stops.length+" 站・"+st.name+(road?("（"+road+"）"):"");
+}
 function showLoad(pct,text){
-  var bar=$("loadBar");bar.classList.add("show");
-  if(text&&bar._t!==text){bar._t=text;$("loadText").textContent=text}
+  var bar=$("loadBar");bar.classList.add("show");bar.classList.remove("streaming");
   var pc=Math.round(clamp(pct,0,1)*100);
-  if(pc!==lastLoadPct){lastLoadPct=pc;$("loadFill").style.width=pc+"%"}
+  if(text&&bar._t!==text){bar._t=text;$("loadText").textContent=text}
+  var sub=$("loadSub");
+  if(sub)sub.textContent="正在載入："+loadSegmentName(pct)+"。預載全線高畫質場景與貼圖，完成後才進駕駛畫面，可取消。";
+  if(pc!==lastLoadPct){lastLoadPct=pc;$("loadFill").style.width=pc+"%";
+    var pe=$("loadPct");if(pe)pe.textContent=pc+"%"}
 }
 function hideLoad(){$("loadBar").classList.remove("show")}
 var sceneStreaming=false,buildDensityMul=1;
@@ -1524,22 +1532,20 @@ function runSceneBuild(token,onDone,onReady){
       (function slice(){
         if(token!==buildToken)return;
         var t0=performance.now(),step=null;
-        var budget=entered?4:10;
+        var budget=12;
         try{
           do{
             step=gen.next();
             if(!step.done&&step.value==="ready"){
-              if(!entered){entered=true;sceneStreaming=true;
-                $("loadBar").classList.add("streaming");
-                if(onReady)onReady(true);}
+              showLoad(0.25,"83 道路與站牌就緒，繼續載入建築與地標…");
             }else if(!step.done&&typeof step.value==="number"){
-              showLoad(step.value,entered?"街景載入中…可先發車，道路與站牌已就緒":
-                (step.value<0.26?"載入道路與站牌中…主頁可繼續操作":"載入街景中…"));
+              showLoad(step.value,step.value<0.25?"載入 83 道路、路口與站牌中…":
+                step.value<0.86?"載入 83 沿線建築、騎樓與招牌中…":"載入 83 地標與站體細節中…");
             }
           }while(!step.done&&performance.now()-t0<budget);
         }catch(e){fail();return}
         if(!step.done){
-          if(entered)requestAnimationFrame(slice);else setTimeout(slice,0);
+          setTimeout(slice,0);
           return;
         }
         sceneStreaming=false;$("loadBar").classList.remove("streaming");
@@ -1571,13 +1577,13 @@ function startRoute(route,restore){
   G=newGame(route);
   if(restore)applyRestore(restore);
   G.state="loading";
-  showLoad(0,"載入 "+route.badge+" 全線場景（"+route.stops.length+" 站）…主頁可繼續操作");
+  showLoad(0,"載入 83 "+(route.dir||"")+"全線場景（"+route.stops.length+" 站）…");
   var enteredGame=false;
   runSceneBuild(token,function(ok3d,wasEntered){
     if(token!==buildToken)return;
     building=false;hideLoad();
     if(wasEntered){
-      if(!ok3d)showToast("街景載入中斷，道路與站牌正常，可繼續駕駛。");
+      if(!ok3d)showToast("場景載入未完成，已切換 2D 駕駛視角。");
       return;
     }
     enterGame(route,ok3d,restore);
@@ -1813,7 +1819,7 @@ function onContextRestored(){
   runSceneBuild(token,function(ok3d,wasEntered){
     if(token!==buildToken)return;
     hideLoad();
-    if(wasEntered){if(!ok3d)showToast("街景載入中斷，道路與站牌正常，可繼續駕駛。");return}
+    if(wasEntered){if(!ok3d)showToast("場景載入未完成，已切換 2D 駕駛視角。");return}
     ctxResume(ok3d);
   },function(){
     if(token!==buildToken||ctxEntered)return;
@@ -3660,11 +3666,10 @@ function draw2D(){
 /* ================= 3D 高品質場景（Three.js，本機即時渲染） =================
    畫質分級：極致/高/中/低，依裝置自動偵測預設，含動態解析度與 LOD 密度。
    若 WebGL 不可用，自動退回 2D 駕駛視角。 */
-/* 手機真機優先：預設中畫質（像素比 1.0、陰影關、遠景 185、街景密度減半），
-   像素比上限 1.5（僅極致/桌面）；中/低陰影關閉，避免 iPhone Safari 卡死。 */
+/* 畫質優先：預設高畫質（高解析度、陰影開、遠景 310、街景密度 0.95），開始前完整載入全線場景。 */
 var QUALITY={
-  ultra:{label:"極致",pr:1.5,shadows:true,shadowSize:1024,fogFar:270,density:1.0,aniso:4,traffic:14},
-  high:{label:"高",pr:1.25,shadows:true,shadowSize:512,fogFar:225,density:0.82,aniso:2,traffic:11},
+  ultra:{label:"極致",pr:2.0,shadows:true,shadowSize:2048,fogFar:380,density:1.0,aniso:8,traffic:16},
+  high:{label:"高",pr:1.6,shadows:true,shadowSize:1024,fogFar:310,density:0.95,aniso:4,traffic:13},
   medium:{label:"中",pr:1.0,shadows:false,shadowSize:0,fogFar:185,density:0.55,aniso:1,traffic:8},
   low:{label:"低",pr:0.8,shadows:false,shadowSize:0,fogFar:150,density:0.38,aniso:1,traffic:6}
 };
@@ -3679,12 +3684,8 @@ function detectQuality(){
   }catch(e){}
   var cores=navigator.hardwareConcurrency||4;
   var mem=navigator.deviceMemory||4;
-  var mobile=isMobileUA();
-  /* 手機（含 iPhone 14 Plus）一律中低預設，不再依核心數誤判為高畫質 */
-  if(mobile)return cores<=4?"low":"medium";
-  if(cores>=8&&mem>=8)return"ultra";
-  if(cores>=4)return"high";
-  return"medium";
+  /* 畫質優先：預設高畫質（手機亦然），開始前完整載入；效能不足明確提示降級 */
+  return"high";
 }
 var T3={active:false,failed:false,renderer:null,scene:null,camera:null,world:null,cabin:null,
   wheel:null,wiper:null,ledTex:null,ledCanvas:null,instTex:null,instCanvas:null,
@@ -3696,7 +3697,7 @@ var T3={active:false,failed:false,renderer:null,scene:null,camera:null,world:nul
   degrade:0,goodTimer:0,ctxLost:false,loseExt:null,cssW:0,cssH:0,cullList:[],mirrorRectL:null,mirrorRectR:null,cabinFrame:0,fogFarBase:280};
 function qcfg(){return QUALITY[selectedQuality||detectQuality()]}
 function effectivePR(){
-  var cap=Math.min(window.devicePixelRatio||1,qcfg().pr,1.5);
+  var cap=Math.min(window.devicePixelRatio||1,qcfg().pr,2.0);
   return Math.max(0.62,cap-(T3.degrade||0)*0.16);
 }
 function shadowsOn(){return qcfg().shadows&&(T3.degrade||0)<2}
@@ -3773,7 +3774,7 @@ function applyDegrade(announce){
   if(T3.scene&&T3.scene.fog)T3.scene.fog.far=fogFarEff();
   resize3D();
   if(announce&&(T3.degrade===1||T3.degrade===3||T3.degrade===5)&&G&&(G.state==="playing"||G.state==="checklist"))
-    showToast("幀率不足，已自動降低畫質保持流暢（可在「車輛與設定」調整畫質）。");
+    showToast("提示：幀率不足，已降一級解析度／遠景保持可駕駛（目前仍為"+QUALITY[selectedQuality].label+"畫質設定，可在「車輛與設定」手動調整）。");
 }
 function canvasTex(w,h,fn,scaleDown){
   /* 靜態貼圖在中/低畫質以半解析度建立（繪圖座標不變），省 GPU 記憶體；
@@ -3786,20 +3787,20 @@ function canvasTex(w,h,fn,scaleDown){
   return{tex:t,canvas:c};
 }
 function facadeTexture(variant){
-  return canvasTex(256,256,function(g,w,h){
+  return canvasTex(512,512,function(g,w,h){
     g.fillStyle=["#e8e2d4","#dfe6ea","#ead9c8","#e2e8dc"][variant%4];g.fillRect(0,0,w,h);
     /* 窗格比例接近真實樓層：repeat(2,2) 鋪滿立面，窗戶不再被拉伸成巨型方塊 */
     for(var y=0;y<5;y++)for(var x=0;x<3;x++){
-      var wx=16+x*82,wy=12+y*50;
+      var wx=32+x*164,wy=24+y*100;
       var lit=hash(variant*31+y*7+x*13)>0.3;
-      g.fillStyle=lit?"#33566e":"#7d97a8";g.fillRect(wx,wy,52,32);
-      g.fillStyle="rgba(255,255,255,.45)";g.fillRect(wx+4,wy+3,18,10);
-      g.strokeStyle="rgba(0,0,0,.25)";g.lineWidth=2;g.strokeRect(wx,wy,52,32);
-      g.beginPath();g.moveTo(wx+26,wy);g.lineTo(wx+26,wy+32);g.stroke();
+      g.fillStyle=lit?"#33566e":"#7d97a8";g.fillRect(wx,wy,104,64);
+      g.fillStyle="rgba(255,255,255,.45)";g.fillRect(wx+8,wy+6,36,20);
+      g.strokeStyle="rgba(0,0,0,.25)";g.lineWidth=2;g.strokeRect(wx,wy,104,64);
+      g.beginPath();g.moveTo(wx+52,wy);g.lineTo(wx+52,wy+64);g.moveTo(wx,wy+32);g.lineTo(wx+104,wy+32);g.stroke();
       if(hash(variant*17+y*3+x)>0.55){
-        g.fillStyle="#cfd6da";g.fillRect(wx+30,wy+34,26,13);
-        g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=1.5;g.strokeRect(wx+30,wy+34,26,13);
-        g.beginPath();g.arc(wx+43,wy+40.5,5,0,Math.PI*2);g.stroke();
+        g.fillStyle="#cfd6da";g.fillRect(wx+60,wy+68,52,26);
+        g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=1.5;g.strokeRect(wx+60,wy+68,52,26);
+        g.beginPath();g.arc(wx+86,wy+81,10,0,Math.PI*2);g.stroke();
       }
     }
     g.fillStyle="rgba(0,0,0,.14)";g.fillRect(0,h-6,w,6);
@@ -4416,40 +4417,20 @@ function mtx(x,y,z,sx,sy,sz,ry,rx,rz){
    每條路線依實際行經路段氛圍：建築高度/密度、店招池、分隔島、輕軌共線，
    並在對應站名旁放置地標量體（學校校門、商場、車站站體、市場、公園湖面等）。 */
 var SCENERY={
- "168":{heightMul:0.92,median:true,signs:["補習班","早餐店","藥局","文具店","麵包坊","診所"],
-  landmarks:{"金獅湖站":["lake","金獅湖"],"漢神巨蛋":["dome","漢神巨蛋",1],"捷運巨蛋站":["mrt","捷運巨蛋站",1],
-   "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"大順一路(好市多)":["warehouse","好市多",1],
-   "大順鼎山街口":["mall","大順鼎山街口",1],"樹德家商":["school","樹德家商",1],"新莊國小":["school","新莊國小",1],
-   "臺鐵科工館站":["station","臺鐵科工館站",1],"道明中學":["school","道明中學",1],
-   "捷運文化中心站":["mrt","捷運文化中心站",-1],"高雄文化中心(和平一路)":["park","高雄文化中心",-1],
-   "輕軌凱旋公園站(民生醫院)":["rail","輕軌凱旋公園站",-1],"市政大樓(四維三路)":["residential","四維行政中心",1],
-   "苓雅市場":["market","苓雅市場",1],"漢神百貨":["mall","漢神百貨",1],"高雄女中(真愛碼頭)":["school","高雄女中",-1],
-   "愛之船國賓站":["park","愛河・愛之船",-1],"美術館(中華藝校)":["park","高雄市立美術館",-1],
-   "市立聯合醫院":["hospital","市立聯合醫院",1],"中都磚窯廠(川東里)":["residential","中都磚窯廠",1]}},
- "33":{heightMul:1.0,median:true,signs:["早餐店","藥局","文具店","便當店","機車行","咖啡"],
-  landmarks:{"先勝路口":["residential","左營軍區・先勝路",1],"海青工商":["school","海青工商",1],
-   "果貿社區":["residential","果貿社區",1],"大榮高中":["school","大榮高中",1],
-   "臺鐵美術館站(青海路)":["station","臺鐵美術館站",-1],"高雄市立美術館":["park","高雄市立美術館",-1],
-   "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"龍華國中(忠言路口)":["school","龍華國中",1],
-   "大樂民族店":["mall","大樂民族店",1],"三民高中(明誠一路)":["school","三民高中",1],"鳳山商工":["school","鳳山商工",1]}},
- "2":{heightMul:0.95,median:true,signs:["早餐店","藥局","便當店","手搖飲","診所","水果攤"],
-  landmarks:{"前鎮高中":["school","前鎮高中",1],"捷運前鎮高中站":["mrt","捷運前鎮高中站",-1],
-   "福誠高中":["school","福誠高中",1],"五甲市場":["market","五甲市場",1],"五甲國小":["school","五甲國小",1],
-   "鳳新高中(南京路)":["school","鳳新高中",1],"衛武營都會公園(南京路)":["park","衛武營都會公園",-1],
-   "建軍站(捷運衛武營站)":["mrt","捷運衛武營站",-1],"國軍高雄總醫院":["hospital","國軍高雄總醫院",1],
-   "鳳山行政中心(澄清路)":["residential","鳳山行政中心",1],"臺鐵正義站(澄清路)":["station","臺鐵正義站",-1],
-   "正修科大(澄清湖)":["school","正修科大",1],"長庚醫院":["hospital","長庚醫院",1],"澄清湖棒球場":["park","澄清湖棒球場",-1]}},
- "83":{heightMul:1.08,median:true,signs:["早餐店","文具店","補習班","手搖飲","藥局","雞排","便利商店"],
-  landmarks:{"中崙四路":["residential","中崙社區",1],"保安公園":["park","保安公園",-1],"鳳翔國小":["school","鳳翔國小",1],
-   "瑞豐站(瑞隆路)":["residential","瑞豐站",1],"瑞祥國小":["school","瑞祥國小",-1],
+ "83":{heightMul:1.12,median:true,signs:["早餐店","文具店","補習班","手搖飲","藥局","雞排","便利商店","豆漿店"],
+  landmarks:{"中崙四路":["residential","中崙社區",1],"京城花園":["residential","京城花園",1],
+   "鳳甲公兒二公園":["park","鳳甲公兒二公園",-1],"保安公園":["park","保安公園",-1],"鳳翔國小":["school","鳳翔國小",1],
+   "瑞豐站(瑞隆路)":["station","瑞豐站",1],"瑞祥國小":["school","瑞祥國小",-1],
    "瑞祥高中(班超路)":["school","瑞祥高中",-1],"輕軌籬仔內站(一心一路)":["rail","輕軌籬仔內站",-1],
+   "聯勤大樓":["residential","聯勤大樓",1],"愛群社區":["residential","愛群社區",1],
    "捷運三多商圈站(一心二路)":["mrt","捷運三多商圈站",1],"大遠百百貨(捷運三多商圈站)":["mall","大遠百",-1],
    "八五大樓":["tower","八五大樓",-1],"成功國小":["school","成功國小",-1],"苓雅市場":["market","苓雅市場",1],
    "海邊青年路口(輕軌光榮碼頭站)":["rail","輕軌光榮碼頭站",-1],"高雄女中(英雄路)":["school","高雄女中",-1],
-   "前金國小(自強二路)":["school","前金國小",1],"高雄中學":["school","高雄中學",1],
-   "高雄車站(中山路)":["station","高雄車站",1]}}
+   "自強派出所":["residential","自強派出所",1],"前金國小(自強二路)":["school","前金國小",1],
+   "中華路口(七賢二路)":["residential","中華路口",1],"七賢二路":["residential","七賢二路（僅返程站）",1],
+   "高雄中學":["school","高雄中學",1],"高雄車站(中山路)":["station","高雄車站",1]}}
 };
-function sceneryProfile(){return SCENERY[G.route.id]||{heightMul:1,median:false,signs:[],landmarks:{}}}
+function sceneryProfile(){return SCENERY["83"]}
 function landmarkSign(text,color,w,h,x,y,z,parent,night,faceSide){
   var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
     new THREE.MeshStandardMaterial({map:signTexture(text,color),roughness:0.5,
@@ -4515,6 +4496,10 @@ function* buildLandmarks3DGen(night){
       box(1.1,3.4,1.1,mat(0x6d4c41,0.85,0),faceX+side*0.6,1.7,3.4,g);
       box(0.5,0.6,8,mat(0x6d4c41,0.85,0),faceX+side*0.6,3.6,0,g);
       landmarkSign(label,"#0a5c40",8.6,1.9,-side*7.62,5.4,0,g,night,side);
+      cyl(0.06,0.06,9,steel,faceX+side*3.4,4.5,0,g,8); /* 旗桿 */
+      box(0.06,1.1,1.9,mat(0xd64541,0.7,0),faceX+side*3.4,8.3,1.0,g);
+      box(5.5,0.1,13,mat(night?0x4a3a30:0xb5654a,0.95,0),faceX+side*4.6,0.05,0,g); /* 操場跑道色塊 */
+      box(2.0,1.3,2.8,mat(0x9db3ab,0.8,0.2),side*3,13.3,-7,g); /* 屋頂設備 */
       for(var tr=0;tr<6;tr++){
         cyl(0.14,0.2,3.4,mat(0x6b4a2f,0.9,0),faceX+side*2.2,1.7,-13+tr*5.2,g,8);
         var fol=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
@@ -4525,6 +4510,12 @@ function* buildLandmarks3DGen(night){
       box(7,0.35,17,steel,faceX+side*3.2,4.3,0,g); /* 站前雨庇 */
       [-7,0,7].forEach(function(off){cyl(0.14,0.14,4.3,steel,-side*2.9,2.15,off,g,8)});
       box(9,0.12,19,mat(0xb8c4c2,0.95,0),faceX+side*4.4,0.06,0,g); /* 站前廣場 */
+      var canopy=new THREE.Mesh(new THREE.CylinderGeometry(7.5,7.5,26,20,1,true,0,Math.PI),
+        new THREE.MeshStandardMaterial({color:night?0x5a6f7d:0xd9e4e8,roughness:0.4,metalness:0.45,side:THREE.DoubleSide}));
+      canopy.rotation.z=Math.PI/2;canopy.rotation.y=Math.PI/2;canopy.position.set(side*1.5,14.6,0);g.add(canopy);
+      for(var sw=0;sw<6;sw++)box(0.18,2.6,2.6,glass,-side*9.05,4.2,-11+sw*4.4,g);
+      box(2.2,1.5,3.2,mat(0x9db3ab,0.8,0.2),side*4,15.2,-8,g); /* 屋頂設備 */
+      cyl(0.9,0.9,1.8,steel,side*4,15.6,7,g,12); /* 水塔 */
       landmarkSign(label,"#37474f",12,2.6,-side*9.12,11.4,0,g,night,side);
       var clock=cyl(0.95,0.95,0.22,white,faceX,6.4,0,g,20);clock.rotation.z=Math.PI/2;
     }else if(kind==="mrt"){
@@ -4552,7 +4543,11 @@ function* buildLandmarks3DGen(night){
       cyl(0.07,0.07,1.1,steel,-3.1,4.15,-3.2,g,8);cyl(0.07,0.07,1.1,steel,-3.1,4.15,3.2,g,8);
     }else if(kind==="tower"){
       var tm=new THREE.MeshStandardMaterial({color:night?0x2c4a66:0x6f96b4,roughness:0.32,metalness:0.55});
+      box(16,5,16,mat(0x8fa3ab,0.6,0.3),0,2.5,0,g); /* 裙樓 */
       box(13,34,13,tm,0,17,0,g);box(8.5,24,8.5,tm,0,46,0,g);box(4.2,20,4.2,tm,0,68,0,g);
+      for(var tb=0;tb<10;tb++)box(13.3,0.32,13.3,mat(0xd9e4e8,0.45,0.4),0,4+tb*3.4,0,g);
+      for(var tb2=0;tb2<7;tb2++)box(8.8,0.3,8.8,mat(0xd9e4e8,0.45,0.4),0,37+tb2*3.4,0,g);
+      box(5.2,1.1,5.2,mat(0x546e7a,0.5,0.4),0,78.4,0,g);
       cyl(0.2,0.45,13,steel,0,84,0,g,8);
       landmarkSign(label,"#1769aa",7.6,1.7,-side*6.62,9,0,g,night,side);
     }else if(kind==="hospital"){
@@ -4856,7 +4851,7 @@ function* buildScene3DGen(){
       parkedBodies=[],parkedCabins=[],parkedWheels=[],scooterBody=[],scooterBodyCols=[],scooterDark=[],scooterWheel=[],scooterBar=[],scooterHead=[],scooterTail=[],scooterMetal=[],scooterHub=[],lampGlows=[],arcadeAwn=[],arcadeCols=[],medianBox=[],medianSoil=[],medianShrub=[],medianShrubCols=[],medianPost=[],medianStripe=[],
       shops={},vertSigns={},canopies=[],canopyCols=[],planters=[],planterShrub=[],alleys=[],medianTrees=[],shopBacks=[],signBrackets=[],plinths=[],foliageCols=[];
   var wirePts=[];
-  var spacing=q.density<0.45?48:(q.density<0.6?40:26),prof=sceneryProfile(); /* 中/低畫質街景間距拉大、物件密度下降 */
+  var spacing=q.density<0.45?48:(q.density<0.6?40:(q.density>=0.9?20:26)),prof=sceneryProfile(); /* 中/低畫質街景間距拉大、物件密度下降 */
   function landmarkClear(pos,side,range){
     for(var li=0;li<G.stops.length;li++){
       var lm=prof.landmarks[G.stops[li].name];if(!lm)continue;
@@ -6244,7 +6239,7 @@ function deviceKind(){
 }
 function applyDeviceCopy(){
   if(deviceKind()!=="desktop")return;
-  $("heroSub").textContent="橫式觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。";
+  $("heroSub").textContent="中崙四路 ↔ 高雄車站（中山路）・統聯客運。僅保留 83 路：去程 46 站／返程 45 站，全線預載完成後才發車，畫質優先。";
   $("pbTitle").textContent="請將視窗拉寬為橫式";
   $("pbSub").innerHTML="本模擬器僅支援橫式駕駛，直立模式已封鎖。<br>勤務進度會保留，拉寬視窗自動恢復。";
   $("tutorialOps").textContent="橫式雙手操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；直立模式已封鎖，視窗轉為直式會自動暫停。";
@@ -6325,12 +6320,12 @@ function renderRoutes(){
     var best=sessionBest[r.id]!==undefined?("最佳成績 "+sessionBest[r.id]+" 分"):"尚未駕駛";
     html+='<article class="route-card">'
       +'<div class="route-top"><span class="badge '+r.cls+'">'+r.badge+'</span><span class="route-name">'+r.name+'</span></div>'
-      +'<div class="segment">全線（'+r.seg+'）：'+r.stops[0]+' <span class="arrow">→</span> '+r.stops[r.stops.length-1]+'</div>'
+      +'<div class="segment">'+r.dir+'（'+r.seg+'）：'+r.stops[0]+' <span class="arrow">→</span> '+r.stops[r.stops.length-1]+'</div>'
       +'<div class="route-meta">'+r.full+'<br>'+r.desc+'</div>'
       +'<div class="tags"><span class="tag">全線 '+r.stops.length+' 站</span><span class="tag">約 '+Math.round((r.stops.length-1)*1.2)+' 分鐘（遊戲估計）</span><span class="tag">難度：'+r.difficulty+'</span><span class="tag">'+best+'</span></div>'
       +'<div class="landmarks">沿線地標：'+r.landmarks.join('・')+'</div>'
       +'<div class="card-stops">'+r.stops.slice(0,12).map(function(x){return"<span>"+x+"</span>"}).join("")+'<span class="more">…共 '+r.stops.length+' 站，完整站序見「站序」</span></div>'
-      +'<div class="route-foot"><span class="src">站序 2026-12-12 查證</span>'
+      +'<div class="route-foot"><span class="src">站序 2026-12-13 查證</span>'
       +'<button class="btn" type="button" data-stops="'+i+'">站序</button>'
       +'<button class="btn primary" type="button" data-route="'+i+'">開始駕駛</button></div>'
       +'</article>';
@@ -6378,7 +6373,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".menu-tab"),function(b){
 function renderStopsTab(){
   var head="";
   ROUTES.forEach(function(r,i){
-    head+='<button class="stops-route-btn'+(i===stopsRouteIdx?" sel":"")+'" type="button" data-stopsroute="'+i+'">'+r.badge+'</button>';
+    head+='<button class="stops-route-btn'+(i===stopsRouteIdx?" sel":"")+'" type="button" data-stopsroute="'+i+'">83 '+r.dir+'（'+r.stops.length+' 站）</button>';
   });
   $("stopsHead").innerHTML=head;
   Array.prototype.forEach.call(document.querySelectorAll("[data-stopsroute]"),function(b){
@@ -6389,7 +6384,7 @@ function renderStopsTab(){
     +'<span class="stops-full"><br>'+r.full+"<br>"+r.desc+"<br>沿線地標："+r.landmarks.join("・")+"</span><br>站名與站序 2026-12-12 逐站查證，來源："
     +'<a href="'+r.source+'" target="_blank" rel="noopener">'+r.sourceName.split("＋")[0]+'</a>、'
     +'<a href="'+r.source2+'" target="_blank" rel="noopener">'+r.sourceName.split("＋")[1]+'</a>'
-    +"。站距與時刻表為遊戲估計。";
+    +"。站距與時刻表為遊戲估計；街景為程式建模近似還原，非實景掃描、非字面 1:1 每一棟。";
   $("stopsList").innerHTML=r.stops.map(function(x,i){
     return '<div class="stop-row"><span class="stop-no">'+(i+1)+'</span><span>'+x+'</span>'
       +'<span class="stop-road">'+(r.roads[i]||"")+'</span></div>';
@@ -6796,22 +6791,19 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-mirror]"),function
 });
 applyUiMode();
 
-/* 畫質分級選擇（手機預設中低，舊版自動存的高/極致在手機改回中） */
+/* 畫質分級選擇（預設高畫質，畫質優先） */
 (function(){
-  selectedQuality=storeGet("khbus_quality_v2")||storeGet("khbus_quality")||detectQuality();
-  if(!QUALITY[selectedQuality])selectedQuality=detectQuality();
-  /* 舊版手機可能被自動偵測存成高/極致導致卡死：手機改回中畫質（可再手動調高） */
-  if(isMobileUA()&&(selectedQuality==="high"||selectedQuality==="ultra")&&!storeGet("khbus_quality_v2"))
-    selectedQuality="medium";
+  selectedQuality=storeGet("khbus_quality_v83")||"high";
+  if(!QUALITY[selectedQuality])selectedQuality="high";
   function paintQ(){
     Array.prototype.forEach.call(document.querySelectorAll("[data-quality]"),function(b){
       b.classList.toggle("sel",b.getAttribute("data-quality")===selectedQuality);
     });
-    $("qualityNote").textContent="目前生效："+QUALITY[selectedQuality].label+"畫質。手機預設為中畫質（解析度上限 1.0、陰影關閉、遠景縮短、車流與街景減少），桌面依裝置偵測；幀率不足會再自動降解析度/後照鏡頻率/遠景，降到最低仍卡會提示並保留進度。";
+    $("qualityNote").textContent="目前生效："+QUALITY[selectedQuality].label+"畫質（預設高畫質，畫質優先；高解析度、陰影開啟、遠景與街景密度提高，開始前完整載入全線場景）。若幀率不足會明確提示並逐級降解析度／遠景，不會默默變低畫質；你也可手動改中／低。";
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-quality]"),function(b){
     b.addEventListener("click",function(){
-      selectedQuality=b.getAttribute("data-quality");storeSet("khbus_quality_v2",selectedQuality);paintQ();
+      selectedQuality=b.getAttribute("data-quality");storeSet("khbus_quality_v83",selectedQuality);paintQ();
       if(window.T3){T3.degrade=0;T3.goodTimer=0;T3.fpsEMA=16;T3.lowestWarned=false}
       if(T3.renderer){applyQuality();applyDegrade(false)}
     });
@@ -6822,14 +6814,8 @@ if(storeGet("khbus_muted")==="1"){audio.muted=true;$("muteBtn").textContent="音
 applyDeviceCopy();
 renderRoutes();renderResumeBar();
 $("loadCancel").addEventListener("click",function(){
-  if(sceneStreaming&&$("gameScreen").style.display!=="none"){
-    buildToken++;sceneStreaming=false;hideLoad();
-    $("loadBar").classList.remove("streaming");
-    showToast("已停止街景補載，道路與站牌正常，可繼續駕駛。");
-    return;
-  }
   buildToken++;building=false;sceneStreaming=false;hideLoad();resetInput();
-  if(!loadFromMenu)quitToMenu();
+  if($("gameScreen").style.display!=="none")quitToMenu();
 });
 $("resumeDutyBtn").addEventListener("click",function(){
   var snap=readDutySnapshot();if(!snap){renderResumeBar();return}
