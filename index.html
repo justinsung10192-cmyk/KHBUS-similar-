@@ -117,7 +117,7 @@
     padding:6px 12px;font-size:14px;display:none;animation:blink .7s infinite alternate;pointer-events:none}
   /* 實際後照鏡小窗：框線與標籤在 DOM，影像由 3D 場景以鏡頭渲染填入 */
   .mirror-win{z-index:6;position:absolute;top:98px;width:124px;height:64px;border:3px solid #10231c;border-radius:12px;
-    pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:width .25s,height .25s}
+    pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:width .25s,height .25s,top .25s}
   .mirror-win.left{left:8px}
   .mirror-win.right{right:8px}
   .mirror-canvas{border-radius:9px}
@@ -211,7 +211,14 @@
   .bar-overlay .btn{min-height:2.6rem;padding:8px 14px}
   .stage.bar-open .hud,.stage.bar-open .progress-wrap,.stage.bar-open .dash,
   .stage.bar-open .mirror-win,.stage.bar-open .toast,.stage.bar-open .bell-flash,
-  .stage.bar-open .controls{visibility:hidden}
+  .stage.bar-open .controls,.stage.bar-open #cabinCanvas{visibility:hidden}
+  /* 任一面板（出勤檢查／暫停／票價／事件／結算／站序／教學／全螢幕引導）開啟時，
+     底層操作鈕與 HUD 全部隱藏且不可按，不只是變暗；面板按鈕永遠在最上層可按 */
+  body.panel-open .controls,body.panel-open .head-btns,body.panel-open .hud,
+  body.panel-open .progress-wrap,body.panel-open .dash,body.panel-open .mirror-win,
+  body.panel-open .toast,body.panel-open .bell-flash,body.panel-open #cabinCanvas{
+    visibility:hidden!important;pointer-events:none!important}
+  body.panel-open .overlay{z-index:60}
   .bar-overlay{max-height:calc(100% - 24px);overflow-y:auto;touch-action:pan-y}
   @media (prefers-color-scheme:dark){.bar-overlay{background:rgba(21,36,31,.97);color:#e8f3ef}}
   @media (max-width:900px){
@@ -289,7 +296,7 @@
     .wrap{padding:calc(6px + var(--sat)) calc(8px + var(--sar)) calc(6px + var(--sab)) calc(8px + var(--sal))}
     /* 選單：左設定欄、右 2×2 路線卡 */
     #menuScreen{display:grid;gap:6px;
-      grid-template-columns:292px 1fr;grid-template-rows:auto 1fr auto;
+      grid-template-columns:292px 1fr;grid-template-rows:auto minmax(0,1fr) auto;
       grid-template-areas:"hero hero" "settings routes" "disclaimer disclaimer"}
     .hero{grid-area:hero;gap:8px}
     .hero h1{font-size:17px;white-space:nowrap}
@@ -305,7 +312,7 @@
     .period-bar label{font-size:11.5px!important}
     .menu-settings .period-bar:nth-child(4) .lbl{width:auto}
     #liverySwatches button,#ledSwatches button{width:21px!important;height:21px!important;min-height:21px!important;margin:1px!important}
-    .routes{grid-area:routes;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;min-height:0}
+    .routes{grid-area:routes;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px;min-height:0}
     .route-card{padding:7px 10px;gap:3px;border-radius:13px}
     .route-top{gap:7px}
     .badge{font-size:13.5px;padding:3px 8px;border-radius:8px}
@@ -320,7 +327,7 @@
     .route-foot .src{font-size:10.5px;white-space:nowrap}
     .route-foot .src a{padding:4px 1px}
     .route-foot .btn{min-height:36px;padding:6px 10px;font-size:13px;white-space:nowrap}
-    .disclaimer{grid-area:disclaimer;font-size:11px;line-height:1.4}
+    .disclaimer{grid-area:disclaimer;font-size:10.5px;line-height:1.35;padding-bottom:2px}
     /* 遊戲：頂欄壓縮、視野為主體、左右拇指區、中央乘務不遮路況 */
     #gameScreen{gap:4px}
     .game-title{font-size:13px}
@@ -1783,17 +1790,87 @@ function updateHUD(){
   $("btnIndL").classList.toggle("active",!!(G.indL||G.hazard));
   $("btnIndR").classList.toggle("active",!!(G.indR||G.hazard));
   $("btnLight").classList.toggle("active",!!G.headlight);
+  layoutStageUI(); /* HUD 行數變化（導航／需停靠）時後照鏡等即時下移，不堆疊 */
 }
 
 /* ================= 畫面繪製 ================= */
+/* UI 版面量測：後照鏡／乘客面板／toast／下車鈴一律依 HUD 實際高度排版，
+   不用寫死 top，避免 HUD 行數變化（導航、需停靠提示）時互相堆疊。
+   駕駛座：HUD → 後照鏡 → 乘客面板（左）／下車鈴（右）；廣角／車外無後照鏡小窗，
+   乘客面板與下車鈴直接接在 HUD 下方。量測結果供 canvas 乘客面板與 2D 後照鏡共用。 */
+var uiLayout={mirrorTop:98,cabinTop:170,cabinH:64,bellTop:172,toastTop:134,hudBottom:92};
+function layoutStageUI(){
+  var stage=document.querySelector(".stage");
+  if(!stage||!stage.clientHeight)return;
+  var sr=stage.getBoundingClientRect(),cssH=stage.clientHeight,cssW=stage.clientWidth;
+  var hudBottom=0;
+  stage.querySelectorAll(".hud-box,.progress-wrap").forEach(function(el){
+    hudBottom=Math.max(hudBottom,el.getBoundingClientRect().bottom-sr.top);
+  });
+  if(!hudBottom)hudBottom=cssH<=520?78:92;
+  var shortL=cssW>=cssH&&cssH<=520;
+  var mirrorTop=Math.round(hudBottom+6);
+  var cabinH=cssW<cssH?76:(shortL?(cssH<350?46:56):clamp(cssH*0.11,62,104));
+  var ctlL=stage.querySelector(".ctl-left"),ctlR=stage.querySelector(".ctl-right");
+  var ctlLTop=ctlL?ctlL.getBoundingClientRect().top-sr.top:cssH;
+  var ctlRTop=ctlR?ctlR.getBoundingClientRect().top-sr.top:cssH;
+  var mL=$("mirrorL"),mR=$("mirrorR");
+  /* 左鏡高度受「鏡＋乘客面板不壓左側操作區」約束；右鏡受「鏡＋下車鈴不壓踏板」約束。
+     期望高度依 CSS 斷點計算，不反覆重設 inline height，避免 transition 抖動 */
+  var baseH=cssH<=360?44:(shortL?50:64);
+  var focusH=cssH<=360?62:(shortL?72:104);
+  var wantL=baseH,wantR=(mR&&mR.classList.contains("focus"))?focusH:baseH;
+  var maxL=Math.max(38,ctlLTop-6-mirrorTop-6-cabinH);
+  var maxR=Math.max(38,ctlRTop-6-mirrorTop-6-32);
+  var hL=Math.min(wantL,maxL),hR=Math.min(wantR,maxR);
+  [[mL,hL,wantL],[mR,hR,wantR]].forEach(function(cfg){
+    var m=cfg[0];if(!m)return;
+    var topPx=mirrorTop+"px",hPx=cfg[1]<cfg[2]?cfg[1]+"px":"";
+    if(m.style.top!==topPx)m.style.top=topPx;
+    if(m.style.height!==hPx)m.style.height=hPx;
+  });
+  var driver=(typeof viewMode==="undefined"||viewMode===0);
+  var cabinTop=driver?mirrorTop+hL+6:Math.round(hudBottom+6);
+  if(cabinTop+cabinH>ctlLTop-6)cabinH=Math.max(40,ctlLTop-6-cabinTop);
+  uiLayout={mirrorTop:mirrorTop,mirrorHL:hL,mirrorHR:hR,
+    cabinTop:cabinTop,cabinH:cabinH,
+    bellTop:driver?mirrorTop+hR+6:Math.round(hudBottom+6),
+    toastTop:Math.max(Math.round(hudBottom+6),shortL?84:134),
+    hudBottom:Math.round(hudBottom)};
+  var toast=$("toast");if(toast)toast.style.top=uiLayout.toastTop+"px";
+  var bell=$("bellFlash");if(bell)bell.style.top=uiLayout.bellTop+"px";
+}
+/* 面板開啟同步：檢查／暫停／結算／站序／教學／全螢幕引導 overlay 或票價／事件 bar
+   任一開啟，body 加 panel-open 隱藏並停用底層操作鈕（CSS＋inert），關閉後恢復並重排版面 */
+var panelWasOpen=false;
+function syncPanelOpen(){
+  var open=!!document.querySelector(".overlay.show")||
+    $("fareBar").style.display!=="none"||$("eventBar").style.display!=="none";
+  document.body.classList.toggle("panel-open",open);
+  [document.querySelector(".controls"),document.querySelector(".head-btns")].forEach(function(el){
+    if(el&&"inert" in el)el.inert=open;
+  });
+  if(open&&!panelWasOpen&&typeof resetInput==="function")resetInput();
+  panelWasOpen=open;
+  if(!open)layoutStageUI();
+}
 function syncBarOpen(){
   var open=$("fareBar").style.display!=="none"||$("eventBar").style.display!=="none";
   var st=document.querySelector(".stage");if(st)st.classList.toggle("bar-open",open);
+  syncPanelOpen();
+}
+/* 所有 overlay 開關都經 class 變化，統一監聽，避免漏掉任一面板 */
+if(window.MutationObserver){
+  var panelObserver=new MutationObserver(function(){syncPanelOpen()});
+  document.querySelectorAll(".overlay").forEach(function(el){
+    panelObserver.observe(el,{attributes:true,attributeFilter:["class"]});
+  });
 }
 function resizeCanvas(){
   var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   if(window.T3&&T3.renderer)resize3D();
+  layoutStageUI(); /* 轉向／全螢幕／工具列收合後依新尺寸重排，不堆疊 */
 }
 window.addEventListener("resize",resizeCanvas);
 
@@ -1882,13 +1959,14 @@ function drawFigure(x,y,h,color,wave,t){
   /* 車內乘客艙（緊湊 inset）：位於左後照鏡下方，不遮擋任何操作按鈕與儀表；
      乘客上車後在此就座／站立，尺寸以 CSS 像素計算再乘上畫布縮放 */
 function drawCabinInset(W,H){
+    if(document.body.classList.contains("panel-open"))return; /* 面板開啟時不畫底層乘客面板 */
     var stageEl=document.querySelector(".stage");
     var cssW=stageEl?stageEl.clientWidth:W,cssH=stageEl?stageEl.clientHeight:H;
     var u=cssW>0?W/cssW:1,portrait=cssW<cssH;
     var cwCss,chCss,cxCss,cyCss;
     if(portrait){cwCss=Math.min(190,cssW*0.49);chCss=76;cxCss=8;cyCss=cssH<720?182:232}
-    else if(cssH<=520){cwCss=Math.min(196,Math.max(158,cssW*0.23));chCss=cssH<350?44:50;cxCss=8;cyCss=cssH<350?104:118}
-    else{cwCss=Math.min(250,Math.max(196,cssW*0.24));chCss=clamp(cssH*0.11,62,104);cxCss=8;cyCss=cssH>560?178:166}
+    else if(cssH<=520){cwCss=Math.min(196,Math.max(158,cssW*0.23));chCss=uiLayout.cabinH;cxCss=8;cyCss=uiLayout.cabinTop}
+    else{cwCss=Math.min(250,Math.max(196,cssW*0.24));chCss=uiLayout.cabinH;cxCss=8;cyCss=uiLayout.cabinTop}
     var cw3=cwCss*u,ch3=chCss*u,cx0=cxCss*u,cy0=cyCss*u;
     ctx.fillStyle="rgba(8,32,26,.92)";
     ctx.beginPath();ctx.roundRect(cx0,cy0,cw3,ch3,12*u);ctx.fill();
@@ -1938,9 +2016,13 @@ function drawCabinInset(W,H){
       }
     });
     if(G.onboard===0){
-      ctx.fillStyle="rgba(234,255,245,.85)";ctx.textAlign="center";
-      ctx.font="600 "+(12*u)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
-      ctx.fillText("目前無乘客，靠站載客吧",cx0+cw3/2,cy0+ch3*0.60);
+      /* 空車文字放在扶手桿與座椅之間的獨立色帶，與座位圖分區、不重疊 */
+      var pillW=Math.min(cw3-16*u,168*u),pillH=Math.min(18*u,ch3*0.26);
+      ctx.fillStyle="rgba(255,209,102,.16)";
+      ctx.beginPath();ctx.roundRect(cx0+(cw3-pillW)/2,cy0+ch3*0.42-pillH/2,pillW,pillH,pillH/2);ctx.fill();
+      ctx.fillStyle="#ffe9b8";ctx.textAlign="center";
+      ctx.font="700 "+(11.5*u)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
+      ctx.fillText("目前無乘客，靠站載客吧",cx0+cw3/2,cy0+ch3*0.42,pillW-10*u);
     }
     /* 反應文字泡泡：放在面板右側，不遮 HUD 與按鈕 */
     if(G.bubble&&G.elapsed<G.bubble.until){
@@ -1965,14 +2047,15 @@ function fitFontPx(text,maxW,basePx){
 }
 /* 2D 備援後照鏡影像：車側後方路況、後方車輛與車身側緣 */
 function drawMirror2D(W,H,side){
+  if(document.body.classList.contains("panel-open"))return;
   var stageEl=document.querySelector(".stage");
   var cssW=stageEl?stageEl.clientWidth:W,cssH=stageEl?stageEl.clientHeight:H;
   var u=cssW>0?W/cssW:1,portrait=cssW<cssH;
   var focus=side>0&&G.mirrorFocusUntil&&G.elapsed<G.mirrorFocusUntil;
   var shortL=!portrait&&cssH<=520;
   var mw=(focus?(shortL?150:196):(shortL?108:124))*u;
-  var mh=(focus?(shortL?72:104):(shortL?50:64))*u;
-  var mx=(side<0?(shortL?6:8)*u:W-(shortL?6:8)*u-mw),my=(shortL?64:98)*u;
+  var mh=((side<0?uiLayout.mirrorHL:uiLayout.mirrorHR)||(focus?(shortL?72:104):(shortL?50:64)))*u;
+  var mx=(side<0?(shortL?6:8)*u:W-(shortL?6:8)*u-mw),my=uiLayout.mirrorTop*u;
   ctx.save();
   ctx.beginPath();ctx.roundRect(mx,my,mw,mh,10*u);ctx.clip();
   ctx.fillStyle=G.period==="night"?"#1d3355":"#a8dcf2";ctx.fillRect(mx,my,mw,mh*0.45);
@@ -2276,14 +2359,14 @@ function draw2D(){
             ctx.textAlign="center";ctx.fillText(h1>0.5?"雞排":"飲料",sp2.x,sp2.y-stallH*0.28)}
         }
       }else if(kind===1){ /* 行道樹（公園/學校較多） */
-        var th2=H*0.34*s*(0.8+h1*0.5)*(zone==="park"?1.3:1);
+        var th2=H*0.26*s*(0.8+h1*0.4)*(zone==="park"?1.2:1);
         ctx.fillStyle="rgba(0,0,0,.16)";ctx.beginPath();ctx.ellipse(p.x+th2*0.1,p.y,th2*0.34,th2*0.06,0,0,Math.PI*2);ctx.fill();
         ctx.strokeStyle="#6b4a2f";ctx.lineWidth=Math.max(1.5,W*0.012*s);
         ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,p.y-th2*0.55);ctx.stroke();
         ctx.fillStyle=night?"#1e4d33":(h1>0.5?"#2e7d4f":"#3d9b63");
-        ctx.beginPath();ctx.arc(p.x,p.y-th2*0.78,th2*0.34,0,Math.PI*2);
-        ctx.arc(p.x-th2*0.26,p.y-th2*0.6,th2*0.24,0,Math.PI*2);
-        ctx.arc(p.x+th2*0.26,p.y-th2*0.6,th2*0.24,0,Math.PI*2);ctx.fill();
+        ctx.beginPath();ctx.arc(p.x,p.y-th2*0.80,th2*0.26,0,Math.PI*2);
+        ctx.arc(p.x-th2*0.20,p.y-th2*0.64,th2*0.18,0,Math.PI*2);
+        ctx.arc(p.x+th2*0.20,p.y-th2*0.64,th2*0.18,0,Math.PI*2);ctx.fill();
         if(zone==="school"&&s>0.1){ /* 校園圍牆 */
           ctx.fillStyle=night?"#5a5148":"#d8cfc0";
           ctx.fillRect(p.x-W*0.09*s,p.y-H*0.10*s,W*0.18*s,H*0.10*s);
@@ -3326,8 +3409,8 @@ function buildLandmarks3D(night){
       landmarkSign(label,"#0a5c40",8.6,1.9,-side*7.7,5.4,0,g,night);
       for(var tr=0;tr<6;tr++){
         cyl(0.14,0.2,3.4,mat(0x6b4a2f,0.9,0),faceX+side*2.2,1.7,-13+tr*5.2,g,8);
-        var fol=new THREE.Mesh(new THREE.IcosahedronGeometry(1.9,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
-        fol.position.set(faceX+side*2.2,4.6,-13+tr*5.2);g.add(fol);
+        var fol=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
+        fol.position.set(faceX+side*2.2,4.3,-13+tr*5.2);g.add(fol);
       }
     }else if(kind==="station"){
       box(21,14,30,white,side*1.5,7,0,g);box(22,0.8,31,mat(0x546e7a,0.6,0.3),side*1.5,14.3,0,g);
@@ -3398,8 +3481,8 @@ function buildLandmarks3D(night){
       for(var pt=0;pt<7;pt++){
         var px=faceX+side*(1+ (pt%3)*2.6),pz=-15+pt*5;
         cyl(0.15,0.22,3.8,mat(0x6b4a2f,0.9,0),px,1.9,pz,g,8);
-        var pf=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
-        pf.position.set(px,5.1,pz);g.add(pf);
+        var pf=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
+        pf.position.set(px,4.7,pz);g.add(pf);
       }
       landmarkSign(label,"#0a5c40",7.2,1.6,faceX,3.4,0,g,night);
       cyl(0.08,0.08,3.2,steel,faceX,1.6,-4.4,g,8);cyl(0.08,0.08,3.2,steel,faceX,1.6,4.4,g,8);
@@ -3425,24 +3508,26 @@ function buildStopFurniture3D(night){
       face.rotation.y=faceW.yaw+(off<0?Math.PI:0);
       T3.world.add(face);T3.stopFaces.push({g:face,pos:st.pos});
     });
-    /* 候車亭：柱、弧頂、玻璃、長椅 */
-    [[7.05,-2.7],[7.05,2.7],[8.65,-2.7],[8.65,2.7]].forEach(function(p){
-      cols.push(mtx(p[0],1.45,z+p[1],1,2.9,1));
+    /* 候車亭（正常比例）：薄平頂、細柱、退到人行道後緣（前柱 7.55、背牆 8.75），
+       站牌（6.05）與候車乘客（6.05–6.6）在亭前，不被棚蓋遮擋 */
+    [[7.55,-2.6],[7.55,2.6],[8.7,-2.6],[8.7,2.6]].forEach(function(p){
+      cols.push(mtx(p[0],1.25,z+p[1],1,2.5,1));
     });
-    roofs.push(mtx(7.85,1.62,z,1,1,1,0,Math.PI/2,0));
-    glasses.push(mtx(8.65,1.5,z,5.4,1.9,1,Math.PI/2));
-    benches.push(mtx(8.3,0.62,z,0.55,0.09,4.7));
-    benches.push(mtx(8.55,0.98,z,0.09,0.55,4.7));
+    roofs.push(mtx(8.12,2.56,z,1.75,0.09,5.7,0,0,0.05)); /* 薄棚蓋，微斜排水 */
+    roofs.push(mtx(7.28,2.47,z,0.07,0.20,5.7)); /* 前緣飾板 */
+    glasses.push(mtx(8.72,1.28,z,5.3,1.55,1,Math.PI/2));
+    benches.push(mtx(8.35,0.60,z,0.5,0.09,4.6));
+    benches.push(mtx(8.58,0.94,z,0.09,0.5,4.6));
   });
   instanced(new THREE.CylinderGeometry(0.055,0.07,1,10),mat(0x0b7a55,0.45,0.35),poles,null,false);
   instanced(new THREE.BoxGeometry(1,1,1),mat(0x0b7a55,0.45,0.35),signBoxes,null,false);
-  instanced(new THREE.CylinderGeometry(0.06,0.06,1,10),mat(0x8fa3ab,0.35,0.8),cols,null,false);
+  instanced(new THREE.CylinderGeometry(0.045,0.045,1,10),mat(0x8fa3ab,0.35,0.8),cols,null,false);
   instanced(new THREE.BoxGeometry(1,1,1),mat(0x8d6e63,0.8,0),benches,null,false);
   instanced(new THREE.PlaneGeometry(1,1),
-    new THREE.MeshStandardMaterial({color:0xbfe3ea,roughness:0.08,metalness:0.7,transparent:true,opacity:0.32,side:THREE.DoubleSide}),
+    new THREE.MeshStandardMaterial({color:0xbfe3ea,roughness:0.08,metalness:0.7,transparent:true,opacity:0.26,side:THREE.DoubleSide}),
     glasses,null,false);
-  instanced(new THREE.CylinderGeometry(2.05,2.05,6.1,18,1,true,Math.PI*1.18,Math.PI*0.64),
-    new THREE.MeshStandardMaterial({color:0x0b7a55,roughness:0.42,metalness:0.35,side:THREE.DoubleSide}),
+  instanced(new THREE.BoxGeometry(1,1,1),
+    new THREE.MeshStandardMaterial({color:0x0b7a55,roughness:0.42,metalness:0.35}),
     roofs,null,false);
 }
 function buildScene3D(){
@@ -3654,7 +3739,7 @@ function buildScene3D(){
       if(nearCross(pos,10))return; /* 路口轉角淨空，物件不落入橫向道路 */
       if(kind===0&&nearCross(pos,31))kind=1; /* 轉角建築退縮，不壓路口 */
       if(kind===0&&!landmarkClear(pos,side,30))kind=1;
-      if(kind===1&&nearStop(pos,12))return;
+      if(kind===1&&nearStop(pos,19))return; /* 站牌與候車區周邊不種樹，視線淨空 */
       var z=-pos;
       if(kind===0){
         var heightMul=(zone==="commercial"?1.3:zone==="residential"?0.82:0.98)*prof.heightMul;
@@ -3685,11 +3770,12 @@ function buildScene3D(){
           }
         }
       }else if(kind===1){
-        var th=4.6+h1*2.4*(zone==="park"?1.3:1);
-        trunks.push(mtx(side*6.55,th*0.32,z,1,th*0.64,1));
-        [[0,th*0.86,0,th*0.42,th*0.5],[-0.8,th*0.68,0.5,th*0.3,th*0.36],
-         [0.8,th*0.7,-0.5,th*0.28,th*0.34],[0.2,th*1.02,0.3,th*0.3,th*0.34]].forEach(function(fb,fi){
-          foliage.push(mtx(side*6.55+fb[0],fb[1],z+fb[2],fb[3],fb[4],fb[3]));
+        /* 行道樹縮小並退到店面前緣後方（7.35），樹冠不遮店招與駕駛視野中心 */
+        var th=3.9+h1*1.5*(zone==="park"?1.25:1);
+        trunks.push(mtx(side*7.35,th*0.34,z,0.72,th*0.68,0.72));
+        [[0,th*0.88,0,th*0.25,th*0.30],[-0.55,th*0.72,0.35,th*0.18,th*0.22],
+         [0.55,th*0.74,-0.35,th*0.17,th*0.21],[0.15,th*1.04,0.2,th*0.18,th*0.21]].forEach(function(fb,fi){
+          foliage.push(mtx(side*7.35+fb[0],fb[1],z+fb[2],fb[3],fb[4],fb[3]));
           foliageCols.push(new THREE.Color().setHSL(0.32+hash(idx*3+fi+side)*0.06,0.42,
             night?0.16:0.26+hash(idx+fi*7)*0.10));
         });
@@ -3749,8 +3835,8 @@ function buildScene3D(){
         });
       });
       if(hasTree){
-        trunks.push(mtx(-4.18,1.9,-mpos,0.85,3.0,0.85));
-        [[0,4.0,0,1.45,1.7],[-0.7,3.4,0.4,1.0,1.15],[0.7,3.5,-0.4,0.95,1.1]].forEach(function(fb,fi){
+        trunks.push(mtx(-4.18,1.7,-mpos,0.7,2.7,0.7));
+        [[0,3.7,0,1.05,1.25],[-0.5,3.15,0.3,0.72,0.85],[0.5,3.25,-0.3,0.68,0.8]].forEach(function(fb,fi){
           foliage.push(mtx(-4.18+fb[0],fb[1],-mpos+fb[2],fb[3],fb[4],fb[3]));
           foliageCols.push(new THREE.Color().setHSL(0.32+fi*0.02,0.44,night?0.16:0.27+fi*0.04));
         });
@@ -4077,23 +4163,23 @@ function buildShelter3D(){
     new THREE.MeshBasicMaterial({map:T3.stopSignTex}));
   face.position.set(0,3.25,0.045);g.add(face);
   var face2=face.clone();face2.rotation.y=Math.PI;face2.position.z=-0.045;g.add(face2);
-  /* 候車亭：柱、弧形頂、玻璃、長椅、路線圖 */
-  [[1.1,-2.6],[1.1,2.6],[3.3,-2.6],[3.3,2.6]].forEach(function(p){
-    cyl(0.06,0.06,2.9,steel,p[0],1.45,p[1],g,10);
+  /* 候車亭：細柱、薄平頂、玻璃、長椅、路線圖（正常比例，不遮站牌與乘客） */
+  [[1.4,-2.6],[1.4,2.6],[2.55,-2.6],[2.55,2.6]].forEach(function(p){
+    cyl(0.045,0.045,2.5,steel,p[0],1.25,p[1],g,10);
   });
-  var roof=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,5.9,18,1,true,Math.PI*1.18,Math.PI*0.64),
-    new THREE.MeshStandardMaterial({color:0x0b7a55,roughness:0.42,metalness:0.35,side:THREE.DoubleSide}));
-  roof.rotation.x=Math.PI/2;roof.position.set(2.2,1.55,0);roof.castShadow=true;g.add(roof);
-  var glassP=new THREE.Mesh(new THREE.PlaneGeometry(5.2,1.9),
-    new THREE.MeshStandardMaterial({color:0xbfe3ea,roughness:0.08,metalness:0.7,transparent:true,opacity:0.34,side:THREE.DoubleSide}));
-  glassP.rotation.y=Math.PI/2;glassP.position.set(3.3,1.55,0);g.add(glassP);
-  box(0.55,0.09,4.6,mat(0x8d6e63,0.8,0),2.85,0.62,0,g);
-  box(0.09,0.55,4.6,mat(0x8d6e63,0.8,0),3.12,0.95,0,g);
-  var mapBoard=box(0.06,1.25,0.95,mat(0xffffff,0.6,0.1),1.15,1.65,-2.45,g);
+  var roof=box(1.75,0.09,5.7,green,1.97,2.56,0,g);
+  roof.rotation.z=0.05;roof.castShadow=true;
+  box(0.07,0.20,5.7,green,1.13,2.47,0,g);
+  var glassP=new THREE.Mesh(new THREE.PlaneGeometry(5.3,1.55),
+    new THREE.MeshStandardMaterial({color:0xbfe3ea,roughness:0.08,metalness:0.7,transparent:true,opacity:0.26,side:THREE.DoubleSide}));
+  glassP.rotation.y=Math.PI/2;glassP.position.set(2.57,1.28,0);g.add(glassP);
+  box(0.5,0.09,4.6,mat(0x8d6e63,0.8,0),2.2,0.60,0,g);
+  box(0.09,0.5,4.6,mat(0x8d6e63,0.8,0),2.43,0.94,0,g);
+  var mapBoard=box(0.06,1.25,0.95,mat(0xffffff,0.6,0.1),2.5,1.65,-2.45,g);
   var mapTex=signTexture("路線圖","#0b7a55");
   var mapFace=new THREE.Mesh(new THREE.PlaneGeometry(0.88,1.18),
     new THREE.MeshBasicMaterial({map:mapTex}));
-  mapFace.rotation.y=-Math.PI/2;mapFace.position.set(1.11,1.65,-2.45);g.add(mapFace);
+  mapFace.rotation.y=-Math.PI/2;mapFace.position.set(2.46,1.65,-2.45);g.add(mapFace);
 }
 function updateStopSign3D(st){
   var g=T3.stopSignCanvas.getContext("2d");
@@ -4676,6 +4762,7 @@ function cycleView(){
   /* 後照鏡小窗只在駕駛座視角顯示 */
   $("mirrorL").style.display=viewMode===0?"":"none";
   $("mirrorR").style.display=viewMode===0?"":"none";
+  layoutStageUI(); /* 各視角乘客面板／下車鈴位置重排，與 HUD 分離不堆疊 */
   initAudio();sfx.click();buzz(12);
   showToast("視角："+VIEW_NAMES[viewMode]+(viewMode===2?"（第三人稱跟隨，可見完整車身）":viewMode===1?"（高位寬視野）":""));
 }
@@ -4906,8 +4993,8 @@ function pressMirror(){
   initAudio();sfx.click();
   /* 放大右後照鏡小窗看清車側後方路況（靠站側） */
   G.mirrorFocusUntil=G.elapsed+3;
-  $("mirrorR").classList.add("focus");
-  setTimeout(function(){$("mirrorR").classList.remove("focus")},3000);
+  $("mirrorR").classList.add("focus");layoutStageUI();
+  setTimeout(function(){$("mirrorR").classList.remove("focus");layoutStageUI()},3000);
   if(G.needMirrorCheck){
     G.needMirrorCheck=false;buzz(20);
     addScore("安全",8,"起步前確認後照鏡與車門淨空","good");
