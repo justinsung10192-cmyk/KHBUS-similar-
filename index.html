@@ -104,7 +104,7 @@
   #glCanvas{display:none}
   #cabinCanvas{display:none;z-index:3;pointer-events:none}
   .hud{z-index:5;position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-  .hud-box{background:rgba(8,32,26,.82);color:#eafff5;border-radius:12px;padding:5px 10px;font-size:13px;line-height:1.35;max-width:38%}
+  .hud-box{background:rgba(8,32,26,.82);color:#eafff5;border-radius:12px;padding:5px 10px;font-size:13px;line-height:1.35;max-width:31%}
   .hud-box .next-name{font-size:16px;font-weight:800;line-height:1.25}
   .hud-box.right{text-align:right}
   .hud .warn{color:#ffd166;font-weight:800}
@@ -145,7 +145,7 @@
   .progress-dots i.next{border-color:var(--amber);background:var(--amber);width:10px;height:10px;margin:-5px 0 0 -5px}
 
   /* 儀表（底部中央，不擋停靠區） */
-  .dash{z-index:5;position:absolute;left:50%;transform:translateX(-50%);bottom:116px;display:flex;align-items:center;gap:10px;
+  .dash{z-index:5;position:absolute;left:50%;transform:translateX(-50%);bottom:128px;display:flex;align-items:center;gap:10px;
     padding:4px 12px 5px;background:rgba(6,24,19,.78);border-radius:16px;color:#eafff5;pointer-events:none;max-width:96%}
   .wheel{width:46px;height:46px;border:6px solid #22332d;border-radius:50%;position:relative;flex:none;
     box-shadow:inset 0 0 0 3px #3c554b,0 4px 10px rgba(0,0,0,.4);background:rgba(20,40,33,.5);
@@ -209,6 +209,10 @@
   .bar-overlay .bar-text{font-weight:700;line-height:1.5;margin-bottom:8px;font-size:14.5px}
   .bar-overlay .bar-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .bar-overlay .btn{min-height:2.6rem;padding:8px 14px}
+  .stage.bar-open .hud,.stage.bar-open .progress-wrap,.stage.bar-open .dash,
+  .stage.bar-open .mirror-win,.stage.bar-open .toast,.stage.bar-open .bell-flash,
+  .stage.bar-open .controls{visibility:hidden}
+  .bar-overlay{max-height:calc(100% - 24px);overflow-y:auto;touch-action:pan-y}
   @media (prefers-color-scheme:dark){.bar-overlay{background:rgba(21,36,31,.97);color:#e8f3ef}}
   @media (max-width:900px){
     .ctl.steer{width:72px;height:72px;font-size:29px}
@@ -246,7 +250,7 @@
   .event-log{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6;overflow:hidden}
   .event-log .plus{color:var(--green);font-weight:700}
   .event-log .minus{color:var(--red);font-weight:700}
-  .sheet .row-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .sheet .row-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;position:sticky;bottom:-18px;background:var(--panel);padding:8px 0 2px}
   .sheet .row-btns .btn{flex:1;padding:12px;font-size:15px;min-height:3rem}
   .check-btn{min-height:3rem;font-size:15px}
   @media (max-height:500px){
@@ -292,15 +296,15 @@
     .hero p{display:none}
     .hero .actions{flex-wrap:nowrap;gap:6px}
     .hero .btn{min-height:34px;padding:5px 11px;font-size:12.5px;white-space:nowrap}
-    .menu-settings{grid-area:settings;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
-    .period-bar{padding:5px 7px;gap:4px;font-size:12px;border-radius:11px}
-    .period-bar .lbl{font-size:11.5px;line-height:1.25}
-    .period-btn{min-height:clamp(26px,7.6dvh,32px);padding:3px 9px;font-size:12.5px}
+    .menu-settings{grid-area:settings;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden;justify-content:space-between}
+    .period-bar{padding:5px 7px;gap:4px;font-size:12px;border-radius:11px;flex:none}
+    .period-bar .lbl{font-size:11.5px;line-height:1.25;width:auto}
+    .period-btn{min-height:clamp(25px,6.8dvh,30px);padding:2px 8px;font-size:12px}
     .period-note{display:none}
-    .period-bar select{min-height:clamp(26px,7.6dvh,32px);font-size:11.5px;padding:2px 4px;max-width:96px}
+    .period-bar select{min-height:clamp(25px,6.8dvh,30px);font-size:11px;padding:2px 3px;max-width:88px}
     .period-bar label{font-size:11.5px!important}
     .menu-settings .period-bar:nth-child(4) .lbl{width:auto}
-    #liverySwatches button,#ledSwatches button{width:24px!important;height:24px!important;min-height:24px!important;margin:1px!important}
+    #liverySwatches button,#ledSwatches button{width:21px!important;height:21px!important;min-height:21px!important;margin:1px!important}
     .routes{grid-area:routes;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;min-height:0}
     .route-card{padding:7px 10px;gap:3px;border-radius:13px}
     .route-top{gap:7px}
@@ -331,11 +335,11 @@
     .progress-wrap{top:6px;width:27%;padding:3px 8px 5px}
     .progress-labels{font-size:10.5px}
     .progress{height:6px}
-    .mirror-win{top:64px;width:108px;height:50px;border-width:2px}
+    .mirror-win{top:86px;width:108px;height:50px;border-width:2px}
     .mirror-win.left{left:6px}.mirror-win.right{right:6px}
     .mirror-win.focus{width:150px;height:72px}
-    .toast{top:86px;max-width:44%;font-size:12.5px;padding:5px 10px}
-    .bell-flash{top:120px;right:8px;font-size:12.5px;padding:5px 10px}
+    .toast{top:44px;max-width:40%;font-size:12.5px;padding:5px 10px}
+    .bell-flash{top:144px;right:8px;font-size:12.5px;padding:5px 10px}
     .ctl-left{left:calc(8px + var(--sal));bottom:calc(8px + var(--sab));gap:6px}
     .ind-row{gap:6px}
     .ind-row .ctl{min-width:64px;min-height:38px;font-size:13.5px;padding:4px 6px}
@@ -346,7 +350,7 @@
     .ctl.pedal{width:68px;height:clamp(108px,33dvh,138px);font-size:15px;border-radius:17px}
     .ctl.pedal.brake{height:clamp(96px,29dvh,122px)}
     .ctl.pedal small{font-size:10.5px}
-    .ctl-center{bottom:calc(8px + var(--sab));gap:6px;width:calc(100% - 336px);max-width:560px}
+    .ctl-center{bottom:calc(8px + var(--sab));gap:6px;width:calc(100% - 360px);max-width:560px}
     .crew-row{gap:5px;width:100%}
     .crew-row .ctl{flex:1 1 0;min-width:0;min-height:clamp(38px,10.5dvh,44px);font-size:12.5px;padding:4px 2px;border-radius:13px}
     .crew-row.main{justify-content:center}
@@ -360,8 +364,9 @@
     .limit-sign{width:32px;height:32px;border-width:3px;font-size:13px}
     .dash-info{font-size:11.5px;line-height:1.35}
     .ind{width:22px;height:17px;font-size:11px}
-    .bar-overlay{bottom:calc(clamp(38px,10.5dvh,44px) + clamp(46px,13dvh,54px) + 20px);
-      width:min(640px,78%);padding:8px 12px;border-radius:14px}
+    .bar-overlay{bottom:calc(clamp(38px,10.5dvh,44px) + clamp(46px,13dvh,54px) + 18px);
+      width:min(640px,72%);padding:8px 12px;border-radius:14px;
+      max-height:calc(100% - clamp(38px,10.5dvh,44px) - clamp(46px,13dvh,54px) - 34px)}
     .bar-overlay .bar-text{font-size:13.5px;line-height:1.45;margin-bottom:6px}
     .bar-overlay .bar-btns{gap:6px}
     .bar-overlay .btn{min-height:38px;padding:6px 10px;font-size:13px}
@@ -403,10 +408,12 @@
     .tags{display:none}
     .route-foot .btn{min-height:34px;padding:5px 9px;font-size:12.5px}
     .disclaimer{font-size:10px;line-height:1.3}
-    .mirror-win{top:58px;height:44px}
-    .mirror-win.focus{height:64px}
-    .toast{top:78px}
-    .bell-flash{top:108px}
+    .mirror-win{top:80px;height:44px}
+    .mirror-win.focus{height:62px}
+    .toast{top:42px}
+    .bell-flash{top:132px}
+    .hud-box{font-size:11px}
+    .hud-box .next-name{font-size:13.5px}
   }
 </style>
 </head>
@@ -468,13 +475,13 @@
     </div>
     <div class="routes" id="routeCards"></div>
 
-    <p class="disclaimer" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。站名與順序依公開公車資料整理（路線卡附來源連結），站距、時刻表與乘客數為遊戲估計，非官方數據；街景與道路走向為依公開資料程式建模的近似呈現，非實景照片，轉彎路口位置為遊戲近似。實際營運資訊請以官方公告為準。</p>
+    <p class="disclaimer" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。四條路線（168東、紅33明誠幹線、黃2C黃線先導公車、83一心自強幹線）站名與順序於2026-12-12依業者公告與公開公車資料查證（路線卡附來源連結），遊戲僅取全線一段區間駕駛，卡片已標示遊戲區間與全線起訖；站距、時刻表與乘客數為遊戲估計，非官方數據；街景與道路走向為依公開資料程式建模的近似呈現，非實景照片，轉彎路口位置為遊戲近似。實際營運資訊請以官方公告為準。</p>
   </section>
 
   <!-- ===== 遊戲 ===== -->
   <section id="gameScreen">
     <div class="game-head">
-      <div class="game-title"><span class="badge" id="gameBadge">168環東</span><span id="gameRouteName"></span></div>
+      <div class="game-title"><span class="badge" id="gameBadge">168東</span><span id="gameRouteName"></span></div>
       <div class="head-btns">
         <button class="btn" id="pauseBtn" type="button">暫停</button>
         <button class="btn" id="fsBtn" type="button">全螢幕</button>
@@ -676,31 +683,31 @@
 "use strict";
 /* ================= 路線資料（站名與順序依公開公車資料查證） ================= */
 var ROUTES=[
- {id:"168",badge:"168環東",name:"168 環東",cls:"",difficulty:"入門",traffic:0.7,mix:{student:0.30,worker:0.22,elder:0.16,parent:0.10,shopper:0.10,phone:0.12},
-  full:"全線：金獅湖站 ↔ 金獅湖站（環線，去程往愛之船國賓站）",
-  desc:"漢神巨蛋、凹子底、大順路、科工館。",theme:"市區環線・學校與醫院",
+ {id:"168",badge:"168東",name:"168東 順時針環線",cls:"",difficulty:"入門",traffic:0.7,mix:{student:0.30,worker:0.22,elder:0.16,parent:0.10,shopper:0.10,phone:0.12},
+  full:"全線：金獅湖站↔金獅湖站（漢程客運・順時針環線，經愛之船國賓站）",
+  desc:"遊戲區間為去程前段：漢神巨蛋、凹子底、大順路至樹德家商，非全線。",theme:"市區環線・學校與醫院",
   landmarks:["漢神巨蛋","捷運凹子底站","好市多","科工館","樹德家商"],
-  roads:["天祥一路","天祥一路","民族一路","民族一路","民族一路","民族一路","博愛二路","博愛二路","博愛二路","博愛二路","大順一路","大順一路","大順一路","大順二路","大順二路","大順二路","大順二路","大順二路"],
-  turns:{10:"L",15:"R"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",
-  stops:["金獅湖站","天祥一路","民族一路口","興隆寺","北極殿(左營)","新莊國小","漢神巨蛋","捷運巨蛋站","明誠路口(博愛二路)","捷運凹子底站(輕軌愛河之心站)","大順一路(好市多)","慈濟靜思堂(龍華國中)","大順民族路口","家樂福鼎山店","大順二路","建工路口(高雄高工)","正興國小","樹德家商"]},
- {id:"100",badge:"100百貨幹線",name:"100 百貨幹線",cls:"red",difficulty:"市區挑戰",traffic:1.25,mix:{student:0.12,worker:0.26,elder:0.08,parent:0.08,shopper:0.32,phone:0.14},
-  full:"全線：瑞豐站(瑞隆路) → 博愛路口(漢神巨蛋)",
-  desc:"漢神百貨、美麗島、高雄車站到漢神巨蛋。",theme:"港區百貨・市中心幹道",
-  landmarks:["漢神百貨","85大樓","美麗島站","高雄車站","漢神巨蛋"],
-  roads:["成功一路","成功一路","五福三路","五福三路","五福三路","中山一路","中山一路","中山一路","中山一路","博愛一路","博愛一路","博愛一路","博愛一路","博愛二路","博愛二路","博愛二路","博愛二路","博愛二路","博愛二路"],
-  turns:{2:"L",5:"R",17:"L"},source:"https://www.busnow.app/routes/Kaohsiung/100%E7%99%BE%E8%B2%A8%E5%B9%B9%E7%B7%9A",
-  stops:["漢神百貨","大立百貨","大立百貨(文武二街口)","城市光廊(捷運中央公園站)","新堀江","新興國小","捷運美麗島站","六合夜市(大港埔)","高雄車站(站東路)","天津街口","三民區公所","同盟重慶街口","龍德路口(博愛一路)","捷運凹子底站(輕軌愛河之心站)","明誠路口(博愛二路)","立文路口","捷運巨蛋站","漢神巨蛋","博愛路口(漢神巨蛋)"]},
- {id:"205",badge:"205中華幹線",name:"205 中華幹線",cls:"blue",difficulty:"標準",traffic:1.0,mix:{student:0.24,worker:0.28,elder:0.14,parent:0.10,shopper:0.10,phone:0.14},
-  full:"全線：加昌站 → 輕軌夢時代站(統一時代百貨)",
-  desc:"果貿社區、美術館、高雄車站、中央公園。",theme:"學校・美術館・公園",
-  landmarks:["果貿社區","市立聯合醫院","高雄中學","高雄車站","中央公園"],
-  roads:["中華一路","中華一路","中華一路","中華一路","中華一路","中華一路","中華一路","中華一路","中華二路","中華二路","中華三路","中華三路","中華三路","七賢二路","七賢二路","七賢二路","中華三路","中華三路","中華三路","中華四路"],
-  turns:{13:"L",16:"R"},source:"https://www.busnow.app/routes/Kaohsiung/205%E4%B8%AD%E8%8F%AF%E5%B9%B9%E7%B7%9A",
-  stops:["海青工商","果貿社區","臺鐵內惟站(中華一路)","明誠中學","明誠路口(中華一路)","美術東五路口","市立聯合醫院","龍子里","變電所(中華二路)","九如三路口","三鳳中街","高雄中學","高雄車站(中山路)","七賢二路","自立路口","中華路口(七賢二路)","六合二路口","小圓環","大同醫院","中央公園"]},
+  roads:["天祥一路","天祥一路","民族一路","民族一路","民族一路","新莊一路","博愛二路","博愛二路","博愛二路","博愛二路","大順一路","大順一路","大順一路","大順二路","大順二路","大順二路","大順二路","大順二路"],
+  turns:{5:"R",6:"L",10:"L"},source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",
+  stops:["金獅湖站","天祥一路","民族一路口","興隆寺","北極殿(左營)","新莊國小","漢神巨蛋","捷運巨蛋站","明誠路口(博愛二路)","捷運凹子底站(輕軌愛河之心站)","大順一路(好市多)","慈濟靜思堂(龍華國中)","大順民族路口","大順鼎山街口","大順二路","建工路口(高雄高工)","正興國小","樹德家商"]},
+ {id:"33",badge:"紅33明誠幹線",name:"紅33 明誠幹線",cls:"red",difficulty:"標準",traffic:1.0,mix:{student:0.28,worker:0.26,elder:0.14,parent:0.10,shopper:0.10,phone:0.12},
+  full:"全線：先勝路口↔臺鐵鳳山站（南台灣客運，去程終點鳳山商工）",
+  desc:"遊戲區間為去程後段：凹子底、明誠路、本館路至鳳山商工，非全線。",theme:"美術館・明誠路・鳳山",
+  landmarks:["捷運凹子底站","龍華國中","大樂民族店","三民高中","鳳山商工"],
+  roads:["大順一路","忠言路","忠言路","忠言路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠二路","明誠一路","明誠一路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","本館路","建國路三段","建國路三段","建國路三段"],
+  turns:{1:"R",13:"R",21:"L"},source:"https://www.busnow.app/routes/Kaohsiung/%E7%B4%8533%E6%98%8E%E8%AA%A0%E5%B9%B9%E7%B7%9A",
+  stops:["捷運凹子底站(輕軌愛河之心站)","忠言路","南屏別院","龍華國中(忠言路口)","明誠路口(自由二路)","河堤公園(明誠二路)","河堤路口(明誠二路)","大樂民族店","鼎中路口","明誠鼎山街口","莊敬公園","三民高中(明誠一路)","本館路(殯葬管理處)","球場路口","文明巷","芳城市餐廳","正德佛堂","耶穌聖名堂","大華里(本館路)","濱山街口","文衡路口","青年路口(建國路三段)","鳳山商工(建國路三段)","鳳山商工"]},
+ {id:"2",badge:"黃2C",name:"黃2C 黃線先導公車",cls:"blue",difficulty:"入門",traffic:0.85,mix:{student:0.30,worker:0.24,elder:0.16,parent:0.12,shopper:0.08,phone:0.10},
+  full:"全線：前鎮高中／小港站↔忠誠路口（港都客運・捷運黃線先導公車）",
+  desc:"遊戲區間為去程後段：瑞豐站、衛武營、澄清路至忠誠路口，非全線。",theme:"衛武營・澄清湖・長庚醫院",
+  landmarks:["衛武營都會公園","建軍站","鳳山行政中心","正修科大","長庚醫院","澄清湖棒球場"],
+  roads:["瑞隆路","瑞隆東路","瑞隆東路","南京路","南京路","南京路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","澄清路","忠誠路"],
+  turns:{3:"L",6:"R"},source:"https://zh.wikipedia.org/zh-tw/%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E9%BB%83%E7%B7%9A%E5%85%88%E5%B0%8E%E5%85%AC%E8%BB%8A",
+  stops:["瑞豐站(瑞隆路)","瑞隆東路","南京瑞隆東路口","鳳新高中(南京路)","衛武營都會公園(南京路)","建軍站(捷運衛武營站)","國軍高雄總醫院","鳳山行政中心(澄清路)","臺鐵正義站(澄清路)","覺民路口(澄清路)","褒揚街口","澄清路","澄清澄和路口","大華里(澄清路)","正修科大(澄清湖)","長庚復健大樓","長庚醫院","勞工育樂中心","澄清湖棒球場","忠誠路口"]},
  {id:"83",badge:"83一心自強幹線",name:"83 一心自強幹線",cls:"purple",difficulty:"標準",traffic:1.1,
   mix:{student:0.34,worker:0.24,elder:0.10,parent:0.08,shopper:0.16,phone:0.08},
-  full:"全線：中崙四路→高雄車站(中山路)・46站",
-  desc:"瑞祥高中、一心路、大遠百、自強路高雄女中。",theme:"學校・商圈・港區",
+  full:"全線：中崙四路→高雄車站(中山路)・46站（統聯客運・一心自強幹線）",
+  desc:"遊戲區間為去程中段：瑞豐站、瑞祥高中、一心路、大遠百至高雄女中，非全線。",theme:"學校・商圈・港區",
   landmarks:["瑞祥高中","輕軌籬仔內站","三多商圈","大遠百","八五大樓","高雄女中"],
   roads:["瑞隆路","瑞隆路","永豐路","永豐路","公正路","公正路","班超路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心一路","一心二路","一心二路","三多四路","自強三路","自強三路","自強三路","自強二路","自強二路"],
   turns:{1:"R",3:"L",6:"L",7:"R",17:"R"},source:"https://www.busnow.app/routes/Kaohsiung/83",
@@ -1391,7 +1398,7 @@ function update(dt){
   /* 平穩駕駛滿意度回復、誤點抱怨 */
   if(G.speed>8&&Math.abs(accel)<7&&Math.abs(G.latVel)<0.25)G.satisfaction=clamp(G.satisfaction+dt*0.35,0,100);
   if(G.event){G.event.timer-=dt;if(G.event.timer<=0)resolvePassengerEvent(null)}
-  if(G.fareEvent){G.fareEvent.timer-=dt;if(G.fareEvent.timer<=0){G.fareEvent=null;$("fareBar").style.display="none";addScore("服務",-10,"票價事件未及時處理","bad")}}
+  if(G.fareEvent){G.fareEvent.timer-=dt;if(G.fareEvent.timer<=0){G.fareEvent=null;$("fareBar").style.display="none";syncBarOpen();addScore("服務",-10,"票價事件未及時處理","bad")}}
   G.lateBubbleTimer-=dt;
   if(currentDelay()>75&&G.lateBubbleTimer<=0){react("late",-2);G.lateBubbleTimer=26}
   /* 警示燈行駛中提醒 */
@@ -1760,6 +1767,10 @@ function updateHUD(){
 }
 
 /* ================= 畫面繪製 ================= */
+function syncBarOpen(){
+  var open=$("fareBar").style.display!=="none"||$("eventBar").style.display!=="none";
+  var st=document.querySelector(".stage");if(st)st.classList.toggle("bar-open",open);
+}
 function resizeCanvas(){
   var r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
@@ -3219,17 +3230,14 @@ var SCENERY={
  "168":{heightMul:0.92,median:true,signs:["補習班","早餐店","藥局","文具店","麵包坊","診所"],
   landmarks:{"金獅湖站":["lake","金獅湖"],"漢神巨蛋":["dome","漢神巨蛋",1],"捷運巨蛋站":["mrt","捷運巨蛋站",1],
    "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"大順一路(好市多)":["warehouse","好市多",1],
-   "家樂福鼎山店":["mall","家樂福鼎山店",1],"樹德家商":["school","樹德家商",1],"新莊國小":["school","新莊國小",1]}},
- "100":{heightMul:1.28,median:true,signs:["百貨公司","服飾店","藥妝店","餐廳","銀行","電信門市","甜點店"],
-  landmarks:{"漢神百貨":["mall","漢神百貨",1],"大立百貨":["mall","大立百貨",1],"捷運美麗島站":["mrt","捷運美麗島站",1],
-   "六合夜市(大港埔)":["nightmarket","六合夜市",1],"高雄車站(站東路)":["station","高雄車站",-1],
-   "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"漢神巨蛋":["dome","漢神巨蛋",1],
-   "城市光廊(捷運中央公園站)":["park","中央公園",-1]}},
- "205":{heightMul:1.02,median:true,signs:["早餐店","藥局","機車行","便當店","洗衣店","雜貨店","診所"],
-  landmarks:{"海青工商":["school","海青工商",1],"果貿社區":["residential","果貿社區",1],
-   "臺鐵內惟站(中華一路)":["station","臺鐵內惟站",1],"明誠中學":["school","明誠中學",1],
-   "市立聯合醫院":["hospital","市立聯合醫院",1],"三鳳中街":["market","三鳳中街",1],
-   "高雄中學":["school","高雄中學",-1],"高雄車站(中山路)":["station","高雄車站",-1],"中央公園":["park","中央公園",-1]}},
+   "大順鼎山街口":["mall","大順鼎山街口",1],"樹德家商":["school","樹德家商",1],"新莊國小":["school","新莊國小",1]}},
+ "33":{heightMul:1.0,median:true,signs:["早餐店","藥局","文具店","便當店","機車行","咖啡"],
+  landmarks:{"捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站",-1],"龍華國中(忠言路口)":["school","龍華國中",1],
+   "大樂民族店":["mall","大樂民族店",1],"三民高中(明誠一路)":["school","三民高中",1],"鳳山商工":["school","鳳山商工",1]}},
+ "2":{heightMul:0.95,median:true,signs:["早餐店","藥局","便當店","手搖飲","診所","水果攤"],
+  landmarks:{"鳳新高中(南京路)":["school","鳳新高中",1],"衛武營都會公園(南京路)":["park","衛武營都會公園",-1],
+   "建軍站(捷運衛武營站)":["mrt","捷運衛武營站",-1],"鳳山行政中心(澄清路)":["residential","鳳山行政中心",1],
+   "正修科大(澄清湖)":["school","正修科大",1],"長庚醫院":["hospital","長庚醫院",1],"澄清湖棒球場":["park","澄清湖棒球場",-1]}},
  "83":{heightMul:1.08,median:true,signs:["早餐店","文具店","補習班","手搖飲","藥局","雞排","便利商店"],
   landmarks:{"瑞豐站(瑞隆路)":["residential","中崙・瑞豐住宅區",1],"瑞祥國小":["school","瑞祥國小",-1],
    "瑞祥高中(班超路)":["school","瑞祥高中",-1],"輕軌籬仔內站(一心一路)":["rail","輕軌籬仔內站",-1],
@@ -4660,7 +4668,7 @@ function renderRoutes(){
       +'<div class="tags"><span class="tag">'+r.stops.length+' 站</span><span class="tag">難度：'+r.difficulty+'</span><span class="tag">'+best+'</span></div>'
       +'<div class="landmarks">沿線地標：'+r.landmarks.join('・')+'<br>路線型態：'+r.theme+'</div>'
       +'<div class="card-stops">'+r.stops.slice(0,14).map(function(x){return"<span>"+x+"</span>"}).join("")+'<span class="more">…共 '+r.stops.length+' 站</span></div>'
-      +'<div class="route-foot"><span class="src">站序來源：<a href="'+r.source+'" target="_blank" rel="noopener">公開公車資料</a></span>'
+      +'<div class="route-foot"><span class="src">站序：<a href="'+r.source+'" target="_blank" rel="noopener">來源</a>・2026-12-12查證</span>'
       +'<button class="btn" type="button" data-stops="'+i+'">站序（'+r.stops.length+' 站）</button>'
       +'<button class="btn primary" type="button" data-route="'+i+'">開始駕駛</button></div>'
       +'</article>';
@@ -4821,14 +4829,14 @@ function triggerFareEvent(){
   G.fareEvent={def:ev,timer:20};
   fareState={persons:1,type:"normal"};
   $("fareText").textContent="票價處理："+ev.text;
-  $("fareBar").style.display="block";buzz([40,40,40]);
+  $("fareBar").style.display="block";syncBarOpen();buzz([40,40,40]);
   paintFare();
   tone(1318,0.14,"sine",0.09);
 }
 function resolveFareEvent(){
   if(!G||!G.fareEvent)return;
   var ev=G.fareEvent.def;G.fareEvent=null;
-  $("fareBar").style.display="none";
+  $("fareBar").style.display="none";syncBarOpen();
   if(fareState.persons===ev.persons&&fareState.type===ev.type){
     addScore("服務",20,"票價處理正確："+ev.ok,"good");
     G.satisfaction=clamp(G.satisfaction+3,0,100);
@@ -4891,13 +4899,13 @@ function triggerPassengerEvent(){
   $("eventText").textContent=ev.text;
   $("eventBtnA").textContent=ev.a;
   $("eventBtnB").textContent=ev.b;
-  $("eventBar").style.display="block";buzz([40,40,40]);
+  $("eventBar").style.display="block";syncBarOpen();buzz([40,40,40]);
   sfx.bell();
 }
 function resolvePassengerEvent(choice){
   if(!G||!G.event)return;
   var ev=G.event.def;G.event=null;
-  $("eventBar").style.display="none";
+  $("eventBar").style.display="none";syncBarOpen();
   if(choice==="A")ev.applyA();
   else if(choice==="B")ev.applyB();
   else{G.satisfaction=clamp(G.satisfaction-3,0,100);say("司機沒理我…")}
