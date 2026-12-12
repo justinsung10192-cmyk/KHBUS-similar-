@@ -53,11 +53,11 @@
   .period-btn.sel{background:var(--green);border-color:var(--green);color:#fff}
   .period-note{color:var(--muted);font-size:12.5px;line-height:1.45;width:100%}
   .period-bar select{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:4px 6px;background:var(--bg);color:var(--ink);max-width:100%;min-height:2.25rem}
-  .routes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
+  .routes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0}
   .route-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;display:flex;flex-direction:column;gap:6px;overflow:hidden;min-height:0}
   .route-top{display:flex;align-items:center;gap:9px}
   .badge{background:var(--green);color:#fff;font-weight:800;font-size:18px;border-radius:10px;padding:5px 11px;letter-spacing:.5px;white-space:nowrap}
-  .badge.red{background:#c0392b}.badge.blue{background:#1769aa}
+  .badge.red{background:#c0392b}.badge.blue{background:#1769aa}.badge.purple{background:#6a3fa0}
   .route-name{font-size:17px;font-weight:800}
   .route-meta{color:var(--muted);font-size:12.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .segment{font-size:14.5px;font-weight:700;line-height:1.45}
@@ -86,37 +86,9 @@
     .route-name{font-size:14px}
     .disclaimer{font-size:11.5px;line-height:1.4}
   }
-  .menu-rotate{display:none;flex:none;background:#12312a;color:#ffd166;border:1px solid var(--amber);
+   .menu-rotate{display:none!important;flex:none;background:#12312a;color:#ffd166;border:1px solid var(--amber);
     border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;text-align:center}
   .landmarks{color:var(--muted);font-size:12.5px;line-height:1.6}
-  @media (orientation:portrait){
-    .menu-rotate{display:block}
-    .hero p{display:none}
-    .hero h1{font-size:20px}
-    .hero .btn{padding:6px 10px;font-size:13px}
-    .menu-settings{grid-template-columns:1fr 1fr;gap:6px}
-    .period-bar{padding:6px 8px;gap:4px;font-size:12px}
-    .period-bar .lbl{font-size:12.5px}
-    .period-btn{padding:4px 10px;font-size:12.5px;min-height:2rem}
-    .period-note{display:none}
-    .period-bar select{font-size:12.5px;padding:3px 5px;min-height:2rem}
-    .routes{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);gap:7px}
-    .route-card{padding:9px 12px;gap:4px}
-    .route-meta,.landmarks{display:none}
-    .segment{font-size:13.5px}
-    .badge{font-size:15px;padding:4px 9px}
-    .route-name{font-size:15px}
-    .hero{gap:6px}
-    .hero h1{white-space:nowrap;font-size:16px}
-    .hero .actions{flex-wrap:nowrap;gap:5px}
-    .hero .btn{padding:6px 7px;font-size:12.5px;white-space:nowrap;min-height:2.25rem}
-    .menu-settings .period-bar:nth-child(4){display:none}
-    .menu-settings .period-bar:nth-child(3){grid-column:1/-1}
-    .route-foot{flex-wrap:nowrap}
-    .route-foot .btn{padding:7px 10px;font-size:13px;white-space:nowrap;min-height:2.5rem}
-    .route-foot .src{font-size:12px;white-space:nowrap}
-  }
-
   /* ===== 遊戲（橫式：視野全屏、按鈕貼左右拇指區） ===== */
   #gameScreen{display:none;flex-direction:column;height:100%;overflow:hidden;gap:6px}
   .game-head{display:flex;gap:8px;align-items:center;justify-content:space-between;flex:none;min-height:0}
@@ -155,10 +127,9 @@
   @keyframes blink{from{opacity:1}to{opacity:.45}}
   @keyframes pulseHint{0%,100%{box-shadow:0 0 0 0 rgba(242,160,7,.75)}50%{box-shadow:0 0 0 9px rgba(242,160,7,0)}}
   @keyframes pulseReady{0%,100%{box-shadow:0 0 0 0 rgba(11,215,140,.8)}50%{box-shadow:0 0 0 10px rgba(11,215,140,0)}}
-  .rotate-hint{display:none;z-index:9;position:absolute;left:50%;top:92px;transform:translateX(-50%);
+  .rotate-hint{display:none!important;z-index:9;position:absolute;left:50%;top:92px;transform:translateX(-50%);
     background:rgba(8,32,26,.92);color:#ffd166;border:1px solid var(--amber);border-radius:999px;
     padding:6px 14px;font-size:13px;font-weight:800;pointer-events:none;white-space:nowrap;max-width:96%}
-  @media (orientation:portrait){.rotate-hint{display:block}}
   .progress-wrap{z-index:5;position:absolute;top:8px;left:50%;transform:translateX(-50%);width:min(430px,34%);pointer-events:none;
     background:rgba(8,32,26,.66);border-radius:10px;padding:4px 10px 7px}
   .progress-labels{display:flex;justify-content:space-between;font-size:12px;color:#e6f5ee;gap:8px;white-space:nowrap;overflow:hidden}
@@ -252,43 +223,6 @@
     .hud-box .next-name{font-size:15px}
     .bar-overlay{bottom:176px}
   }
-  /* 直式重新排版：HUD 緊湊、轉橫提示在 HUD 下方、後照鏡與乘客面板分列、
-     乘務列換行成兩列（按鈕完整可見不裁切）、踏板與轉向在最下方 */
-  @media (orientation:portrait){
-    .progress-wrap{display:none}
-    .hud{top:6px;left:6px;right:6px;gap:6px}
-    .hud-box{max-width:49%;font-size:12.5px;padding:5px 8px}
-    .hud-box .next-name{font-size:15px}
-    .hud-label{display:none}
-    #hudRoad{display:none}
-    .rotate-hint{top:88px;font-size:12.5px;padding:5px 12px}
-    .mirror-win{top:164px;width:104px;height:62px}
-    .mirror-win.focus{width:164px;height:96px}
-    .bell-flash{top:234px}
-    .toast{top:320px;max-width:92%;font-size:13px;padding:6px 10px}
-    .ctl-center{width:96%;max-width:96%;bottom:calc(156px + var(--sab))}
-    .crew-row{flex-wrap:wrap;width:100%}
-    .crew-row .ctl{flex:1 1 21%;min-width:0;min-height:44px;font-size:13px;padding:4px 2px}
-    .crew-row.main .ctl{flex:1 1 40%;min-height:54px;font-size:16px}
-    .dash{bottom:calc(318px + var(--sab));max-width:97%}
-    .bar-overlay{bottom:calc(388px + var(--sab));width:94%}
-    .game-title{font-size:13px;flex:none}
-    #gameRouteName{display:none}
-    .head-btns{gap:4px}
-    .head-btns .btn{padding:5px 7px;font-size:12.5px}
-  }
-  @media (orientation:portrait) and (max-height:720px){
-    .mirror-win{top:118px;height:54px}
-    .bell-flash{top:180px}
-    .toast{top:266px}
-    .ctl.pedal{height:112px}
-    .ctl.pedal.brake{height:100px}
-    .ctl.steer{width:64px;height:64px}
-    .ctl-center{bottom:calc(128px + var(--sab))}
-    .dash{bottom:calc(288px + var(--sab))}
-    .bar-overlay{bottom:calc(348px + var(--sab))}
-  }
-
   /* ===== 彈出面板（固定畫面內，不捲動） ===== */
   .overlay{position:fixed;inset:0;background:rgba(5,20,15,.55);display:none;align-items:center;justify-content:center;
     padding:calc(12px + var(--sat)) calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal));z-index:50}
@@ -325,6 +259,141 @@
     .sheet .row-btns .btn{padding:9px}
     .check-btn{min-height:2.5rem}
   }
+
+  /* ===== 直立模式封鎖：全畫面提示，遊戲不可操作 ===== */
+  #portraitBlock{display:none;position:fixed;inset:0;z-index:200;touch-action:none;
+    background:linear-gradient(160deg,#0a2e24,#0b7a55 130%);color:#eafff5;
+    align-items:center;justify-content:center;text-align:center;
+    padding:calc(24px + var(--sat)) calc(24px + var(--sar)) calc(24px + var(--sab)) calc(24px + var(--sal))}
+  @media (orientation:portrait){#portraitBlock{display:flex}.wrap{display:none}}
+  .pb-inner{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:320px}
+  .pb-phone{width:52px;height:92px;border:4px solid #eafff5;border-radius:12px;position:relative;
+    animation:pbRotate 1.8s ease-in-out infinite}
+  .pb-phone::after{content:"";position:absolute;left:50%;bottom:6px;width:16px;height:4px;margin-left:-8px;
+    border-radius:2px;background:#ffd166}
+  @keyframes pbRotate{0%,25%{transform:rotate(0deg)}60%,100%{transform:rotate(90deg)}}
+  @media (prefers-reduced-motion:reduce){.pb-phone{animation:none;transform:rotate(90deg)}}
+  .pb-title{font-size:24px;font-weight:900;line-height:1.35}
+  .pb-sub{font-size:15px;line-height:1.7;color:#cdeede}
+
+  /* ===== 手機橫式適配（設計基準 844×390 / 932×430 / 852×393 / 915×412，
+     含瀏覽器工具列後高度可能只剩 ~340px；尺寸依 dvh 縮放） ===== */
+  @media (orientation:landscape) and (max-height:520px){
+    .wrap{padding:calc(6px + var(--sat)) calc(8px + var(--sar)) calc(6px + var(--sab)) calc(8px + var(--sal))}
+    /* 選單：左設定欄、右 2×2 路線卡 */
+    #menuScreen{display:grid;gap:6px;
+      grid-template-columns:292px 1fr;grid-template-rows:auto 1fr auto;
+      grid-template-areas:"hero hero" "settings routes" "disclaimer disclaimer"}
+    .hero{grid-area:hero;gap:8px}
+    .hero h1{font-size:17px;white-space:nowrap}
+    .hero p{display:none}
+    .hero .actions{flex-wrap:nowrap;gap:6px}
+    .hero .btn{min-height:34px;padding:5px 11px;font-size:12.5px;white-space:nowrap}
+    .menu-settings{grid-area:settings;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:hidden}
+    .period-bar{padding:5px 7px;gap:4px;font-size:12px;border-radius:11px}
+    .period-bar .lbl{font-size:11.5px;line-height:1.25}
+    .period-btn{min-height:clamp(26px,7.6dvh,32px);padding:3px 9px;font-size:12.5px}
+    .period-note{display:none}
+    .period-bar select{min-height:clamp(26px,7.6dvh,32px);font-size:11.5px;padding:2px 4px;max-width:96px}
+    .period-bar label{font-size:11.5px!important}
+    .menu-settings .period-bar:nth-child(4) .lbl{width:auto}
+    #liverySwatches button,#ledSwatches button{width:24px!important;height:24px!important;min-height:24px!important;margin:1px!important}
+    .routes{grid-area:routes;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;min-height:0}
+    .route-card{padding:7px 10px;gap:3px;border-radius:13px}
+    .route-top{gap:7px}
+    .badge{font-size:13.5px;padding:3px 8px;border-radius:8px}
+    .route-name{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .segment{font-size:clamp(11.5px,3.3dvh,13px);line-height:1.3}
+    .route-meta{font-size:11px;line-height:1.35;-webkit-line-clamp:1}
+    .landmarks{display:none}
+    .tags{gap:4px}
+    .tag{font-size:11px;padding:1px 7px}
+    .route-foot{gap:6px;flex-wrap:nowrap}
+    .route-foot .src{font-size:10.5px;white-space:nowrap}
+    .route-foot .src a{padding:4px 1px}
+    .route-foot .btn{min-height:36px;padding:6px 10px;font-size:13px;white-space:nowrap}
+    .disclaimer{grid-area:disclaimer;font-size:11px;line-height:1.4}
+    /* 遊戲：頂欄壓縮、視野為主體、左右拇指區、中央乘務不遮路況 */
+    #gameScreen{gap:4px}
+    .game-title{font-size:13px}
+    .game-title .badge{font-size:12px;padding:2px 8px}
+    .head-btns{gap:5px}
+    .head-btns .btn{min-height:30px;padding:4px 9px;font-size:12.5px}
+    .stage{border-radius:13px}
+    .hud{top:6px;left:6px;right:6px;gap:6px}
+    .hud-box{max-width:29%;font-size:11.5px;line-height:1.3;padding:4px 8px;border-radius:10px}
+    .hud-box .next-name{font-size:14.5px}
+    .hud-label{display:none}
+    .progress-wrap{top:6px;width:27%;padding:3px 8px 5px}
+    .progress-labels{font-size:10.5px}
+    .progress{height:6px}
+    .mirror-win{top:64px;width:108px;height:50px;border-width:2px}
+    .mirror-win.left{left:6px}.mirror-win.right{right:6px}
+    .mirror-win.focus{width:150px;height:72px}
+    .toast{top:86px;max-width:44%;font-size:12.5px;padding:5px 10px}
+    .bell-flash{top:120px;right:8px;font-size:12.5px;padding:5px 10px}
+    .ctl-left{left:calc(8px + var(--sal));bottom:calc(8px + var(--sab));gap:6px}
+    .ind-row{gap:6px}
+    .ind-row .ctl{min-width:64px;min-height:38px;font-size:13.5px;padding:4px 6px}
+    .steer-row{gap:8px}
+    .ctl.steer{width:clamp(60px,17dvh,74px);height:clamp(60px,17dvh,74px);font-size:28px;border-radius:18px}
+    .ctl.steer small{font-size:11px}
+    .ctl-right{right:calc(8px + var(--sar));bottom:calc(8px + var(--sab));gap:8px}
+    .ctl.pedal{width:68px;height:clamp(108px,33dvh,138px);font-size:15px;border-radius:17px}
+    .ctl.pedal.brake{height:clamp(96px,29dvh,122px)}
+    .ctl.pedal small{font-size:10.5px}
+    .ctl-center{bottom:calc(8px + var(--sab));gap:6px;width:calc(100% - 336px);max-width:560px}
+    .crew-row{gap:5px;width:100%}
+    .crew-row .ctl{flex:1 1 0;min-width:0;min-height:clamp(38px,10.5dvh,44px);font-size:12.5px;padding:4px 2px;border-radius:13px}
+    .crew-row.main{justify-content:center}
+    .crew-row.main .ctl{flex:0 0 auto;width:clamp(112px,17vw,134px);min-height:clamp(46px,13dvh,54px);font-size:16px}
+    .crew-row.main .ctl small{font-size:11px}
+    .dash{bottom:calc(clamp(38px,10.5dvh,44px) + clamp(46px,13dvh,54px) + 22px);gap:8px;padding:3px 10px 4px;border-radius:13px}
+    .wheel{width:38px;height:38px;border-width:5px}
+    .dash-mid{gap:9px}
+    .speedo .num{font-size:26px}
+    .speedo .unit{font-size:10.5px}
+    .limit-sign{width:32px;height:32px;border-width:3px;font-size:13px}
+    .dash-info{font-size:11.5px;line-height:1.35}
+    .ind{width:22px;height:17px;font-size:11px}
+    .bar-overlay{bottom:calc(clamp(38px,10.5dvh,44px) + clamp(46px,13dvh,54px) + 20px);
+      width:min(640px,78%);padding:8px 12px;border-radius:14px}
+    .bar-overlay .bar-text{font-size:13.5px;line-height:1.45;margin-bottom:6px}
+    .bar-overlay .bar-btns{gap:6px}
+    .bar-overlay .btn{min-height:38px;padding:6px 10px;font-size:13px}
+    /* 彈出面板在矮畫面完整可見 */
+    .overlay{padding:calc(8px + var(--sat)) calc(10px + var(--sar)) calc(8px + var(--sab)) calc(10px + var(--sal))}
+    .sheet{padding:11px 15px;border-radius:15px}
+    .sheet h2{font-size:16.5px;margin-bottom:6px}
+    #dutyInfo{font-size:13px;line-height:1.55!important;margin-bottom:8px!important}
+    .check-btn{min-height:40px;font-size:14px}
+    .sheet .row-btns{margin-top:9px;gap:7px}
+    .sheet .row-btns .btn{min-height:42px;padding:8px;font-size:14px}
+    .stop-chips span{font-size:12px;padding:2px 7px}
+  }
+
+  /* 瀏覽器工具列佔用後高度更矮（約 340px）時的再壓縮 */
+  @media (orientation:landscape) and (max-height:360px){
+    .hero h1{font-size:15px}
+    .hero .btn{min-height:30px;padding:4px 9px;font-size:12px}
+    .period-bar{padding:4px 6px;gap:3px}
+    .period-bar .lbl{font-size:10.5px;line-height:1.15}
+    .period-btn{min-height:24px;padding:2px 8px;font-size:12px}
+    .period-bar select{min-height:24px;font-size:11px}
+    #liverySwatches button,#ledSwatches button{width:20px!important;height:20px!important;min-height:20px!important}
+    .route-card{padding:6px 9px;gap:2px}
+    .badge{font-size:12.5px;padding:2px 7px}
+    .route-name{font-size:12.5px}
+    .segment{font-size:12px;line-height:1.25}
+    .route-meta{font-size:10.5px}
+    .tags{display:none}
+    .route-foot .btn{min-height:34px;padding:5px 9px;font-size:12.5px}
+    .disclaimer{font-size:10px;line-height:1.3}
+    .mirror-win{top:58px;height:44px}
+    .mirror-win.focus{height:64px}
+    .toast{top:78px}
+    .bell-flash{top:108px}
+  }
 </style>
 </head>
 <body>
@@ -335,7 +404,7 @@
     <div class="hero">
       <div>
         <h1>選擇路線，開始駕駛</h1>
-        <p id="heroSub">橫式手機觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。</p>
+        <p id="heroSub">橫式手機觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。直立模式已封鎖，請橫式使用。</p>
       </div>
       <div class="actions">
         <button class="btn" id="tutorialBtn" type="button">新手教學</button>
@@ -343,7 +412,7 @@
         <button class="btn" id="muteBtnMenu" type="button">音效：開</button>
       </div>
     </div>
-    <div class="menu-rotate" id="menuRotate">建議將手機轉為橫式駕駛（直式也可選路線開始）</div>
+    <div class="menu-rotate" id="menuRotate"></div>
     <div class="menu-settings">
     <div class="period-bar">
       <span class="lbl">營運時段</span>
@@ -385,7 +454,7 @@
     </div>
     <div class="routes" id="routeCards"></div>
 
-    <p class="disclaimer" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。路線編號、起訖與站名順序依公開公車資料整理（各路線卡附資料來源連結），實際營運資訊請以官方公告為準；遊戲中的站距為依市區／郊區氛圍的合理估計、時刻表與乘客數為遊戲化設定，非官方數據。操作為橫式手機觸控（可全螢幕／iPhone 建議加入主畫面後開啟），畫面於裝置本機即時渲染。</p>
+    <p class="disclaimer" id="disclaimer">非官方模擬遊戲，與高雄市政府交通局及各客運業者無關。站名與順序依公開公車資料整理（路線卡附來源連結），站距、時刻表與乘客數為遊戲估計，非官方數據；街景為依公開資料程式建模的近似呈現，非實景照片。實際營運資訊請以官方公告為準。</p>
   </section>
 
   <!-- ===== 遊戲 ===== -->
@@ -496,6 +565,15 @@
   </section>
 </div>
 
+<!-- ===== 直立模式封鎖 ===== -->
+<div id="portraitBlock" role="alert" aria-live="polite">
+  <div class="pb-inner">
+    <div class="pb-phone" aria-hidden="true"></div>
+    <div class="pb-title" id="pbTitle">請將手機轉為橫式</div>
+    <div class="pb-sub" id="pbSub">本模擬器僅支援橫式駕駛，直立模式已封鎖。<br>勤務進度會保留，轉回橫式自動恢復。</div>
+  </div>
+</div>
+
 <!-- ===== 站序 ===== -->
 <div class="overlay" id="stopsOverlay">
   <div class="sheet">
@@ -520,7 +598,7 @@
   <div class="sheet">
     <h2>新手教學</h2>
     <table>
-      <tr><td>操作方式</td><td id="tutorialOps">橫式手機雙手拇指操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；直式開啟時請將手機轉為橫式。</td></tr>
+      <tr><td>操作方式</td><td id="tutorialOps">橫式手機雙手拇指操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；直立模式已封鎖，轉為直式會自動暫停，轉回橫式自動恢復。</td></tr>
       <tr><td>1. 起步</td><td>在起站停妥後按中央「開門」載客，等乘客上完、刷卡聲結束，再按「關門」。關門後才能踩油門。</td></tr>
       <tr><td>2. 行駛</td><td>右側油門是類比踏板：輕按／短按小油門緩起步，按住越久油門越深（約 2.6 秒全開），往上滑立即加深、往下滑放輕，全油門猛起步會扣舒適分；煞車輕點微調、長按兩段加深，停靠對齊站牌靠輕點。左側 ◀ ▶ 長按漸進轉向、放開回正，也可拖曳儀表方向盤。注意限速牌與紅綠燈，避開汽機車。</td></tr>
       <tr><td>3. 靠站</td><td>左上會提示下一站距離，進站前按「下一站廣播」（閃爍提示時機最佳）。有人候車或下車鈴響時必須停：先打右燈，靠右切入黃色停靠區，停在站牌旁。</td></tr>
@@ -583,24 +661,31 @@
 "use strict";
 /* ================= 路線資料（站名與順序依公開公車資料查證） ================= */
 var ROUTES=[
- {id:"168",badge:"168環東",name:"168 環東",cls:"",difficulty:"入門",traffic:0.7,
+ {id:"168",badge:"168環東",name:"168 環東",cls:"",difficulty:"入門",traffic:0.7,mix:{student:0.30,worker:0.22,elder:0.16,parent:0.10,shopper:0.10,phone:0.12},
   full:"全線：金獅湖站 ↔ 金獅湖站（環線，去程往愛之船國賓站）",
   desc:"經漢神巨蛋、捷運凹子底站、大順路、科工館一帶。",theme:"市區環線・學校與醫院",
   landmarks:["漢神巨蛋","捷運凹子底站","好市多","科工館","樹德家商"],roads:[[6,"民族一路／博愛二路"],[10,"博愛二路"],[14,"大順一路"],[99,"大順二路"]],
   source:"https://www.busnow.app/routes/Kaohsiung/168%E7%92%B0%E6%9D%B1",
   stops:["金獅湖站","天祥一路","民族一路口","興隆寺","北極殿(左營)","新莊國小","漢神巨蛋","捷運巨蛋站","明誠路口(博愛二路)","捷運凹子底站(輕軌愛河之心站)","大順一路(好市多)","慈濟靜思堂(龍華國中)","大順民族路口","家樂福鼎山店","大順二路","建工路口(高雄高工)","正興國小","樹德家商"]},
- {id:"100",badge:"100百貨幹線",name:"100 百貨幹線",cls:"red",difficulty:"市區挑戰",traffic:1.25,
+ {id:"100",badge:"100百貨幹線",name:"100 百貨幹線",cls:"red",difficulty:"市區挑戰",traffic:1.25,mix:{student:0.12,worker:0.26,elder:0.08,parent:0.08,shopper:0.32,phone:0.14},
   full:"全線：瑞豐站(瑞隆路) → 博愛路口(漢神巨蛋)",
   desc:"市中心精華段：漢神百貨、大立百貨、美麗島、高雄車站到漢神巨蛋，車多燈多。",theme:"港區百貨・市中心幹道",
   landmarks:["漢神百貨","85大樓","美麗島站","高雄車站","漢神巨蛋"],roads:[[2,"成功一路"],[6,"五福三路"],[9,"中山一路"],[13,"博愛一路"],[99,"博愛二路"]],
   source:"https://www.busnow.app/routes/Kaohsiung/100%E7%99%BE%E8%B2%A8%E5%B9%B9%E7%B7%9A",
   stops:["漢神百貨","大立百貨","大立百貨(文武二街口)","城市光廊(捷運中央公園站)","新堀江","新興國小","捷運美麗島站","六合夜市(大港埔)","高雄車站(站東路)","天津街口","三民區公所","同盟重慶街口","龍德路口(博愛一路)","捷運凹子底站(輕軌愛河之心站)","明誠路口(博愛二路)","立文路口","捷運巨蛋站","漢神巨蛋","博愛路口(漢神巨蛋)"]},
- {id:"205",badge:"205中華幹線",name:"205 中華幹線",cls:"blue",difficulty:"標準",traffic:1.0,
+ {id:"205",badge:"205中華幹線",name:"205 中華幹線",cls:"blue",difficulty:"標準",traffic:1.0,mix:{student:0.24,worker:0.28,elder:0.14,parent:0.10,shopper:0.10,phone:0.14},
   full:"全線：加昌站 → 輕軌夢時代站(統一時代百貨)",
   desc:"沿中華路南下：果貿社區、美術館、高雄車站、中央公園。",theme:"學校・美術館・公園",
   landmarks:["果貿社區","市立聯合醫院","高雄中學","高雄車站","中央公園"],roads:[[5,"中華一路"],[11,"中華二路"],[15,"中華三路"],[99,"中華四路"]],
   source:"https://www.busnow.app/routes/Kaohsiung/205%E4%B8%AD%E8%8F%AF%E5%B9%B9%E7%B7%9A",
-  stops:["海青工商","果貿社區","臺鐵內惟站(中華一路)","明誠中學","明誠路口(中華一路)","美術東五路口","市立聯合醫院","龍子里","變電所(中華二路)","九如三路口","三鳳中街","高雄中學","高雄車站(中山路)","七賢二路","自立路口","中華路口(七賢二路)","六合二路口","小圓環","大同醫院","中央公園"]}
+  stops:["海青工商","果貿社區","臺鐵內惟站(中華一路)","明誠中學","明誠路口(中華一路)","美術東五路口","市立聯合醫院","龍子里","變電所(中華二路)","九如三路口","三鳳中街","高雄中學","高雄車站(中山路)","七賢二路","自立路口","中華路口(七賢二路)","六合二路口","小圓環","大同醫院","中央公園"]},
+ {id:"83",badge:"83一心自強幹線",name:"83 一心自強幹線",cls:"purple",difficulty:"標準",traffic:1.1,
+  mix:{student:0.34,worker:0.24,elder:0.10,parent:0.08,shopper:0.16,phone:0.08},
+  full:"全線：中崙四路（中崙社區）→ 高雄車站(中山路)，共 46 站（統聯客運，全線低地板）",
+  desc:"鳳山住宅區經瑞祥高中、一心路進三多商圈與大遠百，沿自強路到高雄女中，學生與購物客多。",theme:"學校・商圈・港區",
+  landmarks:["瑞祥高中","輕軌籬仔內站","三多商圈","大遠百","八五大樓","高雄女中"],roads:[[6,"一心一路"],[15,"一心二路"],[17,"三多四路／自強三路"],[99,"自強二路"]],
+  source:"https://www.busnow.app/routes/Kaohsiung/83",
+  stops:["瑞豐站(瑞隆路)","永豐路口","永豐崗山南街口","公正路口","南正二路口","瑞祥國小","瑞祥高中(班超路)","輕軌籬仔內站(一心一路)","和平二路口","聯勤大樓","沱江街口","愛群社區","復興三路口","林森三路口","捷運三多商圈站(一心二路)","大遠百百貨(捷運三多商圈站)","自強三路口(三多四路)","八五大樓","成功國小","苓雅市場","海邊青年路口(輕軌光榮碼頭站)","高雄女中(英雄路)"]}
 ];
 var SIGNS=["早餐店","手搖飲","藥局","便利商店","麵包坊","牛肉麵","機車行","花店","書局","雞排","豆漿店","眼鏡行","洗衣店","水果攤","咖啡","便當店"];
 var DIST_FACTOR=2.3; /* 遊戲距離推進倍率，讓站距節奏適合遊玩 */
@@ -625,8 +710,8 @@ var COMPLAINTS={
 };
 var selectedPeriod="offpeak";
 function zoneForStop(name){
-  if(/百貨|巨蛋|新堀江|夜市|市場|商圈|大遠百|新光/.test(name))return"commercial";
-  if(/國小|中學|高中|家商|工商|大學|學校/.test(name))return"school";
+  if(/百貨|巨蛋|新堀江|夜市|市場|商圈|大遠百|新光|三鳳中街/.test(name))return"commercial";
+  if(/國小|中學|高中|家商|工商|大學|學校|女中/.test(name))return"school";
   if(/公園|美術|凹子底|文化中心|金獅湖|愛河|蓮池/.test(name))return"park";
   if(/碼頭|夢時代|八五|港|真愛/.test(name))return"harbor";
   if(/車站|捷運|輕軌|臺鐵/.test(name))return"transit";
@@ -653,8 +738,12 @@ function fmtDelay(sec){var s=Math.round(sec);if(Math.abs(s)<=5)return"準點";re
 function displaySpeed(){return Math.round(G?G.speed:0)}
 function storeGet(k){try{return window.localStorage.getItem(k)}catch(e){return null}}
 function storeSet(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}
-function makePassenger(rng){
-  var t=PTYPES[Math.floor(rng()*PTYPES.length)];
+function makePassenger(rng,mix){
+  var t;
+  if(mix){
+    var roll=rng(),acc=0;t=PTYPES[PTYPES.length-1];
+    for(var mi=0;mi<PTYPES.length;mi++){acc+=mix[PTYPES[mi].key]||0;if(roll<acc){t=PTYPES[mi];break}}
+  }else t=PTYPES[Math.floor(rng()*PTYPES.length)];
   return{type:t,color:t.colors[Math.floor(rng()*t.colors.length)],
     activity:ACTIVITIES[Math.floor(rng()*ACTIVITIES.length)],
     actTimer:3+rng()*7,phase:rng()*6.28,coin:rng()<0.18,standing:false};
@@ -749,7 +838,7 @@ function newGame(route){
       var r=rng(),waiting;
       waiting=i===0?3+Math.floor(rng()*4):(r<0.22?0:1+Math.floor(rng()*6));
       waiting=Math.round(waiting*loadMul);
-      for(var w=0;w<waiting;w++)waitingList.push(makePassenger(rng));
+      for(var w=0;w<waiting;w++)waitingList.push(makePassenger(rng,route.mix));
     }
     stops.push({name:route.stops[i],pos:pos,waiting:waitingList.length,waitingList:waitingList,
       schedArr:sched,served:false,passed:false,elderly:false,zone:zone,
@@ -824,7 +913,20 @@ function lightState(light){
 }
 
 /* ================= 流程控制 ================= */
+function isPortrait(){return window.matchMedia("(orientation: portrait)").matches}
+var autoPortraitPause=false;
+function syncOrientation(){
+  if(isPortrait()){
+    resetInput();
+    if(G&&G.state==="playing"){G.state="paused";autoPortraitPause=true;updateEngine()}
+  }else if(autoPortraitPause){
+    autoPortraitPause=false;
+    if(G&&G.state==="paused"&&!G.finished){G.state="playing";$("pauseOverlay").classList.remove("show");updateEngine()}
+  }
+  setTimeout(resizeCanvas,60);
+}
 function startRoute(route){
+  if(isPortrait())return; /* 直立模式封鎖：不可開始勤務 */
   initAudio();
   G=newGame(route);
   $("menuScreen").style.display="none";
@@ -1452,6 +1554,7 @@ function drawCabinInset(W,H){
     var u=cssW>0?W/cssW:1,portrait=cssW<cssH;
     var cwCss,chCss,cxCss,cyCss;
     if(portrait){cwCss=Math.min(190,cssW*0.49);chCss=76;cxCss=8;cyCss=cssH<720?182:232}
+    else if(cssH<=520){cwCss=Math.min(196,Math.max(158,cssW*0.23));chCss=cssH<350?44:50;cxCss=8;cyCss=cssH<350?104:118}
     else{cwCss=Math.min(250,Math.max(196,cssW*0.24));chCss=clamp(cssH*0.11,62,104);cxCss=8;cyCss=cssH>560?178:166}
     var cw3=cwCss*u,ch3=chCss*u,cx0=cxCss*u,cy0=cyCss*u;
     ctx.fillStyle="rgba(8,32,26,.92)";
@@ -1533,9 +1636,10 @@ function drawMirror2D(W,H,side){
   var cssW=stageEl?stageEl.clientWidth:W,cssH=stageEl?stageEl.clientHeight:H;
   var u=cssW>0?W/cssW:1,portrait=cssW<cssH;
   var focus=side>0&&G.mirrorFocusUntil&&G.elapsed<G.mirrorFocusUntil;
-  var mw=(focus?(portrait?164:196):(portrait?104:124))*u;
-  var mh=(focus?(portrait?96:104):(portrait?62:64))*u;
-  var mx=(side<0?8*u:W-8*u-mw),my=(portrait?(cssH<720?118:164):98)*u;
+  var shortL=!portrait&&cssH<=520;
+  var mw=(focus?(shortL?150:196):(shortL?108:124))*u;
+  var mh=(focus?(shortL?72:104):(shortL?50:64))*u;
+  var mx=(side<0?(shortL?6:8)*u:W-(shortL?6:8)*u-mw),my=(shortL?64:98)*u;
   ctx.save();
   ctx.beginPath();ctx.roundRect(mx,my,mw,mh,10*u);ctx.clip();
   ctx.fillStyle=G.period==="night"?"#1d3355":"#a8dcf2";ctx.fillRect(mx,my,mw,mh*0.45);
@@ -1762,7 +1866,7 @@ function draw2D(){
 
   /* 路側街景：依路段氛圍生成（商業/住宅/學校/公園/港區/轉運） */
   var spacing=26,startIdx=Math.floor(G.pos/spacing);
-  var signPool=ZONE_SIGNS[zone]||SIGNS;
+  var signPool=(ZONE_SIGNS[zone]||SIGNS).concat(sceneryProfile().signs);
   for(var k=14;k>=0;k--){
     var idx=startIdx+k,objPos=idx*spacing,dObj=objPos-G.pos;
     if(dObj<15||dObj>view)continue; /* 太近的路側物已掠過視野，避免遮擋駕駛視線 */
@@ -1882,6 +1986,11 @@ function draw2D(){
           ctx.fillStyle=glow;ctx.beginPath();ctx.arc(p.x-side*W*0.05*s,p.y-lh,H*0.16*s+8,0,Math.PI*2);ctx.fill();
         }
         ctx.fillStyle="#fff9c4";ctx.beginPath();ctx.arc(p.x-side*W*0.05*s,p.y-lh,Math.max(2,W*0.012*s),0,Math.PI*2);ctx.fill();
+      }
+      /* 幹線分隔島植栽（左側） */
+      if(prof.median&&side<0){
+        medianBox.push(mtx(-3.55,0.32,z,0.95,0.64,spacing*0.9));
+        medianShrub.push(mtx(-3.55,0.95,z,0.8,0.62,spacing*0.78));
       }
       /* 路邊停放汽機車 */
       if(h3>0.55&&s>0.05){
@@ -2107,12 +2216,13 @@ function draw2D(){
     var stageEl2=document.querySelector(".stage");
     var cssW2=stageEl2?stageEl2.clientWidth:W,cssH2=stageEl2?stageEl2.clientHeight:H;
     var u2=cssW2>0?W/cssW2:1,portrait2=cssW2<cssH2;
-    var ledW=(portrait2?cssW2*0.92:Math.min(cssW2*0.46,430))*u2;
-    var ledH=34*u2,ledY=(portrait2?(cssH2<720?118:124):92)*u2;
+    var shortL2=cssH2<=520;
+    var ledW=(shortL2?Math.min(cssW2*0.38,340):Math.min(cssW2*0.46,430))*u2;
+    var ledH=(shortL2?28:34)*u2,ledY=(shortL2?50:92)*u2;
     var ledText=G.route.badge+"　"+(st?("下一站 "+st.name):"終點站");
     ctx.fillStyle="#101010";ctx.beginPath();ctx.roundRect(W/2-ledW/2,ledY,ledW,ledH,8*u2);ctx.fill();
     ctx.fillStyle=ledColor;ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.font="800 "+fitFontPx(ledText,ledW*0.94,19*u2)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
+    ctx.font="800 "+fitFontPx(ledText,ledW*0.94,(shortL2?16:19)*u2)+"px 'PingFang TC','Microsoft JhengHei',sans-serif";
     ctx.fillText(ledText,W/2,ledY+ledH/2);
     /* 左右後照鏡實際影像（車側後方路況） */
     drawMirror2D(W,H,-1);drawMirror2D(W,H,1);
@@ -2686,6 +2796,160 @@ function mtx(x,y,z,sx,sy,sz,ry){
   m.compose(new THREE.Vector3(x,y,z),q,new THREE.Vector3(sx||1,sy||1,sz||1));
   return m;
 }
+/* ================= 路線專屬街景（依公開資料建模的近似呈現，非實景照片） =================
+   每條路線依實際行經路段氛圍：建築高度/密度、店招池、分隔島、輕軌共線，
+   並在對應站名旁放置地標量體（學校校門、商場、車站站體、市場、公園湖面等）。 */
+var SCENERY={
+ "168":{heightMul:0.92,median:false,signs:["補習班","早餐店","藥局","文具店","麵包坊","診所"],
+  landmarks:{"金獅湖站":["lake","金獅湖"],"漢神巨蛋":["dome","漢神巨蛋"],"捷運巨蛋站":["mrt","捷運巨蛋站"],
+   "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站"],"大順一路(好市多)":["warehouse","好市多"],
+   "家樂福鼎山店":["mall","家樂福鼎山店"],"樹德家商":["school","樹德家商"],"新莊國小":["school","新莊國小"]}},
+ "100":{heightMul:1.28,median:true,signs:["百貨公司","服飾店","藥妝店","餐廳","銀行","電信門市","甜點店"],
+  landmarks:{"漢神百貨":["mall","漢神百貨"],"大立百貨":["mall","大立百貨"],"捷運美麗島站":["mrt","捷運美麗島站"],
+   "六合夜市(大港埔)":["nightmarket","六合夜市"],"高雄車站(站東路)":["station","高雄車站"],
+   "捷運凹子底站(輕軌愛河之心站)":["rail","輕軌愛河之心站"],"漢神巨蛋":["dome","漢神巨蛋"],
+   "城市光廊(捷運中央公園站)":["park","中央公園"]}},
+ "205":{heightMul:1.02,median:true,signs:["早餐店","藥局","機車行","便當店","洗衣店","雜貨店","診所"],
+  landmarks:{"海青工商":["school","海青工商"],"果貿社區":["residential","果貿社區"],
+   "臺鐵內惟站(中華一路)":["station","臺鐵內惟站"],"明誠中學":["school","明誠中學"],
+   "市立聯合醫院":["hospital","市立聯合醫院"],"三鳳中街":["market","三鳳中街"],
+   "高雄中學":["school","高雄中學"],"高雄車站(中山路)":["station","高雄車站"],"中央公園":["park","中央公園"]}},
+ "83":{heightMul:1.08,median:true,signs:["早餐店","文具店","補習班","手搖飲","藥局","雞排","便利商店"],
+  landmarks:{"瑞豐站(瑞隆路)":["residential","中崙・瑞豐住宅區"],"瑞祥國小":["school","瑞祥國小"],
+   "瑞祥高中(班超路)":["school","瑞祥高中"],"輕軌籬仔內站(一心一路)":["rail","輕軌籬仔內站"],
+   "捷運三多商圈站(一心二路)":["mrt","捷運三多商圈站"],"大遠百百貨(捷運三多商圈站)":["mall","大遠百"],
+   "八五大樓":["tower","八五大樓"],"成功國小":["school","成功國小"],"苓雅市場":["market","苓雅市場"],
+   "海邊青年路口(輕軌光榮碼頭站)":["rail","輕軌光榮碼頭站"],"高雄女中(英雄路)":["school","高雄女中"]}}
+};
+function sceneryProfile(){return SCENERY[G.route.id]||{heightMul:1,median:false,signs:[],landmarks:{}}}
+function landmarkSign(text,color,w,h,x,y,z,parent,night){
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+    new THREE.MeshStandardMaterial({map:signTexture(text,color),roughness:0.5,
+      emissive:0xffffff,emissiveMap:signTexture(text,color),emissiveIntensity:night?0.5:0.06}));
+  m.position.set(x,y,z);parent.add(m);return m;
+}
+function buildLandmarks3D(night){
+  var prof=sceneryProfile();
+  var glass=new THREE.MeshStandardMaterial({color:night?0x2c4a66:0x7fb2c9,roughness:0.18,metalness:0.65});
+  var cream=mat(night?0x8a7f6d:0xf0e4cc,0.85,0),white=mat(night?0x9aa5a8:0xf4f6f5,0.8,0);
+  var green=mat(0x0b7a55,0.5,0.3),steel=mat(0x8fa3ab,0.35,0.8);
+  G.stops.forEach(function(st,i){
+    var z=-st.pos;
+    /* 公共自行車站：轉運/學校/商圈站旁的人行道車柱列 */
+    if(st.zone==="transit"||st.zone==="school"||st.zone==="commercial"){
+      var dock=new THREE.Group();dock.position.set(7.7,0,z+11);T3.world.add(dock);
+      box(0.5,0.9,7.5,mat(0x37474f,0.6,0.4),0,0.45,0,dock);
+      for(var bk=0;bk<6;bk++){
+        box(0.08,0.62,1.05,mat(bk%2?0xf2a007:0x2e7d32,0.45,0.4),-0.55,0.55,-3.1+bk*1.24,dock);
+        cyl(0.30,0.30,0.06,mat(0x222222,0.9,0),-0.55,0.30,-3.55+bk*1.24,dock,10).rotation.z=Math.PI/2;
+        cyl(0.30,0.30,0.06,mat(0x222222,0.9,0),-0.55,0.30,-2.65+bk*1.24,dock,10).rotation.z=Math.PI/2;
+      }
+      landmarkSign("公共自行車","#e67e22",2.4,0.62,0,1.85,-4.3,dock,night);
+      cyl(0.05,0.05,1.7,steel,0,0.85,-4.3,dock,8);
+    }
+    var lm=prof.landmarks[st.name];
+    if(!lm)return;
+    var kind=lm[0],label=lm[1];
+    var side=(kind==="rail"||kind==="lake"||kind==="park")?-1:(i%2===0?-1:1);
+    var g=new THREE.Group();g.position.set(side*16.5,0,z+4);T3.world.add(g);
+    var faceX=-side*8.2; /* 招牌朝向道路 */
+    if(kind==="mall"){
+      box(17,15,15,glass,0,7.5,0,g);box(17.6,1.1,15.6,mat(0x37474f,0.6,0.3),0,15.4,0,g);
+      box(6,0.35,9,steel,faceX+side*2.6,3.4,0,g);
+      landmarkSign(label,"#6a1b9a",9.5,2.1,faceX,12.6,0,g,night);
+    }else if(kind==="dome"){
+      box(19,6,16,cream,0,3,0,g);
+      var dome=new THREE.Mesh(new THREE.SphereGeometry(9.5,24,14,0,Math.PI*2,0,Math.PI/2),
+        new THREE.MeshStandardMaterial({color:night?0x5a6f7d:0xd9e4e8,roughness:0.35,metalness:0.5}));
+      dome.position.y=6;dome.scale.y=0.72;g.add(dome);
+      landmarkSign(label,"#1769aa",9,2,faceX,4.6,0,g,night);
+    }else if(kind==="school"){
+      box(19,9.5,12,cream,side*2,4.75,0,g);box(19.5,0.7,12.5,mat(0x8d6e63,0.85,0),side*2,9.8,0,g);
+      for(var wn=0;wn<6;wn++)box(0.18,1.7,1.9,glass,faceX+side*1.4,5.6,-6.2+wn*2.5,g);
+      box(0.4,1.7,17,mat(0xb0a58e,0.9,0),faceX+side*0.6,0.85,0,g); /* 圍牆 */
+      box(1.1,3.4,1.1,mat(0x6d4c41,0.85,0),faceX+side*0.6,1.7,-3.4,g); /* 校門柱 */
+      box(1.1,3.4,1.1,mat(0x6d4c41,0.85,0),faceX+side*0.6,1.7,3.4,g);
+      box(0.5,0.6,8,mat(0x6d4c41,0.85,0),faceX+side*0.6,3.6,0,g);
+      landmarkSign(label,"#0a5c40",6.4,1.5,faceX,4.7,0,g,night);
+      for(var tr=0;tr<4;tr++){
+        cyl(0.14,0.2,3.4,mat(0x6b4a2f,0.9,0),faceX+side*2.2,1.7,-7.5+tr*5,g,8);
+        var fol=new THREE.Mesh(new THREE.IcosahedronGeometry(1.9,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
+        fol.position.set(faceX+side*2.2,4.6,-7.5+tr*5);g.add(fol);
+      }
+    }else if(kind==="station"){
+      box(21,11,14,white,side*1.5,5.5,0,g);box(22,0.8,15,mat(0x546e7a,0.6,0.3),side*1.5,11.3,0,g);
+      box(7,0.35,17,steel,faceX+side*3.2,4.3,0,g); /* 站前雨庇 */
+      [-7,0,7].forEach(function(off){cyl(0.14,0.14,4.3,steel,faceX+side*0.4,2.15,off,g,8)});
+      box(9,0.12,19,mat(0xb8c4c2,0.95,0),faceX+side*4.4,0.06,0,g); /* 站前廣場 */
+      landmarkSign(label,"#37474f",9.5,2.1,faceX,8.8,0,g,night);
+      var clock=cyl(0.95,0.95,0.22,white,faceX,6.4,0,g,20);clock.rotation.z=Math.PI/2;
+    }else if(kind==="mrt"){
+      box(7.5,3.1,10,glass,0,1.55,0,g);
+      box(9,0.4,11.5,mat(0xd64541,0.5,0.3),0,3.35,0,g);
+      box(3.6,0.5,7,mat(0x455a64,0.8,0.2),faceX+side*2.4,0.25,0,g); /* 樓梯口 */
+      landmarkSign(label,"#d64541",7.6,1.6,faceX,4.5,0,g,night);
+      cyl(0.09,0.09,5.6,steel,faceX,2.8,-5.6,g,8);
+      landmarkSign("捷運","#d64541",1.7,1.7,faceX,5.9,-5.6,g,night);
+    }else if(kind==="rail"){
+      /* 輕軌共線：軌道、月台、候車棚與一列輕軌車 */
+      g.position.x=-9.6;
+      [-0.75,0.75].forEach(function(off){box(0.14,0.1,150,steel,off,0.1,0,g)});
+      box(3.4,0.08,150,mat(0x8a9a8e,0.95,0),0,0.04,0,g); /* 草皮軌道 */
+      box(2.6,0.55,34,mat(0xb8c4c2,0.9,0),-3.1,0.28,0,g); /* 月台 */
+      box(3.2,0.28,20,green,-3.1,3.6,0,g);
+      [-8,0,8].forEach(function(off){cyl(0.09,0.09,3.4,steel,-4.2,1.9,off,g,8)});
+      var tram=new THREE.Group();tram.position.set(0,0,-26);g.add(tram);
+      box(2.5,2.9,17,white,0,1.95,0,tram);box(2.56,0.85,17.1,green,0,1.05,0,tram);
+      box(2.56,1.05,15.5,glass,0,2.75,0,tram);box(2.3,0.35,16,mat(0x90a4ae,0.6,0.4),0,3.55,0,tram);
+      landmarkSign(label,"#0b7a55",7.4,1.5,-3.1,4.7,0,g,night);
+    }else if(kind==="tower"){
+      var tm=new THREE.MeshStandardMaterial({color:night?0x2c4a66:0x6f96b4,roughness:0.32,metalness:0.55});
+      box(13,34,13,tm,0,17,0,g);box(8.5,24,8.5,tm,0,46,0,g);box(4.2,20,4.2,tm,0,68,0,g);
+      cyl(0.2,0.45,13,steel,0,84,0,g,8);
+      landmarkSign(label,"#1769aa",7.6,1.7,faceX,9,0,g,night);
+    }else if(kind==="hospital"){
+      box(18,16,13,white,0,8,0,g);
+      for(var hw=0;hw<5;hw++)box(0.18,1.6,2.1,glass,faceX+side*0.9,4+hw*2.7,-4.5,g),
+        box(0.18,1.6,2.1,glass,faceX+side*0.9,4+hw*2.7,4.5,g);
+      box(0.3,3.4,1.05,mat(0xd64541,0.5,0.1),faceX,14.6,0,g);
+      box(0.3,1.05,3.4,mat(0xd64541,0.5,0.1),faceX,14.6,0,g);
+      landmarkSign(label,"#1769aa",8.6,1.8,faceX,11.6,0,g,night);
+    }else if(kind==="market"||kind==="nightmarket"){
+      box(16,7,15,cream,side*1.5,3.5,0,g);
+      var awnCols=[0xd64541,0xf2a007,0x0b7a55,0x1769aa,0xe67e22];
+      for(var st2=0;st2<5;st2++){
+        box(3.2,2.2,2.7,mat(0x8d6e63,0.85,0),faceX+side*1.8,1.1,-6.4+st2*3.2,g);
+        var awn=box(3.9,0.16,3.1,mat(awnCols[st2],0.7,0),faceX+side*1.8,2.75,-6.4+st2*3.2,g);
+        awn.rotation.z=side*0.16;
+      }
+      landmarkSign(label,"#c0392b",8.2,1.9,faceX,6.1,0,g,night);
+    }else if(kind==="warehouse"){
+      box(21,8.5,17,mat(night?0x6d7c84:0xc9d4d8,0.75,0.2),0,4.25,0,g);
+      box(21.6,0.7,17.6,mat(0x1769aa,0.6,0.2),0,8.8,0,g);
+      landmarkSign(label,"#1769aa",8.6,1.9,faceX,6.4,0,g,night);
+    }else if(kind==="residential"){
+      for(var rb=0;rb<3;rb++){
+        box(11,15+rb*3,10,cream,side*(rb*1.5),7.5+rb*1.5,-8+rb*8,g);
+        for(var bal=0;bal<4;bal++)box(0.9,0.18,2.4,mat(0x9db3ab,0.8,0),faceX+side*(rb*1.5+0.4),3.2+bal*3.4,-8+rb*8,g);
+      }
+      landmarkSign(label,"#546e7a",8.6,1.7,faceX,12.8,0,g,night);
+    }else if(kind==="park"||kind==="lake"){
+      if(kind==="lake"){
+        var lake=new THREE.Mesh(new THREE.PlaneGeometry(30,44),
+          new THREE.MeshStandardMaterial({color:night?0x1d3a52:0x4d9db8,roughness:0.15,metalness:0.45}));
+        lake.rotation.x=-Math.PI/2;lake.position.set(-4,0.05,0);g.add(lake);
+      }else box(26,0.12,40,mat(night?0x24402e:0x5d9c68,0.95,0),-2,0.06,0,g);
+      for(var pt=0;pt<7;pt++){
+        var px=faceX+side*(1+ (pt%3)*2.6),pz=-15+pt*5;
+        cyl(0.15,0.22,3.8,mat(0x6b4a2f,0.9,0),px,1.9,pz,g,8);
+        var pf=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0));
+        pf.position.set(px,5.1,pz);g.add(pf);
+      }
+      landmarkSign(label,"#0a5c40",7.2,1.6,faceX,3.4,0,g,night);
+      cyl(0.08,0.08,3.2,steel,faceX,1.6,-4.4,g,8);cyl(0.08,0.08,3.2,steel,faceX,1.6,4.4,g,8);
+    }
+  });
+}
 function buildScene3D(){
   if(!init3D())return false;
   applyQuality();
@@ -2744,9 +3008,9 @@ function buildScene3D(){
   /* 沿線物件收集（instancing） */
   var buildings=[[],[],[],[]],buildCols=[[],[],[],[]],roofs=[],acs=[],
       signs={},trunks=[],foliage=[],poles=[],crossarms=[],lampPoles=[],lampArms=[],lampHeads=[],
-      parkedBodies=[],parkedCabins=[],parkedWheels=[],scooterParked=[],lampGlows=[];
+      parkedBodies=[],parkedCabins=[],parkedWheels=[],scooterParked=[],lampGlows=[],arcadeAwn=[],arcadeCols=[],medianBox=[],medianShrub=[];
   var wirePts=[];
-  var spacing=26;
+  var spacing=26,prof=sceneryProfile();
   for(var pos=-40;pos<total+240;pos+=spacing){
     var idx=Math.round(pos/spacing),zone=zoneAtPos(Math.max(0,pos));
     [-1,1].forEach(function(side){
@@ -2757,7 +3021,7 @@ function buildScene3D(){
       var kind=h2<buildP?0:(h2<buildP+treeP?1:(h2<buildP+treeP+0.14?2:3));
       var z=-pos;
       if(kind===0){
-        var heightMul=zone==="commercial"?1.3:zone==="residential"?0.82:0.98;
+        var heightMul=(zone==="commercial"?1.3:zone==="residential"?0.82:0.98)*prof.heightMul;
         var bw=15+h1*9,bh=(13+h2*20)*heightMul,bd=14+h3*8;
         var bx=side*(12.6+bw*0.18);
         var variant=Math.floor(h1*4)%4;
@@ -2769,9 +3033,15 @@ function buildScene3D(){
           if(hash(idx*7+ac+side)>0.4)
             acs.push(mtx(bx-side*(bw/2+0.35),3+ac*3.4+hash(ac+idx)*2,z-4+ac*4,0.7,0.62,0.95));
         }
+        /* 騎樓：地面層遮簷＋柱列（台灣透天/店面常見） */
+        if(zone==="commercial"||zone==="residential"||zone==="transit"){
+          arcadeAwn.push(mtx(side*8.15,3.55,z,2.5,0.18,bd*0.82));
+          for(var acol=0;acol<4;acol++)
+            arcadeCols.push(mtx(side*7.15,1.75,z-bd*0.36+acol*bd*0.24,0.34,3.5,0.34));
+        }
         /* 招牌（面對來車的突出式） */
         if(zone==="commercial"||h3>0.45){
-          var pool=ZONE_SIGNS[zone]||SIGNS;
+          var pool=(ZONE_SIGNS[zone]||SIGNS).concat(prof.signs);
           var text=pool[Math.floor(h3*pool.length)%pool.length];
           var cols=["#c0392b","#1769aa","#0b7a55","#e67e22","#6a1b9a"];
           var key=text+"|"+cols[Math.floor(h1*cols.length)];
@@ -2831,6 +3101,10 @@ function buildScene3D(){
       emissive:0xffffff,emissiveMap:signTexture(s.text,s.color),emissiveIntensity:(night||twilight)?0.55:0.06});
     instanced(new THREE.PlaneGeometry(1,1),m,s.list,null,false);
   });
+  instanced(new THREE.BoxGeometry(1,1,1),mat(night?0x4a4238:0x9a8a72,0.85,0),arcadeAwn,null,false);
+  instanced(new THREE.BoxGeometry(1,1,1),mat(night?0x5a5248:0xcbbfa5,0.85,0),arcadeCols,null,false);
+  instanced(new THREE.BoxGeometry(1,1,1),mat(0x8a9494,0.9,0),medianBox,null,false);
+  instanced(new THREE.IcosahedronGeometry(1,1),mat(night?0x1e4d33:0x35784a,0.92,0),medianShrub,null,false);
   instanced(new THREE.CylinderGeometry(0.13,0.19,1,8),mat(0x6b4a2f,0.9,0),trunks,null,false);
   instanced(new THREE.IcosahedronGeometry(1,1),mat(night?0x1e4d33:0x2f7d4c,0.92,0),foliage,null,false);
   instanced(new THREE.CylinderGeometry(0.11,0.14,1,8),mat(0x5d4a38,0.9,0),poles,null,false);
@@ -2876,6 +3150,7 @@ function buildScene3D(){
       cyl(0.09,0.11,5,mat(0x546e7a,0.55,0.6),-10.5+off,2.5,-(lm*620+300),T3.world,8);
     });
   }
+  buildLandmarks3D(night);
   buildFollow3D(night);
   buildPools3D();
   buildShelter3D();
@@ -3576,16 +3851,17 @@ function deviceKind(){
   if(/Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua))return"inapp";
   if(/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))return"ios";
   if(/Android/i.test(ua))return"android";
+  if(window.matchMedia&&window.matchMedia("(pointer: coarse)").matches)return"touch";
   return"desktop";
 }
 function applyDeviceCopy(){
   if(deviceKind()!=="desktop")return;
   $("heroSub").textContent="橫式觸控操作：左手轉向、右手油門煞車，逐站完成乘務勤務。";
-  $("menuRotate").textContent="建議將視窗拉寬為橫式駕駛（直式也可選路線開始）";
-  $("rotateHint").textContent="請將視窗拉寬為橫式，操作區在左右兩側";
-  $("tutorialOps").textContent="橫式雙手操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；視窗太窄時請拉寬為橫式。";
+  $("pbTitle").textContent="請將視窗拉寬為橫式";
+  $("pbSub").innerHTML="本模擬器僅支援橫式駕駛，直立模式已封鎖。<br>勤務進度會保留，拉寬視窗自動恢復。";
+  $("tutorialOps").textContent="橫式雙手操作：左手轉向、右手油門／煞車，可同時按住多個按鈕。點右上「全螢幕」可全螢幕橫式駕駛；直立模式已封鎖，視窗轉為直式會自動暫停。";
   var d=$("disclaimer");
-  d.textContent=d.textContent.replace("操作為橫式手機觸控（可全螢幕／iPhone 建議加入主畫面後開啟）","操作為橫式觸控（可全螢幕）");
+  
 }
 function showFsGuide(){
   var kind=deviceKind(),text,sub;
@@ -3645,7 +3921,9 @@ function onFsChange(){
 }
 document.addEventListener("fullscreenchange",onFsChange);
 document.addEventListener("webkitfullscreenchange",onFsChange);
-window.addEventListener("orientationchange",function(){setTimeout(resizeCanvas,80)});
+window.addEventListener("orientationchange",function(){setTimeout(syncOrientation,80)});
+window.addEventListener("resize",syncOrientation);
+if(window.matchMedia("(orientation: portrait)").addEventListener)window.matchMedia("(orientation: portrait)").addEventListener("change",syncOrientation);
 $("fsBtn").addEventListener("click",toggleFullscreen);
 $("fsBtnMenu").addEventListener("click",toggleFullscreen);
 $("fsGuideClose").addEventListener("click",function(){$("fsGuideOverlay").classList.remove("show")});
